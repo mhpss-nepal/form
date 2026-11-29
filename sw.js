@@ -35,7 +35,7 @@
    v77 (29 Nov 2026) precaches lib/visit-meter.js, the visit counter now
    loaded by the live form pages; without the bump installed phones would
    keep v76 and fetch the new script only when online. */
-const CACHE = "mhpss-np-field-v77";
+const CACHE = "mhpss-np-field-v78";
 
 const PRECACHE = [
   "./",
@@ -88,6 +88,7 @@ const PRECACHE = [
      deploy guard so the next page we key up cannot reintroduce it. */
   "../hub/assets/i18n-strings.js",
   "../hub/assets/i18n.js",
+  "../hub/assets/system-bar.js",
   /* the attribution band: the ministry and WHO marks at the foot of every
      form, and the rule that lays them out */
   "../hub/assets/brand.css",
