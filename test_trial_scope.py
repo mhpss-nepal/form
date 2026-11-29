@@ -152,10 +152,17 @@ class TrialScopeContractTest(unittest.TestCase):
         self.assertNotIn("ml.p077", landing)
         self.assertNotIn("ml.p079", landing)
 
-    def test_printable_card_sheet_emits_only_the_5ws_code(self) -> None:
+    def test_printable_card_sheet_matches_the_forms_page(self) -> None:
+        # 29 Nov 2026 (supersedes the supervised-trial lock of 5Ws only): the sheet carries the
+        # forms page itself and the four field forms the forms page lists, nothing else.
         cards = (ROOT / "cards.html").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r'data-qr="([a-z0-9]+)"', cards), ["5ws"])
-        self.assertEqual(re.findall(r'data-qu="([a-z0-9]+)"', cards), ["5ws"])
+        want = ["master", "5ws", "training", "directory", "grief"]
+        self.assertEqual(re.findall(r'data-qr="([a-z0-9]+)"', cards), want)
+        self.assertEqual(re.findall(r'data-qu="([a-z0-9]+)"', cards), want)
+        for k in ("5ws", "training", "directory", "grief"):
+            self.assertIn('data-i18n="dir.%s.status"' % k, cards)  # same words as the forms page
+        self.assertNotIn("Supervised trial", cards)
+        self.assertNotIn("automatic server delivery is not connected", cards)
         self.assertNotIn("All five forms", cards)
         for page in FORMS:
             self.assertNotIn(page, cards)
@@ -207,7 +214,7 @@ class TrialScopeContractTest(unittest.TestCase):
         paths = re.findall(r'\("([a-z0-9]+)"\s*,\s*"(/form/[^\"]*)"\)', targets.group(1))
         self.assertEqual([p for _, p in paths], ['/form/'] + ['/form/' + p for p in [DESTINATIONS[0], DESTINATIONS[1], DESTINATIONS[2], DESTINATIONS[3], *DESTINATIONS[4:]]])
         self.assertEqual(len(paths), len(DESTINATIONS) + 1)  # the door plus each of its forms (QC 19 Nov 2026)
-        self.assertIn('ALLOWED_CARD_KEYS = {"5ws"}', (ROOT / 'tools/qr-check.py').read_text())
+        self.assertIn('ALLOWED_CARD_KEYS = {"master", "5ws", "training", "directory", "grief"}', (ROOT / 'tools/qr-check.py').read_text())  # 29 Nov 2026
 
     def test_qr_checker_rejects_any_extra_asset_entry(self) -> None:
         checker_path = ROOT / "tools" / "qr-check.py"

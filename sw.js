@@ -35,7 +35,7 @@
    v77 (29 Nov 2026) precaches lib/visit-meter.js, the visit counter now
    loaded by the live form pages; without the bump installed phones would
    keep v76 and fetch the new script only when online. */
-const CACHE = "mhpss-np-field-v78";
+const CACHE = "mhpss-np-field-v79";
 
 const PRECACHE = [
   "./",

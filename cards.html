@@ -14,23 +14,31 @@
 <style>
 /* ---------------------------------------------------------------------
    A PRINT SHEET, not a web page. Asked for by the MHPSS data system review
-   of 16 September 2026 and flagged urgent there. For the supervised trial,
-   only the approved 5Ws form is present on the handout.
+   of 16 September 2026. Linked from the website footer ("Printable form
+   cards") and from the forms page ("Printable card sheet").
 
-   Two deliberate departures from the rest of the site:
+   29 Nov 2026: the sheet carries the same field forms as the forms page --
+   the forms page itself, the 5Ws activity report, the training report, the
+   Referral Directory and the Grief Conversation -- in the forms page's own
+   words (lib/directory-status-20261119.js), so the two never disagree; the
+   sheet's own few lines sit in a small script below. That wording is English
+   in both languages until a person writes the Nepali, so the cards are
+   English too; the header keeps the Ministry name in both scripts. The
+   earlier sheet held the 5Ws card alone with a supervised-trial stamp and a
+   device-copy-only notice that no longer described the forms.
 
-   · BOTH LANGUAGES ARE ON THE CARD. Every other page carries a language
-     switch; a printed card cannot switch, and the person holding it may
-     read either language. So English and Nepali sit together on the card
-     and assets/i18n.js is not loaded here at all.
-   · IT IS LAID OUT IN MILLIMETRES. The single trial card leaves the QR big enough
-     for a cheap phone camera to read across a table.
+   The same day the sheet got a designed frame: a blue header band, the forms
+   page as a wide "start here" card, four cards with their own accent colour
+   and icon, corner brackets round each QR, and one dashed cut grid (one line
+   between neighbours, not two outlines). No emblem and no WHO logo.
+
+   · IT IS LAID OUT IN MILLIMETRES, so the QR stays big enough for a cheap
+     phone camera to read across a table.
 
    The QR matrices come from qr-trial.js. They are pre-computed, so they
    render with no signal, and the address is inside the matrix -- see the
    header of that file before touching anything about the addresses.
    --------------------------------------------------------------------- */
-:root{ --card-gap:6mm }
 body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin:0}
 .sheetwrap{max-width:210mm;margin:0 auto;padding:12px}
 .ctop{display:flex;align-items:center;gap:11px;background:var(--hc-ink);color:#fff;
@@ -44,78 +52,141 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
       display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;
       color:var(--hc-mute);border-radius:0 0 8px 8px;margin-bottom:14px}
 .pbar .gbtn{margin-left:auto}
+.pbar span,.qcard .use,.sbox p{text-align:justify;hyphens:none;overflow-wrap:normal}
 
-.sheet6{background:#fff;border:1px solid var(--grey-3);border-radius:8px;padding:8mm}
-.shead{display:flex;align-items:flex-start;gap:10px;padding-bottom:5mm;
-       border-bottom:2px solid var(--hc-ink);margin-bottom:6mm}
+/* the sheet: a framed page */
+.sheet6{background:#fff;border:1px solid var(--grey-3);border-radius:10px;padding:7mm;
+        box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,73,105,.08)}
+.frame{border:.6mm solid var(--wh-dd);border-radius:4mm;padding:1mm;position:relative}
+.frame-in{border:.25mm solid var(--wh-b);border-radius:3mm;overflow:hidden}
+
+.shead{display:flex;align-items:center;gap:4mm;padding:5mm 6mm;color:#fff;
+       background:linear-gradient(120deg,var(--wh-dd) 0%,var(--wh-d) 70%,#0a83b8 100%);
+       border-bottom:1.2mm solid var(--wh)}
 .shead .ti{flex:1;min-width:0}
-.shead h1{margin:0;font-size:17px;font-weight:700;color:var(--wh-dd);line-height:1.25}
-.shead .np{display:block;font-size:13px;font-weight:600;color:var(--hc-ink);margin-top:1px}
-.shead .who{font-size:10.5px;color:var(--hc-mute);line-height:1.45;margin-top:4px}
-.shead .stamp{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.6px;
-              text-transform:uppercase;color:#fff;background:#a3201f;border-radius:3px;
-              padding:3px 8px}
+.shead .kick{font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--wh-b)}
+.shead h1{margin:1mm 0 0;font-size:21px;font-weight:800;line-height:1.15;color:#fff}
+.shead .who{font-size:10px;color:#d6eef8;line-height:1.45;margin-top:1.5mm}
 
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--card-gap)}
-.qcard{border:1.5px dashed var(--grey-3);border-radius:4px;padding:5mm;
-       display:flex;flex-direction:column;min-height:80mm}
-.qcard .nm{font-size:13.5px;font-weight:700;color:var(--wh-dd);line-height:1.25}
-.qcard .nmnp{font-size:12px;font-weight:600;color:var(--hc-ink);line-height:1.3;
-             margin-top:1px}
-.qcard .use{font-size:10.5px;line-height:1.5;color:var(--hc-mute);margin:4px 0 0}
-.qcard .usenp{font-size:10px;line-height:1.5;color:var(--hc-mute);margin:2px 0 0}
-.qcard .qwrap{margin:4mm auto 0;width:38mm}
-.qcard .qwrap svg{display:block;width:100%;height:auto;border:1px solid var(--grey-2)}
-.qcard .qurl{font-size:8.5px;color:var(--hc-mute);word-break:break-all;text-align:center;
-          margin-top:2mm;line-height:1.35;font-family:ui-monospace,Menlo,monospace}
-.qcard.first{border-style:solid;border-color:var(--wh-d);border-width:2px}
-.qcard.first .nm{color:var(--wh-d)}
-.qcard .tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;
-            text-transform:uppercase;color:var(--wh-dd);background:var(--wh-t);
-            border:1px solid var(--wh-b);border-radius:3px;padding:1px 6px;margin-bottom:3px}
+.inner{padding:5mm 6mm 5mm}
+.cutnote{display:flex;align-items:center;gap:2mm;font-size:9px;font-weight:700;letter-spacing:.8px;
+         text-transform:uppercase;color:#7d8b93;margin:0 0 2mm}
+.cutnote .sc{width:4mm;height:4mm;color:#7d8b93}
 
-.sfoot{margin-top:6mm;padding-top:4mm;border-top:1px solid var(--grey-3);
-       font-size:9.5px;line-height:1.55;color:var(--hc-mute)}
-.sfoot b{color:var(--hc-ink)}
-.sfoot .row{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+/* ONE cut grid: dashed lines on the cells, not outlines on the cards, so
+   neighbours share a single line to cut along */
+.cutgrid{display:grid;grid-template-columns:1fr 1fr;border-top:.35mm dashed #9aa8b0;border-left:.35mm dashed #9aa8b0}
+.cell{border-right:.35mm dashed #9aa8b0;border-bottom:.35mm dashed #9aa8b0;padding:3mm;display:flex}
+.cell.wide{grid-column:1/-1}
+
+.qcard{--acc:var(--wh-d);--acc-t:var(--wh-t);flex:1;display:flex;flex-direction:column;
+       border:.45mm solid var(--acc);border-radius:3mm;overflow:hidden;background:#fff}
+.k-master{--acc:var(--wh-dd);--acc-t:#e3f3fb}
+.k-5ws{--acc:#006996;--acc-t:#e6f3f9}
+.k-training{--acc:#0f766e;--acc-t:#e5f4f1}
+.k-directory{--acc:#a14f00;--acc-t:#fbf0e3}
+.k-grief{--acc:#6b3fa0;--acc-t:#f1eaf8}
+.qcard .band{display:flex;align-items:center;gap:2mm;background:var(--acc);color:#fff;padding:2mm 3mm}
+.qcard .band .ic{width:5.5mm;height:5.5mm;flex:0 0 auto;background:rgba(255,255,255,.18);
+                 border-radius:50%;padding:1mm;box-sizing:border-box}
+.qcard .tag{font-size:9px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;line-height:1.2}
+.qcard .bd{padding:3mm 3.5mm 0;flex:1}
+.qcard .nm{font-size:17.5px;font-weight:800;color:var(--acc);line-height:1.2}
+.qcard:not(.hero) .nm{text-align:center;margin-bottom:.5mm}
+/* card titles in title case on the sheet only; the forms page keeps its own sentence case */
+.qcard .nm{text-transform:capitalize}
+.qcard .use{font-size:10.5px;line-height:1.5;color:#444;margin:1.5mm 0 0}
+.qcard .qbox{display:flex;flex-direction:column;align-items:center;padding:3mm 3mm 3mm;
+             margin-top:2.5mm;background:var(--acc-t);border-top:.25mm solid color-mix(in srgb,var(--acc) 25%,#fff)}
+.qwrap{width:36mm;padding:2.2mm;box-sizing:content-box;background:
+  linear-gradient(var(--acc),var(--acc)) left top/5mm .8mm,
+  linear-gradient(var(--acc),var(--acc)) left top/.8mm 5mm,
+  linear-gradient(var(--acc),var(--acc)) right top/5mm .8mm,
+  linear-gradient(var(--acc),var(--acc)) right top/.8mm 5mm,
+  linear-gradient(var(--acc),var(--acc)) left bottom/5mm .8mm,
+  linear-gradient(var(--acc),var(--acc)) left bottom/.8mm 5mm,
+  linear-gradient(var(--acc),var(--acc)) right bottom/5mm .8mm,
+  linear-gradient(var(--acc),var(--acc)) right bottom/.8mm 5mm,#fff;background-repeat:no-repeat}
+.qwrap svg{display:block;width:100%;height:auto}
+.qcard .scan{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-top:1.8mm}
+.qcard .qurl{font-size:8.5px;color:#4a5a63;word-break:break-all;text-align:center;
+             margin-top:.6mm;line-height:1.35;font-family:ui-monospace,Menlo,monospace}
+
+/* the forms page: a wide "start here" card */
+.qcard.hero{flex-direction:row;background:linear-gradient(100deg,var(--acc-t) 0%,#fff 75%)}
+.hero .hl{flex:1;min-width:0;padding:4mm 5mm;display:flex;flex-direction:column}
+.hero .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:1.5mm;background:var(--acc);color:#fff;
+            border-radius:10mm;padding:1mm 3mm 1mm 1.5mm;font-size:9px;font-weight:800;letter-spacing:.9px;text-transform:uppercase}
+.hero .chip .ic{width:4.5mm;height:4.5mm}
+.hero .nm{font-size:21px;margin-top:2.5mm}
+.hero .use{font-size:11px;max-width:none}
+.steps{list-style:none;margin:auto 0 0;padding:3mm 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.steps li{display:flex;align-items:center;gap:2mm;font-size:10px;font-weight:600;line-height:1.3;color:var(--hc-ink);
+          background:#fff;border:.25mm solid var(--wh-b);border-radius:2mm;padding:1.6mm 2mm}
+.steps li span{text-align:left}
+.steps b{flex:0 0 auto;width:5mm;height:5mm;border-radius:50%;background:var(--acc);color:#fff;
+         display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.hero .qbox{margin:0;border-top:0;border-left:.25mm solid color-mix(in srgb,var(--acc) 25%,#fff);justify-content:center;padding:4mm 6mm}
+
+/* footer */
+.sfoot{display:grid;grid-template-columns:1.35fr 1fr;gap:4mm;margin-top:4mm}
+.sbox{display:flex;gap:2.5mm;align-items:flex-start;background:var(--grey-1);border:.25mm solid var(--grey-3);
+      border-left:1mm solid var(--wh-d);border-radius:2mm;padding:2.5mm 3mm;font-size:9.5px;line-height:1.5;color:#3e3e3c}
+.sbox .ic{width:5mm;height:5mm;flex:0 0 auto;color:var(--wh-d);margin-top:.3mm}
+.sbox h2{margin:0 0 .8mm;font-size:10px;font-weight:800;color:var(--wh-dd);letter-spacing:.2px}
+.sbox p{margin:0}
+.sbox p strong{color:var(--hc-ink)}
+.sbox.alt{border-left-color:#0f766e}.sbox.alt .ic{color:#0f766e}.sbox.alt h2{color:#0f766e}
 
 @media (max-width:780px){
-  .cards,.sfoot .row{grid-template-columns:1fr}
-  .qcard{min-height:0}
+  .sheet6{padding:10px}
+  .shead{padding:14px}
+  .shead h1{font-size:18px}
+  .inner{padding:12px}
+  .cutgrid,.sfoot{grid-template-columns:1fr}
+  .qcard.hero{flex-direction:column}
+  .hero .qbox{border-left:0;border-top:.25mm solid color-mix(in srgb,var(--acc) 25%,#fff)}
+  .steps{grid-template-columns:1fr}
 }
 
-/* ---------------- print ---------------- */
 /* ---------------- print ----------------
-   Tuned to ONE A4 page, measured not guessed: 297mm less 2x8mm margins leaves
-   281mm. Header 17mm + footer 25mm + two 4mm gaps leaves about 231mm for three
-   rows, so a card gets 71mm and the QR 34mm. A 34mm code with 33 modules is
-   about 0.9mm a module, which decodes off a table; the sheet was decoded back
-   with OpenCV at 150 and 300 dpi to check, not assumed.
+   Tuned to ONE A4 page, measured not guessed: 297mm less 2x7mm margins
+   leaves 283mm. The QR is 31mm on the four form cards and 32mm on the
+   forms-page card: with the quiet zone that is 0.7-0.85mm a module (29 to 37
+   modules), which decodes off a table; the printed sheet was rendered to PDF
+   and decoded back with OpenCV at 150 and 300 dpi to check, not assumed.
    Do NOT also pass a margin to the print dialog or to a PDF renderer -- the
    @page margin here already provides it, and doubling it pushed the footer to
    a second page. */
 @media print{
-  @page{ size:A4 portrait; margin:8mm }
+  @page{ size:A4 portrait; margin:7mm }
   html,body{background:#fff}
-  .ctop,.pbar,.noprint{display:none!important}
-  .sheetwrap{max-width:none;padding:0}
-  .sheet6{border:0;border-radius:0;padding:0}
-  .shead{padding-bottom:3mm;margin-bottom:4mm}
-  .shead h1{font-size:14px}
-  .shead .np{font-size:11px}
-  .shead .who{font-size:9px}
-  .cards{gap:4mm}
-  .qcard{break-inside:avoid;page-break-inside:avoid;min-height:71mm;padding:3mm}
-  .qcard .nm{font-size:12px}
-  .qcard .nmnp{font-size:10.5px}
-  .qcard .use{font-size:9px;margin-top:2px}
-  .qcard .usenp{font-size:8.5px}
-  .qcard .qwrap{width:34mm;margin-top:2mm}
-  .qcard .qurl{font-size:7.5px;margin-top:1.5mm}
-  .sfoot{margin-top:3mm;padding-top:2mm;font-size:7.5px;line-height:1.45}
-  .sfoot .row{gap:5mm}
-  .sfoot p{margin:0 0 1mm}
-  .sheetwrap{padding:0;margin:0}
+  .ctop,.pbar,.noprint,#mx-sysbar{display:none!important}
+  .sheetwrap{max-width:none;padding:0;margin:0}
+  .sheet6{border:0;border-radius:0;padding:0;box-shadow:none}
+  .shead{padding:3mm 5mm}
+  .cutnote{margin-bottom:1.2mm;font-size:7.5px}
+  .shead h1{font-size:18px}
+  .shead .who{font-size:8.5px}
+  .shead .kick{font-size:8px}
+  .inner{padding:2.8mm 4mm 3mm}
+  .cell{padding:2mm;break-inside:avoid;page-break-inside:avoid}
+  .qcard .nm{font-size:15.5px}
+  .hero .nm{font-size:18px}
+  .qcard .use{font-size:8.6px;line-height:1.42;margin-top:1mm}
+  .hero .use{font-size:9.2px}
+  .qcard .bd{padding:2.2mm 3mm 0}
+  .qcard .qbox{padding:1.6mm;margin-top:1.6mm}
+  .qwrap{width:31mm;padding:1.6mm}
+  .hero .qwrap{width:32mm}
+  .hero .hl{padding:3mm 4mm}
+  .steps{padding-top:2mm}
+  .steps li{font-size:8.6px;padding:1.2mm 1.6mm}
+  .qcard .scan{font-size:7.8px;margin-top:1.2mm}
+  .qcard .qurl{font-size:7.3px}
+  .sfoot{margin-top:2.5mm;gap:3mm}
+  .sbox{font-size:7.8px;line-height:1.42;padding:2mm 2.5mm}
+  .sbox h2{font-size:8.6px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -134,58 +205,99 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
     <a href="index.html">All forms</a>
   </div>
   <div class="pbar noprint">
-    5Ws activity-report card. Device saving and server delivery are separate.
-    <a class="gbtn crimson" href="#" id="printBtn">Print this sheet</a>
+    <span data-i18n="cards.lead">The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.</span>
+    <a class="gbtn crimson" href="#" id="printBtn" data-i18n="cards.print">Print this sheet</a>
   </div>
 
-  <div class="sheet6">
-
+  <div class="sheet6"><div class="frame"><div class="frame-in">
     <div class="shead">
-      <span data-mark="40"></span>
+      <span data-mark="46" data-mark-flat></span>
       <div class="ti">
-        <h1>MHPSS 5Ws activity report &mdash; scan to open</h1>
-        <span class="np">मानसिक स्वास्थ्य र मनोसामाजिक सहयोग &mdash; ५डब्ल्यू क्रियाकलाप प्रतिवेदन</span>
-        <div class="who">स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय / Ministry of Health and Food
-        Safety &middot; EDCD &middot; WHO Nepal &middot; MHPSS Technical Working Group, Health Cluster
-        &middot; Rasuwa&ndash;Bhotekoshi flood response</div>
+        <div class="kick" data-i18n="cards.kick">Printable form cards</div>
+        <h1 data-i18n="cards.h1">MHPSS Nepal field forms &mdash; scan to open</h1>
+        <div class="who">स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय / Ministry of Health and Food Safety &middot; EDCD &middot; WHO Nepal &middot; MHPSS Technical Working Group, Health Cluster &middot; Rasuwa&ndash;Bhotekoshi flood response</div>
       </div>
-      <span class="stamp">Supervised trial</span>
     </div>
 
-    <div class="cards">
-
-      <div class="qcard first">
-        <span class="tag">Approved for trial</span>
-        <div class="nm">Activity report (5Ws)</div>
-        <div class="nmnp">क्रियाकलाप प्रतिवेदन</div>
-        <p class="use">One report per organisation, per site, per day. Who did what, where,
-        how many people. This is the form the coordination figures are built from.</p>
-        <p class="usenp">प्रति संस्था, प्रति स्थल, प्रति दिन एक प्रतिवेदन।</p>
-        <div class="qwrap" data-qr="5ws"></div>
-        <div class="qurl" data-qu="5ws"></div>
-      </div>
-
-
+    <div class="inner">
+    <div class="cutnote"><svg class="sc" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 7.8L20 18M8.2 16.2L20 6"/></svg><span data-i18n="cards.cut">Cut along the dashed lines</span></div>
+    <!-- 29 Nov 2026: the sheet carries the same four field forms as the forms page, with the
+         forms page's own wording (lib/directory-status-20261119.js), plus the forms page itself.
+         Before this it showed only the 5Ws card with an outdated trial / device-only notice. -->
+    <div class="cutgrid">
+      <div class="cell wide"><div class="qcard hero k-master">
+        <div class="hl">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2"/></svg><span data-i18n="d2.eyebrow">MHPSS Nepal · Field forms</span></span>
+          <div class="nm" data-i18n="cards.allT">All field forms</div>
+          <p class="use" data-i18n="cards.allS">One link for every form a field worker needs. Open it, then pick the form for your task.</p>
+          <ol class="steps">
+            <li><b>1</b><span data-i18n="cards.s1">Scan the code with the phone camera</span></li>
+            <li><b>2</b><span data-i18n="cards.s2">Choose the form for your task</span></li>
+            <li><b>3</b><span data-i18n="cards.s3">Sign in to send the report</span></li>
+          </ol>
+        </div>
+        <div class="qbox">
+          <div class="qwrap" data-qr="master"></div>
+          <div class="scan" data-i18n="cards.scan">Scan to open</div>
+          <div class="qurl" data-qu="master"></div>
+        </div>
+      </div></div>
+      <div class="cell"><div class="qcard k-5ws">
+        <div class="band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span class="tag" data-i18n="dir.5ws.tag"></span></div>
+        <div class="bd">
+          <div class="nm" data-i18n="dir.5ws.title"></div>
+          <p class="use" data-i18n="dir.5ws.status"></p>
+        </div>
+        <div class="qbox">
+          <div class="qwrap" data-qr="5ws"></div>
+          <div class="scan" data-i18n="cards.scan">Scan to open</div>
+          <div class="qurl" data-qu="5ws"></div>
+        </div>
+      </div></div>
+      <div class="cell"><div class="qcard k-training">
+        <div class="band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5V11M21 9v5"/></svg><span class="tag" data-i18n="dir.training.tag"></span></div>
+        <div class="bd">
+          <div class="nm" data-i18n="dir.training.title"></div>
+          <p class="use" data-i18n="dir.training.status"></p>
+        </div>
+        <div class="qbox">
+          <div class="qwrap" data-qr="training"></div>
+          <div class="scan" data-i18n="cards.scan">Scan to open</div>
+          <div class="qurl" data-qu="training"></div>
+        </div>
+      </div></div>
+      <div class="cell"><div class="qcard k-directory">
+        <div class="band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span class="tag" data-i18n="dir.directory.tag"></span></div>
+        <div class="bd">
+          <div class="nm" data-i18n="dir.directory.title"></div>
+          <p class="use" data-i18n="dir.directory.status"></p>
+        </div>
+        <div class="qbox">
+          <div class="qwrap" data-qr="directory"></div>
+          <div class="scan" data-i18n="cards.scan">Scan to open</div>
+          <div class="qurl" data-qu="directory"></div>
+        </div>
+      </div></div>
+      <div class="cell"><div class="qcard k-grief">
+        <div class="band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg><span class="tag" data-i18n="dir.grief.tag"></span></div>
+        <div class="bd">
+          <div class="nm" data-i18n="dir.grief.title"></div>
+          <p class="use" data-i18n="dir.grief.status"></p>
+        </div>
+        <div class="qbox">
+          <div class="qwrap" data-qr="grief"></div>
+          <div class="scan" data-i18n="cards.scan">Scan to open</div>
+          <div class="qurl" data-qu="grief"></div>
+        </div>
+      </div></div>
     </div>
 
     <div class="sfoot">
-      <div class="row">
-        <div>
-          <p><b>Device copy only.</b> This 5Ws form currently saves on the device. Export a copy; automatic server delivery is not connected. Offline operation has not been verified for this release.</p>
-          <p><b>No names.</b> The 5Ws form will not accept a name, a phone number, a date
-          of birth or a national ID. If a field seems to want one, it does not &mdash; use the
-          code.</p>
-        </div>
-        <div>
-          <p lang="en"><b>Delivery notice:</b> device copy only; see the English notice. Updated Nepali operational wording awaits review.</p>
-          <p><b>नाम लेख्नु पर्दैन।</b> ५डब्ल्यू फारमले नाम, फोन नम्बर, जन्म मिति वा परिचयपत्र नम्बर
-          स्वीकार गर्दैनन्।</p>
-        </div>
-      </div>
-      <p style="margin-top:3mm">This sheet carries the 5Ws form only. Other forms and read-only templates are in the form directory. A QR link does not establish delivery or grant record access. &nbsp;<span id="cardHost"></span></p>
+      <div class="sbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9.4 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 13.5l2 2 3.5-4"/></svg><div><h2 data-i18n="cards.sentT">When a report counts as sent</h2><p data-i18n="d2.note" data-i18n-html></p></div></div>
+      <div class="sbox alt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></svg><div><h2 data-i18n="cards.goodT">Good to know</h2><p><span data-i18n="cards.foot">A QR code only opens the form; sending a report still needs sign-in. Registrations and practice forms are on the forms page.</span> <span id="cardHost"></span></p></div></div>
     </div>
-
-  </div>
+    </div>
+  </div></div></div>
 </div>
 
 <script src="qr-trial.js"></script>
@@ -241,6 +353,26 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 </script>
 <script src="lib/visit-meter.js" defer></script>
 <script src="../hub/assets/i18n-strings.js"></script>
+<script src="lib/directory-status-20261119.js"></script>
+<script>
+/* The sheet's own lines (29 Nov 2026), English in both languages like the forms page wording above. */
+(function(){var S=window.I18N_STRINGS=window.I18N_STRINGS||{},L={
+"cards.lead":"The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.",
+"cards.print":"Print this sheet",
+"cards.h1":"MHPSS Nepal field forms \u2014 scan to open",
+"cards.allT":"All field forms",
+"cards.allS":"One link for every form a field worker needs. Open it, then pick the form for your task.",
+"cards.kick":"Printable form cards",
+"cards.cut":"Cut along the dashed lines",
+"cards.scan":"Scan to open",
+"cards.s1":"Scan the code with the phone camera",
+"cards.s2":"Choose the form for your task",
+"cards.s3":"Sign in to send the report",
+"cards.sentT":"When a report counts as sent",
+"cards.goodT":"Good to know",
+"cards.foot":"A QR code only opens the form; sending a report still needs sign-in. Registrations and practice forms are on the forms page."};
+["en","ne"].forEach(function(l){S[l]=S[l]||{};Object.assign(S[l],L)})})();
+</script>
 <script src="../hub/assets/i18n.js"></script>
 </body>
 </html>
