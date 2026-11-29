@@ -14,17 +14,20 @@
 <style>
 /* ---------------------------------------------------------------------
    A PRINT SHEET, not a web page. Asked for by the MHPSS data system review
-   of 16 September 2026 and flagged urgent there. For the supervised trial,
-   only the approved 5Ws form is present on the handout.
+   of 16 September 2026. Linked from the website footer ("Printable form
+   cards") and from the forms page ("Printable card sheet").
 
-   Two deliberate departures from the rest of the site:
+   29 Nov 2026: the sheet carries the same field forms as the forms page --
+   the forms page itself, the 5Ws activity report, the training report, the
+   Referral Directory and the Grief Conversation -- in the forms page's own
+   words (lib/directory-status-20261119.js), so the two never disagree; the sheet's own few lines sit in a small script below. That
+   wording is English in both languages until a person writes the Nepali, so
+   the cards are English too; the header keeps the Ministry name in both
+   scripts. The earlier sheet held the 5Ws card alone with a supervised-trial
+   stamp and a device-copy-only notice that no longer described the forms.
 
-   · BOTH LANGUAGES ARE ON THE CARD. Every other page carries a language
-     switch; a printed card cannot switch, and the person holding it may
-     read either language. So English and Nepali sit together on the card
-     and assets/i18n.js is not loaded here at all.
-   · IT IS LAID OUT IN MILLIMETRES. The single trial card leaves the QR big enough
-     for a cheap phone camera to read across a table.
+   · IT IS LAID OUT IN MILLIMETRES, so the QR stays big enough for a cheap
+     phone camera to read across a table, two cards per row on A4.
 
    The QR matrices come from qr-trial.js. They are pre-computed, so they
    render with no signal, and the address is inside the matrix -- see the
@@ -63,6 +66,7 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 .qcard .nmnp{font-size:12px;font-weight:600;color:var(--hc-ink);line-height:1.3;
              margin-top:1px}
 .qcard .use{font-size:10.5px;line-height:1.5;color:var(--hc-mute);margin:4px 0 0}
+.qcard .use,.sfoot p,.pbar span{text-align:justify;hyphens:none;overflow-wrap:normal}
 .qcard .usenp{font-size:10px;line-height:1.5;color:var(--hc-mute);margin:2px 0 0}
 .qcard .qwrap{margin:4mm auto 0;width:38mm}
 .qcard .qwrap svg{display:block;width:100%;height:auto;border:1px solid var(--grey-2)}
@@ -134,57 +138,64 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
     <a href="index.html">All forms</a>
   </div>
   <div class="pbar noprint">
-    5Ws activity-report card. Device saving and server delivery are separate.
-    <a class="gbtn crimson" href="#" id="printBtn">Print this sheet</a>
+    <span data-i18n="cards.lead">The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.</span>
+    <a class="gbtn crimson" href="#" id="printBtn" data-i18n="cards.print">Print this sheet</a>
   </div>
 
   <div class="sheet6">
-
     <div class="shead">
       <span data-mark="40"></span>
       <div class="ti">
-        <h1>MHPSS 5Ws activity report &mdash; scan to open</h1>
-        <span class="np">मानसिक स्वास्थ्य र मनोसामाजिक सहयोग &mdash; ५डब्ल्यू क्रियाकलाप प्रतिवेदन</span>
-        <div class="who">स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय / Ministry of Health and Food
-        Safety &middot; EDCD &middot; WHO Nepal &middot; MHPSS Technical Working Group, Health Cluster
-        &middot; Rasuwa&ndash;Bhotekoshi flood response</div>
+        <h1 data-i18n="cards.h1">MHPSS Nepal field forms &mdash; scan to open</h1>
+        <div class="who">स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय / Ministry of Health and Food Safety &middot; EDCD &middot; WHO Nepal &middot; MHPSS Technical Working Group, Health Cluster &middot; Rasuwa&ndash;Bhotekoshi flood response</div>
       </div>
-      <span class="stamp">Supervised trial</span>
     </div>
 
+    <!-- 29 Nov 2026: the sheet carries the same four field forms as the forms page, with the
+         forms page's own wording (lib/directory-status-20261119.js), plus the forms page itself.
+         Before this it showed only the 5Ws card with an outdated trial / device-only notice. -->
     <div class="cards">
-
       <div class="qcard first">
-        <span class="tag">Approved for trial</span>
-        <div class="nm">Activity report (5Ws)</div>
-        <div class="nmnp">क्रियाकलाप प्रतिवेदन</div>
-        <p class="use">One report per organisation, per site, per day. Who did what, where,
-        how many people. This is the form the coordination figures are built from.</p>
-        <p class="usenp">प्रति संस्था, प्रति स्थल, प्रति दिन एक प्रतिवेदन।</p>
+        <span class="tag" data-i18n="d2.eyebrow">MHPSS Nepal · Field forms</span>
+        <div class="nm" data-i18n="cards.allT">All field forms</div>
+        <p class="use" data-i18n="cards.allS">One link for every form a field worker needs. Open it, then pick the form for your task.</p>
+        <div class="qwrap" data-qr="master"></div>
+        <div class="qurl" data-qu="master"></div>
+      </div>
+      <div class="qcard">
+        <span class="tag" data-i18n="dir.5ws.tag"></span>
+        <div class="nm" data-i18n="dir.5ws.title"></div>
+        <p class="use" data-i18n="dir.5ws.status"></p>
         <div class="qwrap" data-qr="5ws"></div>
         <div class="qurl" data-qu="5ws"></div>
       </div>
-
-
+      <div class="qcard">
+        <span class="tag" data-i18n="dir.training.tag"></span>
+        <div class="nm" data-i18n="dir.training.title"></div>
+        <p class="use" data-i18n="dir.training.status"></p>
+        <div class="qwrap" data-qr="training"></div>
+        <div class="qurl" data-qu="training"></div>
+      </div>
+      <div class="qcard">
+        <span class="tag" data-i18n="dir.directory.tag"></span>
+        <div class="nm" data-i18n="dir.directory.title"></div>
+        <p class="use" data-i18n="dir.directory.status"></p>
+        <div class="qwrap" data-qr="directory"></div>
+        <div class="qurl" data-qu="directory"></div>
+      </div>
+      <div class="qcard">
+        <span class="tag" data-i18n="dir.grief.tag"></span>
+        <div class="nm" data-i18n="dir.grief.title"></div>
+        <p class="use" data-i18n="dir.grief.status"></p>
+        <div class="qwrap" data-qr="grief"></div>
+        <div class="qurl" data-qu="grief"></div>
+      </div>
     </div>
 
     <div class="sfoot">
-      <div class="row">
-        <div>
-          <p><b>Device copy only.</b> This 5Ws form currently saves on the device. Export a copy; automatic server delivery is not connected. Offline operation has not been verified for this release.</p>
-          <p><b>No names.</b> The 5Ws form will not accept a name, a phone number, a date
-          of birth or a national ID. If a field seems to want one, it does not &mdash; use the
-          code.</p>
-        </div>
-        <div>
-          <p lang="en"><b>Delivery notice:</b> device copy only; see the English notice. Updated Nepali operational wording awaits review.</p>
-          <p><b>नाम लेख्नु पर्दैन।</b> ५डब्ल्यू फारमले नाम, फोन नम्बर, जन्म मिति वा परिचयपत्र नम्बर
-          स्वीकार गर्दैनन्।</p>
-        </div>
-      </div>
-      <p style="margin-top:3mm">This sheet carries the 5Ws form only. Other forms and read-only templates are in the form directory. A QR link does not establish delivery or grant record access. &nbsp;<span id="cardHost"></span></p>
+      <p data-i18n="d2.note" data-i18n-html></p>
+      <p style="margin-top:3mm"><span data-i18n="cards.foot">A QR code only opens the form; sending a report still needs sign-in. Registrations and practice forms are on the forms page.</span> &nbsp;<span id="cardHost"></span></p>
     </div>
-
   </div>
 </div>
 
@@ -241,6 +252,18 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 </script>
 <script src="lib/visit-meter.js" defer></script>
 <script src="../hub/assets/i18n-strings.js"></script>
+<script src="lib/directory-status-20261119.js"></script>
+<script>
+/* The sheet's own lines (29 Nov 2026), English in both languages like the forms page wording above. */
+(function(){var S=window.I18N_STRINGS=window.I18N_STRINGS||{},L={
+"cards.lead":"The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.",
+"cards.print":"Print this sheet",
+"cards.h1":"MHPSS Nepal field forms \u2014 scan to open",
+"cards.allT":"All field forms",
+"cards.allS":"One link for every form a field worker needs. Open it, then pick the form for your task.",
+"cards.foot":"A QR code only opens the form; sending a report still needs sign-in. Registrations and practice forms are on the forms page."};
+["en","ne"].forEach(function(l){S[l]=S[l]||{};Object.assign(S[l],L)})})();
+</script>
 <script src="../hub/assets/i18n.js"></script>
 </body>
 </html>

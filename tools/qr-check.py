@@ -32,7 +32,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QRJS = os.path.join(ROOT, "qr-trial.js")
 CONF = os.path.join(ROOT, "tools", "site.conf")
-ALLOWED_CARD_KEYS = {"5ws"}
+# 29 Nov 2026: the sheet carries the forms page and its four field forms (was 5Ws only during the supervised trial)
+ALLOWED_CARD_KEYS = {"master", "5ws", "training", "directory", "grief"}
 ALLOWED_QR_URLS = {
     "master": "/form/",
     "5ws": "/form/5ws-report.html",
@@ -195,7 +196,7 @@ def cards():
     have = set(re.findall(r'^"([a-z0-9]+)":\{', qr, re.M))
     unexpected = [k for k in want if k not in ALLOWED_CARD_KEYS]
     if unexpected:
-        return 1, "the trial card sheet exposes unapproved keys: %s" % ", ".join(unexpected)
+        return 1, "the card sheet exposes unapproved keys: %s" % ", ".join(unexpected)
     missing = [k for k in want if k not in have]
     if missing:
         return 1, "the card sheet asks for %s, which qr-trial.js does not hold" % ", ".join(missing)
