@@ -31,12 +31,16 @@
    v43 follows the sibling hub's store.js header correction (hub e231549):
    the header now describes the register bridge the file actually has.
    store.js is a precached asset, so that change does not reach an
-   installed phone until this name changes too. */
-const CACHE = "mhpss-np-field-v76";
+   installed phone until this name changes too.
+   v77 (29 Nov 2026) precaches lib/visit-meter.js, the visit counter now
+   loaded by the live form pages; without the bump installed phones would
+   keep v76 and fetch the new script only when online. */
+const CACHE = "mhpss-np-field-v77";
 
 const PRECACHE = [
   "./",
   "index.html",
+  "lib/visit-meter.js",
   "lib/directory-status-20261119.js",
   "review/contact.html",
   "review/contact-instrument.html",
