@@ -32,9 +32,11 @@ class GriefRegistration(unittest.TestCase):
         self.assertIn('r.code=ed?ed.code:code()', G)  # new records get code(); a corrected record keeps its code (19 Nov 2026)
 
     def test_notice_says_who_sees_names(self):
-        # Decision 1B/1A (19 Nov 2026): the organisation and the MHPSS coordination team can see names and
-        # phone numbers; never published or on a dashboard. The old organisation-only promise must not return.
-        self.assertIn('the MHPSS coordination team can also see them to follow up', G)
+        # Decision 1B/1A (19 Nov 2026) said the organisation and the MHPSS coordination team could see names and
+        # phone numbers. Superseded 30 Nov 2026 (Q4): only the recording organisation and the system
+        # administrators; coordination sees totals (test_grief_identifier_notice.py). Never published or on a dashboard.
+        self.assertIn('Only your organisation and the system administrators can see them', G)
+        self.assertNotIn('coordination team can also see them', G)
         self.assertIn('never published or shown on any dashboard', G)
         self.assertNotIn('never sent to coordination', G)
 
