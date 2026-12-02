@@ -433,7 +433,7 @@ progress();
 <script>/* 24 Nov 2026: Clear form also hides the previous status box. */(function(){var b=document.getElementById("resetBtn");if(b)b.addEventListener("click",function(){["saved","errors"].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.add("hidden")})})})();</script>
 <script>/* 25 Nov 2026: typed values that the server would refuse are corrected while typing: the referral number keeps Latin digits and + ( ) / . - space (Nepali digits become Latin, a comma becomes /), up to 80 characters; a ward loses leading zeros. */(function(){function on(id,ev,fix){var e=document.getElementById(id);if(e)e.addEventListener(ev,function(){var v=fix(e.value);if(v!==e.value)e.value=v})}on("refPhone","input",function(v){return v.replace(/[\u0966-\u096F]/g,function(d){return String(d.charCodeAt(0)-0x966)}).replace(/[,;|]/g,"/").replace(/[^0-9+()\/. -]/g,"").slice(0,80)});on("ward","change",function(v){return v.replace(/^0+/,"")});})();</script>
 <script src="../lib/form-send.js?v=20261125a"></script>
-<script src="../lib/directory-confirm.js?v=20261202e"></script>
+<script src="../lib/directory-confirm.js?v=20261202f"></script>
 <script src="../lib/visit-meter.js" defer></script>
 </body>
 </html>

@@ -45,7 +45,7 @@ class Confirm(unittest.TestCase):
         # Adib 2 Dec 2026: per place, still running or not, days and hours, referral phone (if any)
         # with permission to publish; type of service with agreed definition and MSP activity.
         self.assertIn('["running", "Still running"], ["stopped", "Stopped"], ["unsure", "Not sure"]', JS)
-        self.assertIn('p.status === "running" && !(p.hours || "").trim()', JS)
+        self.assertIn('if (p.status === "running" && (!timeText(p) || (!(p.days || []).length && NODAYS.indexOf(p.time) < 0))) return false;', JS)
         self.assertIn('This number may be shown on the public directory', JS)
         self.assertIn('"MSP activity "', JS)
         self.assertNotRegex(JS, r'type: "email"')
@@ -53,6 +53,16 @@ class Confirm(unittest.TestCase):
 
     def test_other_needs_a_description(self):
         self.assertIn('(c !== "10" || (st.other || "").trim())', JS)
+
+
+    def test_clicks_not_typing_2dec2026(self):
+        # Adib 2 Dec 2026: method, days and hours are chosen by clicking; Other opens a text field;
+        # service cards and section bands carry the MSP group colours.
+        self.assertIn('DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]', JS)
+        self.assertIn('"When the team visits", "Other"]', JS)
+        self.assertIn('chips(((L.methods || {})[c] || []).concat(["Other"])', JS)
+        self.assertIn('function paint(el, c)', JS)
+        self.assertIn('class: "dv-sec"', JS)
 
 
 if __name__ == '__main__':
