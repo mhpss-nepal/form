@@ -142,6 +142,7 @@ details.about>summary{cursor:pointer;list-style:revert}details.about[open]>summa
 <p class="lead" data-i18n="dirf.044">Tick every MHPSS service delivered at this place. The list and codes follow the MSP service directory tool (Tool 3B), so this directory feeds the MSP gap analysis without re-coding.</p>
 <div class="checks two" id="services"></div>
 <input class="hidden" type="text" id="serviceOther" name="serviceOther" placeholder="Describe the other service" data-i18n-ph="dirf.045" maxlength="300">
+<div class="hidden" id="methodWrap"><label class="f" for="counsellingMethod" data-i18n="dirf.method">Type or method of counselling or intervention</label><p class="help" data-i18n="dirf.method.help">Needed when 7, 11 or 12 is ticked, e.g. individual counselling, family counselling, group counselling, PFA, Problem Management Plus (PM+).</p><input type="text" id="counsellingMethod" name="counsellingMethod" maxlength="300"></div>
 <label class="f" style="margin-top:18px"><span data-i18n="dirf.046">Protection and GBV services linked to MHPSS</span> <span class="opt" data-i18n="dirf.047">— tick what is offered at this same place</span></label>
 <p class="help" data-i18n="dirf.048">Categories follow the Protection Cluster referral pathway used by partners in Nepal, so one directory serves both. MSP numbers are shown where the MSP covers the service.</p>
 <div class="checks two" id="crossServices"></div>
@@ -306,14 +307,17 @@ const GEO = {"districts":[{"c":"RAS","p":"NP0329","n":"Rasuwa","pr":"Bagmati"},{
 const SERVICES = [
  {c:"1",n:"Early childhood development",d:"ECD activities for young children and their caregivers, e.g. mother–baby spaces",msp:"3.5"},
  {c:"2",n:"Group activities for children",d:"Group activities for children's mental health and psychosocial well-being",msp:"3.6"},
- {c:"3",n:"Group activities for adults",d:"Structured group activities to support mental health and psychosocial well-being",msp:"—"},
+ {c:"3",n:"Group activities for adults",d:"Structured group activities to support mental health and psychosocial well-being",msp:"3.4, 3.7"},
  {c:"4",n:"Safe spaces for women and girls with MHPSS activities",d:"MHPSS activities through women and girls safe spaces",msp:"3.9",sensitive:true},
  {c:"5",n:"Psychosocial support integrated in education",d:"Support to teachers, education personnel and/or children",msp:"3.8"},
  {c:"6",n:"Mental health integrated with general health care",d:"Mental health care by general health providers using guidelines such as mhGAP-HIG",msp:"3.10"},
  {c:"7",n:"Psychological interventions",d:"Manualised psychological interventions by trained non-specialists, outside general health care",msp:"3.12"},
  {c:"8",n:"Specialised mental health care outside psychiatric hospitals",d:"Care by specialists (psychiatrists, psychologists) at general hospitals, community centres or by community mental health teams",msp:"—"},
  {c:"9",n:"Psychiatric hospitals and other institutions",d:"Inpatient treatment in psychiatric hospitals and other institutions",msp:"3.14"},
- {c:"10",n:"Other",d:"Another focused MHPSS service — describe it below",msp:"—"}];
+ {c:"10",n:"Other",d:"Another focused MHPSS service — describe it below",msp:"—"},
+ /* 2 Dec 2026, Coordinator: Nepal additions to Tool 3B (hub codes.js DIRECTORY_SERVICES). 12 is basic counselling, not MSP 3.12. */
+ {c:"11",n:"Psychological first aid / basic psychosocial support",d:"PFA and other first, supportive contact with people in distress",msp:"3.2"},
+ {c:"12",n:"Psychosocial counselling",d:"Individual, group or family counselling; name the type or method below",msp:"—"}];
 const CROSS = [
  {c:"CM-GBV",n:"GBV case management",msp:"3.13",pc:"Case Management GBV"},
  {c:"CM-CP",n:"Child protection case management",msp:"3.13",pc:"Case Management CP"},
@@ -358,8 +362,9 @@ chk($("#groups"),GROUPS.filter(c=>!/^Other/.test(c.n)).map(c=>({v:c.c,t:c.n})),"
 $("#org").onchange=e=>$("#orgOther").classList.toggle("hidden",e.target.value!=="OTHER");
 $("#province").onchange=e=>{const ds=GEO.districts.filter(d=>d.pr===e.target.value).sort((a,b)=>a.n.localeCompare(b.n));opt($("#district"),ds.map(d=>({v:d.c,t:d.n})),"Choose…");$("#district").disabled=!ds.length;opt($("#palika"),[],"Choose a district first","dirf.chooseDistrict");$("#palika").disabled=true;progress()};
 $("#district").onchange=e=>{const ps=GEO.palikas.filter(p=>p.d===e.target.value).sort((a,b)=>a.n.localeCompare(b.n));opt($("#palika"),ps.map(p=>({v:p.p,t:p.n})),"Choose…");$("#palika").disabled=!ps.length;progress()};
+const METHOD_CODES=["7","11","12"];function svcTicked(c){return $$("input[name=services]:checked").some(i=>i.value===c)}
 function sensitiveNow(){return $$("input[name=services]:checked").some(i=>i.value==="4")||$$("input[name=crossServices]:checked").some(i=>(CROSS.find(c=>c.c===i.value)||{}).sensitive)}
-$("#f").addEventListener("change",e=>{if(!/^(services|crossServices)$/.test(e.target.name))return;const v=$$("input[name=services]:checked").map(i=>i.value);$("#serviceOther").classList.toggle("hidden",!v.includes("10"));const s=sensitiveNow();$("#safeWarn").classList.toggle("hidden",!s);$$("input[name=pinVisibility]").forEach(r=>{if(s){r.disabled=r.value==="public";if(r.value==="internal"&&$("input[name=pinVisibility][value=public]").checked)r.checked=true}else r.disabled=false});progress()});
+$("#f").addEventListener("change",e=>{if(!/^(services|crossServices)$/.test(e.target.name))return;const v=$$("input[name=services]:checked").map(i=>i.value);$("#serviceOther").classList.toggle("hidden",!v.includes("10"));$("#methodWrap").classList.toggle("hidden",!METHOD_CODES.some(c=>v.includes(c)));const s=sensitiveNow();$("#safeWarn").classList.toggle("hidden",!s);$$("input[name=pinVisibility]").forEach(r=>{if(s){r.disabled=r.value==="public";if(r.value==="internal"&&$("input[name=pinVisibility][value=public]").checked)r.checked=true}else r.disabled=false});progress()});
 // map
 const map=L.map("map",{scrollWheelZoom:false}).setView([28.0,85.3],7);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
@@ -373,7 +378,7 @@ $("#clearPin").onclick=()=>{if(pin){map.removeLayer(pin);pin=null}$("#coords").t
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));["form","dir","gaps","about"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));if(b.dataset.tab==="form")setTimeout(()=>map.invalidateSize(),50);if(b.dataset.tab==="dir")renderDir();if(b.dataset.tab==="gaps")renderGaps()});
 // progress
 function val(n){return $$(`[name=${n}]`).some(i=>(i.type==="checkbox"||i.type==="radio")?i.checked:i.value.trim())}
-function progress(){const cont=$$("input[name=continuity]:checked")[0];const s={1:val("org"),2:val("palika")&&val("placeName")&&val("facility")&&!!pin,3:val("services")||val("crossServices"),4:val("gender")&&val("age"),5:val("refPhone")&&val("hours")&&val("cost"),6:val("status")&&!!cont&&(cont.value!=="project"||!!$("#until").value||$("#untilUnknown").checked),7:true,8:$("#consentPublish").checked&&$("#consentCorrect").checked&&val("confName")&&val("confRole")};$$("#steps li").forEach(li=>{const k=li.dataset.s;li.classList.toggle("done",k==="7"?$("#mspOn").checked:!!s[k])});return s}
+function progress(){const cont=$$("input[name=continuity]:checked")[0];const s={1:val("org"),2:val("palika")&&val("placeName")&&val("facility")&&!!pin,3:(val("services")||val("crossServices"))&&(!svcTicked("10")||val("serviceOther"))&&(!METHOD_CODES.some(svcTicked)||val("counsellingMethod")),4:val("gender")&&val("age"),5:val("refPhone")&&val("hours")&&val("cost"),6:val("status")&&!!cont&&(cont.value!=="project"||!!$("#until").value||$("#untilUnknown").checked),7:true,8:$("#consentPublish").checked&&$("#consentCorrect").checked&&val("confName")&&val("confRole")};$$("#steps li").forEach(li=>{const k=li.dataset.s;li.classList.toggle("done",k==="7"?$("#mspOn").checked:!!s[k])});return s}
 $("#f").addEventListener("input",progress);$("#f").addEventListener("change",progress);
 function alertBox(m){const e=$("#errors");e.innerHTML=m;e.classList.remove("hidden")}
 function localDate(){const d=new Date(),z=n=>String(n).padStart(2,"0");return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
@@ -390,13 +395,14 @@ $("#f").onsubmit=e=>{e.preventDefault();$("#errors").classList.add("hidden");$("
  const p=pin.getLatLng();r.lat=+p.lat.toFixed(5);r.lng=+p.lng.toFixed(5);r.pinAccuracyM=pinAcc!=null?Math.round(pinAcc):null;
  if(sensitiveNow()&&r.pinVisibility==="public")r.pinVisibility="internal";
  ["crossServices","missingRoles"].forEach(k=>r[k]=[].concat(r[k]||[]));
- r.mspActivities=[...new Set(r.services.map(c=>SERVICES.find(s=>s.c===c).msp).concat(r.crossServices.map(c=>CROSS.find(s=>s.c===c).msp||"—")).filter(m=>m!=="—"))].sort();
+ if(!METHOD_CODES.some(c=>r.services.includes(c)))r.counsellingMethod="";
+ r.mspActivities=[...new Set(r.services.flatMap(c=>SERVICES.find(s=>s.c===c).msp.split(", ")).concat(r.crossServices.map(c=>CROSS.find(s=>s.c===c).msp||"—")).filter(m=>m!=="—"))].sort();
  if(window.FORM_SEND_RECORDER){const rb=FORM_SEND_RECORDER();if(rb===false)return;if(rb)r.recordedBy=rb}r.savedOn=localDate();r.schema="np-directory-0.2";
  r.id="SP"+Math.abs([...(r.org+r.palika+r.placeName.toLowerCase())].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)).toString(36).toUpperCase();
  const l=read(),i=l.findIndex(x=>x.id===r.id);if(i>=0)l[i]=r;else l.push(r);write(l);window.FORM_SEND_AFTER_SAVE&&setTimeout(FORM_SEND_AFTER_SAVE,0);
  const sv=$("#saved");sv.innerHTML=(i>=0?T("dirf.msg.updated","Updated on this device:"):T("dirf.msg.saved","Saved on this device:"))+` <b>${r.placeName}</b> (${r.id}). ${T("dirf.msg.count","Entries saved here:")} ${l.length}. ${T("dirf.msg.export","Signed in, the record is sent to the server; Export saved (CSV) keeps a copy for your organisation.")}`;sv.classList.remove("hidden")};
 $("#resetBtn").onclick=()=>{$("#f").reset();$("#clearPin").click();["#district","#palika"].forEach(s=>{$(s).innerHTML="";$(s).disabled=true});$("#safeWarn").classList.add("hidden");progress()};
-$("#exportBtn").onclick=()=>{const l=read();if(!l.length){alertBox(T("dirf.msg.nothing","Nothing saved yet."));return}const cols=["id","org","orgOther","placeName","facility","edcdSetting","continuity","until","untilUnknown","funder","integrated","status","mspMapping","staff","training","manualName","supervision","barriers","province","district","palika","ward","lat","lng","pinVisibility","services","crossServices","mspActivities","otherServices","cadres","missingRoles","capacity","gender","age","groups","languages","criteria","access","refPhone","refEmail","hours","entry","refVia","cost","status","from","until","savedOn"];
+$("#exportBtn").onclick=()=>{const l=read();if(!l.length){alertBox(T("dirf.msg.nothing","Nothing saved yet."));return}const cols=["id","org","orgOther","placeName","facility","edcdSetting","continuity","until","untilUnknown","funder","integrated","status","mspMapping","staff","training","manualName","supervision","barriers","province","district","palika","ward","lat","lng","pinVisibility","services","counsellingMethod","crossServices","mspActivities","otherServices","cadres","missingRoles","capacity","gender","age","groups","languages","criteria","access","refPhone","refEmail","hours","entry","refVia","cost","status","from","until","savedOn"];
  const esc=v=>`"${String(Array.isArray(v)?v.join("; "):(v&&typeof v==="object")?Object.entries(v).map(([k,x])=>k+" "+x.ft+"FT/"+x.pt+"PT").join("; "):v??"").replace(/^([=+\-@\t\r])/,"'$1").replace(/"/g,'""')}"`;const csv="﻿"+cols.join(",")+"\n"+l.map(r=>cols.map(c=>esc(r[c])).join(",")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`referral-directory-${localDate()}.csv`;a.click()};
 // directory
