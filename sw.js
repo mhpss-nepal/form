@@ -37,7 +37,8 @@
    keep v76 and fetch the new script only when online. */
 /* v81 (2 Dec 2026, QC): review/contact-instrument.html and review/referral-outcome.html
    link back with ../ (the "Forms" and "activity report" links answered 404). */
-const CACHE = "mhpss-np-field-v81";
+/* v82 (2 Dec 2026): Referral Directory form adds service codes 11 (PFA / basic PSS) and 12 (psychosocial counselling) and the counselling method for 7, 11, 12. */
+const CACHE = "mhpss-np-field-v82";
 
 const PRECACHE = [
   "./",

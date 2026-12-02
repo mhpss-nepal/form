@@ -53,5 +53,38 @@ class DirectoryUsesTheFiveWsLists(unittest.TestCase):
         self.assertIn('Roles already ticked in section 3 are not listed', self.html)
 
 
+def directory_services():
+    js = ('global.window={};eval(require("fs").readFileSync(process.argv[1],"utf8"));'
+          'console.log(JSON.stringify(window.CODES.DIRECTORY_SERVICES||[]))')
+    return json.loads(subprocess.check_output(['node', '-e', js, str(CODES)], text=True))
+
+
+@unittest.skipUnless(CODES.exists(), 'hub repository not checked out beside form')
+class DirectoryUsesTheTwelveCodes(unittest.TestCase):
+    """2 Dec 2026: the form offers the 12 codes of the hub codebook, in the same order;
+    11 and 12 carry the codebook wording; a method is asked for 7, 11 and 12."""
+    def setUp(self):
+        self.html = FORM.read_text(encoding='utf-8')
+        self.cb = directory_services()
+
+    def test_codes_match_the_codebook(self):
+        if not self.cb:
+            self.skipTest('hub codebook without DIRECTORY_SERVICES yet')
+        form = re.findall(r'\{c:"(\d+)",n:"([^"]+)"', re.search(r'const SERVICES =(.*?)\];', self.html, re.S).group(1))
+        self.assertEqual([c for c, _ in form], [x['code'] for x in self.cb])
+        names = dict(form)
+        for x in self.cb:
+            if x.get('addition'):
+                self.assertEqual(names[x['code']], x['name'])
+
+    def test_method_asked_for_7_11_12(self):
+        self.assertIn('const METHOD_CODES=["7","11","12"]', self.html)
+        self.assertIn('id="counsellingMethod" name="counsellingMethod" maxlength="300"', self.html)
+
+    def test_msp_codes_of_3_split_for_the_server(self):
+        self.assertIn('msp:"3.4, 3.7"', self.html)
+        self.assertIn('.msp.split(", ")', self.html)
+
+
 if __name__ == '__main__':
     unittest.main()

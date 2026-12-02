@@ -9,7 +9,7 @@ from datetime import date,datetime,timedelta,timezone
 from training_contract import Invalid,digest,text,count,geography
 from frozen20.trusted_validator import CODES,members
 SCHEMA='np-directory-0.2'
-SERVICES={str(n) for n in range(1,11)}
+SERVICES={str(n) for n in range(1,13)}  # 2 Dec 2026: 11 PFA / basic PSS, 12 psychosocial counselling (Nepal additions; hub codes.js DIRECTORY_SERVICES)
 CROSS={'CCCM','CM-GBV','CM-CP','CMR','SAFEHOUSE','CHILDSHELTER','LEGAL','LJC','POLICE','HOTLINE','REHAB','TRACING'}
 SENSITIVE_CROSS={'SAFEHOUSE','CHILDSHELTER'}
 OTHER={'Housing or shelter repair','Livelihood or skills','Cash or financial assistance','Material assistance (non-food items)','Nutrition','Education','Physical health care','Physical rehabilitation'}
@@ -20,7 +20,7 @@ REQUIRED={'schema','id','savedOn','org','province','district','palika','placeNam
           'consentPublish','consentCorrect','lat','lng','pinAccuracyM','edcdSetting','integrated'}|LISTS
 OPTIONAL_TEXT={'orgOther':160,'partners':300,'ward':2,'serviceOther':300,'capacity':10,'details':2000,'criteria':300,'languages':200,'access':1000,
                'refEmail':200,'refName':120,'until':7,'untilUnknown':3,'funder':200,'from':7,'mspMapping':3,'manualName':200,'supervision':10,
-               'barriers':2000,'confName':120,'confRole':120,'focalEmail':200,'recordedBy':254}
+               'barriers':2000,'counsellingMethod':300,'confName':120,'confRole':120,'focalEmail':200,'recordedBy':254}
 EMAIL=re.compile(r'[A-Za-z0-9_+.-]+@[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)+')
 
 
@@ -70,7 +70,7 @@ def validate_payload(p):
     _list(p,'gender',{'women','men','girls','boys','gsm'});_list(p,'age',{'0-4','5-9','10-17','18-59','60+'});_list(p,'groups',_codes('TARGET_GROUPS'))
     _list(p,'delivery',{'atplace','outreach','remote'});_list(p,'entry',{'walkin','appointment','referral'});_list(p,'refVia',{'phone','email','inperson','form'})
     _list(p,'training',TRAINING);_list(p,'missingRoles',cadres|{'CASEMGR','MEDLEGAL','FEMALE'})
-    _list(p,'mspActivities',{'3.5','3.6','3.8','3.9','3.10','3.11','3.12','3.13','3.14'})
+    _list(p,'mspActivities',{'3.2','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14'})  # 2 Dec 2026: 3.2 (code 11), 3.4/3.7 (code 3)
     if not p['services'] and not p['crossServices']:raise Invalid('at least one service required')
     if ('10' in p['services'])!=bool(p.get('serviceOther','')):raise Invalid('other service description mismatch')
     if not p['gender'] or not p['age']:raise Invalid('who the service is for is required')
