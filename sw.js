@@ -42,7 +42,8 @@
 /* v84 (2 Dec 2026): confirmation page text left-aligned; a note beside Send counts what is still to complete. */
 /* v85 (2 Dec 2026): simpler partner confirmation: type of service with MSP activity; per place running or stopped, days and hours, referral phone. */
 /* v86 (2 Dec 2026): confirmation page: compact steps and status buttons; mark all places running; copy hours to all places. */
-const CACHE = "mhpss-np-field-v86";
+/* v87 (2 Dec 2026): confirmation page asks a description when the type is 10 Other. */
+const CACHE = "mhpss-np-field-v87";
 
 const PRECACHE = [
   "./",
@@ -121,7 +122,7 @@ const PRECACHE = [
      the OpenStreetMap tile policy forbids bulk prefetching; the GPS position does not need them. */
   "preview/grief-early-assessment.html",
   "preview/referral-directory.html",
-  "lib/directory-confirm.js?v=20261202d",
+  "lib/directory-confirm.js?v=20261202e",
   "lib/form-send.js",
   "lib/form-send.js?v=20261125a",
   "lib/proof-mode.js",

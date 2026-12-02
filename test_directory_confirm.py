@@ -51,5 +51,9 @@ class Confirm(unittest.TestCase):
         self.assertNotRegex(JS, r'type: "email"')
 
 
+    def test_other_needs_a_description(self):
+        self.assertIn('(c !== "10" || (st.other || "").trim())', JS)
+
+
 if __name__ == '__main__':
     unittest.main()
