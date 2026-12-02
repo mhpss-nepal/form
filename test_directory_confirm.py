@@ -65,5 +65,15 @@ class Confirm(unittest.TestCase):
         self.assertIn('class: "dv-sec"', JS)
 
 
+    def test_status_row_3dec2026(self):
+        # Adib 3 Dec 2026: running green, stopped red, not sure yellow; the three choices sit
+        # on the same row as the place name so the list of places stays short.
+        self.assertIn('function statusPick(name, cur, onpick)', JS)
+        self.assertIn('h("div", { class: "dv-lochead" }, [placeName(loc.label), pick])', JS)
+        self.assertIn('".dv-st .s-running{--c:#2e7d32}"', JS)
+        self.assertIn('".dv-st .s-stopped{--c:#c62828}"', JS)
+        self.assertIn('background:#f5c542', JS)
+
+
 if __name__ == '__main__':
     unittest.main()
