@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Partner confirmation mode of the Referral Directory form (Coordinator decision, 2 Dec 2026).
+
+One tool: the confirmation link is the directory form opened with ?confirm=<token>. Locks:
+the form loads the module; the module only reads its own link document and writes create-only
+answers (never reads other answers); the token is the 32-character form the rules accept;
+a method is asked for codes 7, 11 and 12; the page states that nothing is published before
+review and that the name and role stay internal; the module is in the offline precache."""
+import re, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+JS = (ROOT / 'lib' / 'directory-confirm.js').read_text(encoding='utf-8')
+FORM = (ROOT / 'preview' / 'referral-directory.html').read_text(encoding='utf-8')
+SW = (ROOT / 'sw.js').read_text(encoding='utf-8')
+
+
+class Confirm(unittest.TestCase):
+    def test_form_loads_the_module(self):
+        self.assertRegex(FORM, r'<script src="\.\./lib/directory-confirm\.js\?v=\w+"></script>')
+        self.assertRegex(SW, r'"lib/directory-confirm\.js\?v=\w+"')
+
+    def test_only_inert_without_token(self):
+        self.assertIn('if (TOKEN === null) return;', JS)
+
+    def test_reads_own_link_writes_create_only(self):
+        self.assertIn('"/directory_validation/" + TOKEN', JS)
+        self.assertIn('"/directory_validation_responses/" + rec.id', JS)
+        self.assertIn('currentDocument: { exists: false }', JS)
+        self.assertNotRegex(JS, r'directory_validation_responses\?|runQuery|listDocuments')
+        self.assertIn('/^[A-Za-z0-9_-]{32}$/', JS)
+
+    def test_open_stamp_touches_only_openedAt(self):
+        self.assertIn('updateMask: { fieldPaths: [] }', JS)
+        self.assertIn('fieldPath: "openedAt"', JS)
+
+    def test_method_for_7_11_12(self):
+        self.assertIn('METHOD = ["7", "11", "12"]', JS)
+
+    def test_reassurances_on_the_page(self):
+        self.assertIn('Nothing is published until the coordination team has reviewed your answers', JS)
+        self.assertIn('never shown on the website', JS)
+
+    def test_no_contact_fields_requested_from_the_link(self):
+        self.assertNotRegex(JS, r'type: "(email|tel)"')
+
+
+if __name__ == '__main__':
+    unittest.main()
