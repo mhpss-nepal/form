@@ -10,7 +10,7 @@ h1{font-size:clamp(1.3rem,3vw,1.9rem);margin:.1em 0}header small{font-weight:650
 .kpi{background:#fff;border:1px solid #cfdde4;border-radius:10px;padding:10px 14px}.kpi b{display:block;font-size:28px;line-height:1.1;color:#004969}.kpi span{font-size:14px}
 .card{background:#fff;border:1px solid #cfdde4;border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chip{font:inherit;font-size:14px;font-weight:650;border:1px solid #9fb6c1;background:#fff;color:#004969;border-radius:99px;padding:5px 12px;cursor:pointer}
-.chip[aria-pressed=true]{background:#004969;color:#fff}input[type=search]{flex:1 1 200px;font:inherit;padding:6px 10px;border:1px solid #9fb6c1;border-radius:8px}
+.chip[aria-pressed=true]{background:#004969;color:#fff}.sel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650;flex:1 1 180px}.sel select{flex:1;font:inherit;font-weight:400;padding:6px 8px;border:1px solid #9fb6c1;border-radius:8px;background:#fff;min-width:0}input[type=search]{flex:1 1 200px;font:inherit;padding:6px 10px;border:1px solid #9fb6c1;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e1eaee;vertical-align:top}th{font-size:12.5px;color:#56707c;text-transform:uppercase;letter-spacing:.03em}
 .ok{color:#235e45;font-weight:700}.no{color:#8a9aa2}.muted{font-size:13.5px;color:#56707c}
 @media(max-width:640px){thead{display:none}table,tbody,tr,td{display:block}tr{padding:8px 0;border-bottom:1px solid #e1eaee}td{border:0;padding:1px 0}td.loc{font-size:13.5px;color:#56707c}}
@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left
 <p>Each school confirms its location and official phone number through its own link. This page shows only whether a confirmation has been received and when. It shows no contact details. The coordination team checks each answer before the public directory changes.</p>
 <p class="muted" id="meta" aria-live="polite">Loading…</p>
 <div class="kpis" id="kpis"></div>
-<div class="card"><div class="tools" role="group" aria-label="Show"><button class="chip" data-v="all" aria-pressed="true">All schools</button><button class="chip" data-v="no" aria-pressed="false">Not yet received</button><button class="chip" data-v="yes" aria-pressed="false">Received</button><input type="search" id="q" placeholder="Search school or palika"></div>
+<div class="card"><div class="tools" role="group" aria-label="Show"><button class="chip" data-v="all" aria-pressed="true">All schools</button><button class="chip" data-v="no" aria-pressed="false">Not yet received</button><button class="chip" data-v="yes" aria-pressed="false">Received</button></div><div class="tools"><label class="sel">District <select id="fd"><option value="">All districts</option></select></label><label class="sel">Palika <select id="fp"><option value="">All palikas</option></select></label><input type="search" id="q" placeholder="Search school name"></div>
 <table><thead><tr><th>School</th><th>Palika · District</th><th>Confirmation</th></tr></thead><tbody id="rows"></tbody></table></div>
 </main>
 <script>
@@ -33,11 +33,16 @@ const npt=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day
 async function load(){let tok="",out={};do{const r=await fetch(FS+"?pageSize=300&key="+KEY+(tok?"&pageToken="+tok:""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f.school&&f.at)out[f.school.stringValue]=f.at.timestampValue});tok=j.nextPageToken||""}while(tok);got=out;render();by("meta").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit"})+" Nepal time · refreshes every minute."}
 function render(){const ids=Object.keys(SCHOOLS);const n=ids.filter(i=>got[i]).length;const dist={};ids.forEach(i=>{const d=SCHOOLS[i].d;dist[d]=dist[d]||[0,0];dist[d][1]++;if(got[i])dist[d][0]++});
  by("kpis").innerHTML='<div class="kpi"><b>'+n+' / '+ids.length+'</b><span>schools received</span></div>'+Object.keys(dist).sort().map(d=>'<div class="kpi"><b>'+dist[d][0]+' / '+dist[d][1]+'</b><span>'+esc(d)+'</span></div>').join("");
- const q=by("q").value.trim().toLowerCase();
- const rows=ids.filter(i=>(view==="all"||(view==="yes")===!!got[i])&&(!q||(SCHOOLS[i].n+" "+SCHOOLS[i].p+" "+SCHOOLS[i].d).toLowerCase().includes(q))).sort((a,b)=>(SCHOOLS[a].d+SCHOOLS[a].p+SCHOOLS[a].n).localeCompare(SCHOOLS[b].d+SCHOOLS[b].p+SCHOOLS[b].n));
+ const q=by("q").value.trim().toLowerCase(), fd=by("fd").value, fp=by("fp").value;
+ const rows=ids.filter(i=>(view==="all"||(view==="yes")===!!got[i])&&(!fd||SCHOOLS[i].d===fd)&&(!fp||SCHOOLS[i].p===fp)&&(!q||(SCHOOLS[i].n+" "+SCHOOLS[i].p+" "+SCHOOLS[i].d).toLowerCase().includes(q))).sort((a,b)=>(SCHOOLS[a].d+SCHOOLS[a].p+SCHOOLS[a].n).localeCompare(SCHOOLS[b].d+SCHOOLS[b].p+SCHOOLS[b].n));
  by("rows").innerHTML=rows.map(i=>'<tr><td><b>'+esc(SCHOOLS[i].n)+'</b></td><td class="loc">'+esc(SCHOOLS[i].p)+' · '+esc(SCHOOLS[i].d)+'</td><td>'+(got[i]?'<span class="ok">✓ Received '+npt(got[i])+'</span>':'<span class="no">Not yet</span>')+'</td></tr>').join("")||'<tr><td colspan="3" class="muted">No school in this view.</td></tr>'}
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
 by("q").oninput=render;
+const opt=(sel,vals)=>{const keep=sel.value;sel.length=1;vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});sel.value=vals.includes(keep)?keep:""};
+const uniq=a=>[...new Set(a)].sort();
+const fillPal=()=>opt(by("fp"),uniq(Object.values(SCHOOLS).filter(s=>!by("fd").value||s.d===by("fd").value).map(s=>s.p)));
+opt(by("fd"),uniq(Object.values(SCHOOLS).map(s=>s.d)));fillPal();
+by("fd").onchange=()=>{fillPal();render()};by("fp").onchange=render;
 render();load().catch(e=>{by("meta").textContent="The status could not be loaded. Check the connection and reload. ("+e.message+")"});setInterval(()=>load().catch(()=>{}),60000);
 })();
 </script></body></html>
