@@ -4,7 +4,7 @@
 One tool: the confirmation link is the directory form opened with ?confirm=<token>. Locks:
 the form loads the module; the module only reads its own link document and writes create-only
 answers (never reads other answers); the token is the 32-character form the rules accept;
-a method is asked for codes 7, 11 and 12; the page states that nothing is published before
+a method is asked for codes 7, 11 and 12; per place: running, hours, phone with consent to publish; the page states that nothing is published before
 review and that the name and role stay internal; the module is in the offline precache."""
 import re, unittest
 from pathlib import Path
@@ -38,11 +38,17 @@ class Confirm(unittest.TestCase):
         self.assertIn('METHOD = ["7", "11", "12"]', JS)
 
     def test_reassurances_on_the_page(self):
-        self.assertIn('Nothing is published until the coordination team has reviewed your answers', JS)
+        self.assertIn('Nothing is published until the coordination team has checked your answers', JS)
         self.assertIn('never shown on the website', JS)
 
-    def test_no_contact_fields_requested_from_the_link(self):
-        self.assertNotRegex(JS, r'type: "(email|tel)"')
+    def test_simple_version_2dec2026(self):
+        # Adib 2 Dec 2026: per place, still running or not, days and hours, referral phone (if any)
+        # with permission to publish; type of service with agreed definition and MSP activity.
+        self.assertIn('["running", "Still running"], ["stopped", "Stopped"], ["unsure", "Not sure"]', JS)
+        self.assertIn('p.status === "running" && !(p.hours || "").trim()', JS)
+        self.assertIn('This number may be shown on the public directory', JS)
+        self.assertIn('"MSP activity "', JS)
+        self.assertNotRegex(JS, r'type: "email"')
 
 
 if __name__ == '__main__':
