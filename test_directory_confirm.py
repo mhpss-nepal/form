@@ -82,8 +82,20 @@ class Confirm(unittest.TestCase):
         self.assertIn('"Psychological First Aid (PFA)"', JS)
         self.assertIn('h("h3", { text: titleCase(row.activity) })', JS)
         self.assertIn('text: pfa(x)', JS)
-        for step in ('"Check the type"', '"Mark where it runs"', '"About 10 minutes"'):
+        for step in ('"Check each service"', '"Mark where it runs"', '"About 10 minutes"'):
             self.assertIn(step, JS)
+
+
+    def test_role_and_groups_3dec2026(self):
+        # Adib 3 Dec 2026 (Service Directory): per service, does it receive referrals or is it a first
+        # contact that refers on, and who it is for (same TG-* codes as the full directory form). Both required.
+        self.assertIn('ROLES = [["receives", "Yes, we receive referrals"], ["first", "No, we only refer people on"]]', JS)
+        self.assertIn('["TG-COM", "Everyone in the area"]', JS)
+        self.assertIn('function whoOk(st)', JS)
+        self.assertIn('o.role = st.role || ""; o.groups =', JS)
+        self.assertIn('&& whoOk(st)', JS)
+        self.assertIn('&& whoOk(s)', JS)
+        self.assertIn('"MHPSS Service Directory — check your services"', JS)
 
 
 if __name__ == '__main__':
