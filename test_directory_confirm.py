@@ -75,5 +75,16 @@ class Confirm(unittest.TestCase):
         self.assertIn('background:#f5c542', JS)
 
 
+    def test_titles_and_steps_3dec2026(self):
+        # Adib 3 Dec 2026: titles with capitals; "Psychological First Aid (PFA)" written out with the
+        # acronym everywhere; three larger, coloured, simpler step cards.
+        self.assertIn('function titleCase(t)', JS)
+        self.assertIn('"Psychological First Aid (PFA)"', JS)
+        self.assertIn('h("h3", { text: titleCase(row.activity) })', JS)
+        self.assertIn('text: pfa(x)', JS)
+        for step in ('"Check the type"', '"Mark where it runs"', '"About 10 minutes"'):
+            self.assertIn(step, JS)
+
+
 if __name__ == '__main__':
     unittest.main()
