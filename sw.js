@@ -44,7 +44,7 @@
 /* v86 (2 Dec 2026): confirmation page: compact steps and status buttons; mark all places running; copy hours to all places. */
 /* v87 (2 Dec 2026): confirmation page asks a description when the type is 10 Other. */
 /* v88 (2 Dec 2026): confirmation page: method, days and hours by click; services grouped in MSP colours. */
-const CACHE = "mhpss-np-field-v88";
+const CACHE = "mhpss-np-field-v89";
 
 const PRECACHE = [
   "./",
@@ -123,7 +123,7 @@ const PRECACHE = [
      the OpenStreetMap tile policy forbids bulk prefetching; the GPS position does not need them. */
   "preview/grief-early-assessment.html",
   "preview/referral-directory.html",
-  "lib/directory-confirm.js?v=20261202f",
+  "lib/directory-confirm.js?v=20261203a",
   "lib/form-send.js",
   "lib/form-send.js?v=20261125a",
   "lib/proof-mode.js",
