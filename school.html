@@ -700,6 +700,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <label><span data-i18n="tel">Official school phone number (do not enter a personal number)</span><input id="telephone" type="tel" maxlength="24" inputmode="tel" required></label>
 <label class="permission"><input id="publish" type="checkbox"><span data-i18n="permission">This official school number may be shown in the public Referral Directory.</span></label>
 <label class="question" for="role"><span data-i18n="role">Who is confirming?</span></label><select id="role"><option value="" data-i18n="choose2">Choose…</option><option value="nurse" data-i18n="nurse">School Health Nurse</option><option value="head" data-i18n="head">Head teacher</option><option value="staff" data-i18n="staff">Other school staff</option></select>
+<label id="posWrap" hidden><span class="question" data-i18n="position">Your position at the school (please do not write your name)</span><input id="position" type="text" maxlength="60"></label>
 </fieldset>
 <button id="submit" type="button"><span data-i18n="send">Send</span></button><p id="status" role="status" tabindex="-1"></p><p class="muted"><span data-i18n="after">What happens next: the coordination team checks each answer before the map changes. Only the school’s location, its name and, if you allow it, the official number are published. Your name is not asked.</span></p></form></main><script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -727,6 +728,8 @@ Object.assign(DICT,{
  moved:{en:"Pin moved.",ne:null},
  choose2:{en:"Choose…",ne:null},
  staff:{en:"Other school staff",ne:null},
+ position:{en:"Your position at the school (please do not write your name)",ne:null},
+ needpos:{en:"Please write your position at the school, for example office assistant.",ne:null},
  send:{en:"Send",ne:null},
  sending:{en:"Sending…",ne:null},
  sent:{en:"Thank you. Your confirmation has been received.",ne:null},
@@ -755,14 +758,16 @@ function rid(){const a=new Uint8Array(9);crypto.getRandomValues(a);return Array.
 function writes(r){return [
  {update:{name:PROJ+"/shn_confirmations/"+r.id,fields:{event:S(EVENT),school:S(r.school),name:S(r.name),lat:D(r.lat),lon:D(r.lon),moved:B(r.moved),gps:B(r.gps),phone:S(r.phone),publish:B(r.publish),lang:S(r.lang),clientId:S(r.cid),ua:S(r.ua)}.valueOf()},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}},
  {update:{name:PROJ+"/shn_status/"+r.school,fields:{event:S(EVENT),school:S(r.school)}},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}]}]}
-function role(w,r){if(r.role)w[0].update.fields.role=S(r.role);return w}
+function role(w,r){if(r.role)w[0].update.fields.role=S(r.role);if(r.role==='staff'&&r.position)w[0].update.fields.position=S(r.position);return w}
+by('role').addEventListener('change',()=>{by('posWrap').hidden=by('role').value!=='staff'});
 function load(){try{return JSON.parse(localStorage.getItem(OUT)||'[]')}catch(e){return[]}}
 function save(q){try{localStorage.setItem(OUT,JSON.stringify(q))}catch(e){}}
 async function post(r){const res=await fetch(FS+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({writes:role(writes(r),r)})});return res.status}
 async function flush(){const q=load();if(!q.length)return;const left=[];for(const r of q){try{const st=await post(r);if(st===200)continue;if(st===409||st===403){continue}left.push(r)}catch(e){left.push(r)}}save(left);if(!left.length&&currentStatus==='queued')showStatus('sent','ok')}
 by('submit').onclick=async()=>{if(busy)return;const phone=by('telephone').value.trim(), name=by('confirmedName').value.trim();
  if(!active||name.length<2||!/^\+?[0-9०-९][0-9०-९ ()-]{5,22}$/.test(phone))return showStatus('missing','err');
- const ll=marker.getLatLng();const r={id:Date.now().toString(36)+'-'+rid(),school:active,name:name.slice(0,180),lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),moved,gps,phone,publish:by('publish').checked,role:by('role').value,lang,cid:rid(),ua:navigator.userAgent.slice(0,200)};
+ const pos=by('position').value.trim(); if(by('role').value==='staff'&&pos.length<2)return showStatus('needpos','err');
+ const ll=marker.getLatLng();const r={id:Date.now().toString(36)+'-'+rid(),school:active,name:name.slice(0,180),lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),moved,gps,phone,publish:by('publish').checked,role:by('role').value,position:by('role').value==='staff'?pos.slice(0,60):'',lang,cid:rid(),ua:navigator.userAgent.slice(0,200)};
  busy=true;showStatus('sending','');
  try{const st=await post(r);if(st===200){showStatus('sent','ok');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}else if(st>=500||st===429){save(load().concat([r]));showStatus('queued','')}else showStatus('failed','err')}
  catch(e){save(load().concat([r]));showStatus('queued','')}
