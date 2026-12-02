@@ -38,7 +38,8 @@
 /* v81 (2 Dec 2026, QC): review/contact-instrument.html and review/referral-outcome.html
    link back with ../ (the "Forms" and "activity report" links answered 404). */
 /* v82 (2 Dec 2026): Referral Directory form adds service codes 11 (PFA / basic PSS) and 12 (psychosocial counselling) and the counselling method for 7, 11, 12. */
-const CACHE = "mhpss-np-field-v82";
+/* v83 (2 Dec 2026): partner confirmation mode of the Referral Directory form (lib/directory-confirm.js). */
+const CACHE = "mhpss-np-field-v83";
 
 const PRECACHE = [
   "./",
@@ -117,6 +118,7 @@ const PRECACHE = [
      the OpenStreetMap tile policy forbids bulk prefetching; the GPS position does not need them. */
   "preview/grief-early-assessment.html",
   "preview/referral-directory.html",
+  "lib/directory-confirm.js?v=20261202a",
   "lib/form-send.js",
   "lib/form-send.js?v=20261125a",
   "lib/proof-mode.js",
