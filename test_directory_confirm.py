@@ -109,5 +109,15 @@ class Confirm(unittest.TestCase):
         self.assertIn('var YN = { ok: "y-green", other: "y-orange", receives: "y-green", first: "y-red" };', JS)
 
 
+    def test_coordinator_preview_3dec2026(self):
+        # Adib 3 Dec 2026: the hub links page opens a link with &look=1; that view must not stamp openedAt,
+        # keep a draft or send.
+        self.assertIn('LOOK = q.get("look") === "1"', JS)
+        self.assertIn('if (LOOK) return say("Coordinator preview', JS)
+        self.assertLess(JS.index('if (LOOK) return say("Coordinator preview'), JS.index('if (!L.openedAt) fetch('))
+        self.assertIn('if (LOOK) send.disabled = true; else send.addEventListener("click", submit);', JS)
+        self.assertIn('function saveDraft() { if (LOOK) return;', JS)
+
+
 if __name__ == '__main__':
     unittest.main()
