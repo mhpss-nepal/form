@@ -98,5 +98,13 @@ class Confirm(unittest.TestCase):
         self.assertIn('"MHPSS Service Directory — check your services"', JS)
 
 
+    def test_colours_per_choice_3dec2026(self):
+        # Adib 3 Dec 2026: each chip in a row has its own colour (Other grey); yes green, "choose another
+        # type" orange, "only refer people on" red.
+        self.assertIn('var CHIP_COLOURS = [', JS)
+        self.assertIn('x === "Other" ? "#5f6b76"', JS)
+        self.assertIn('var YN = { ok: "y-green", other: "y-orange", receives: "y-green", first: "y-red" };', JS)
+
+
 if __name__ == '__main__':
     unittest.main()
