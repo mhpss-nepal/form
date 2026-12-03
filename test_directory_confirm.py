@@ -96,6 +96,7 @@ class Confirm(unittest.TestCase):
         self.assertIn('&& whoOk(st)', JS)
         self.assertIn('&& whoOk(s)', JS)
         self.assertIn('"MHPSS Service Directory — check your services"', JS)
+        self.assertNotIn('EDCD activity records', JS)  # partner-facing wording, 3 Dec 2026
 
 
     def test_colours_per_choice_3dec2026(self):
