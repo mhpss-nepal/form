@@ -23,5 +23,11 @@ class SchoolStatusEntry(unittest.TestCase):
         self.assertIn('It shows no contact details.', PAGE)
 
 
+    def test_button_colours(self):
+        # not yet confirmed = grey, confirmed = green (Adib, 3 Dec 2026)
+        self.assertIn(".go{display:inline-block", PAGE)
+        self.assertIn("background:#5f6b72", PAGE)
+        self.assertIn(".go.again{background:#0f7a55", PAGE)
+
 if __name__ == '__main__':
     unittest.main()
