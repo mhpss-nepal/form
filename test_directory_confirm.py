@@ -103,6 +103,8 @@ class Confirm(unittest.TestCase):
         # type" orange, "only refer people on" red.
         self.assertIn('var CHIP_COLOURS = [', JS)
         self.assertIn('x === "Other" ? "#5f6b76"', JS)
+        # Adib 3 Dec 2026 (correction): before choosing, a chip is outlined in its colour; chosen = filled.
+        self.assertIn('border:1.5px solid var(--cc,#d6dde5)', JS)
         self.assertIn('var YN = { ok: "y-green", other: "y-orange", receives: "y-green", first: "y-red" };', JS)
 
 
