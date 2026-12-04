@@ -28,6 +28,12 @@ body.institutional-utility .card > label{
 body.fx .step .hint,
 body.institutional-utility .step .hint{text-transform:none !important; letter-spacing:0 !important}
 
+/* 5Ws stepper (Who, Where, What, For whom, Save): ordinary case only */
+body.institutional-utility .steps a{text-transform:none !important; letter-spacing:0 !important}
+
+/* 5Ws: the one-line note under a validation message in the Nepali view */
+body.institutional-utility .iu-language-note{text-align:left !important}
+
 /* column heads, and the column names shown above each cell on a phone */
 body.fx .dis th,
 body.fx table.data th,
