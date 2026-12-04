@@ -23,7 +23,11 @@ class DirectoryCacheHotfix(unittest.TestCase):
                         if 'if (!window.DIRECTORY_STATUS_READY)' in s)
         expected = dictionary((ROOT / MODULE).read_text())
         self.assertEqual(dictionary(fallback), expected)
-        for lang in ('en', 'ne'):
+        # 4 Dec 2026: the door wording is checked on the English entries. The Nepali entries are a
+        # machine draft (nepali-ui-4des2026); what protects the Nepali page is that every label
+        # still has a Nepali entry from this module, so none falls through to an older dictionary.
+        self.assertTrue(set(expected['en']) <= set(expected['ne']))
+        for lang in ('en',):
             labels = expected[lang]
             self.assertEqual([labels['dir.' + key] for key in ('open', 'copy', 'qr')],
                              ['Open form', 'Copy link', 'QR'])
