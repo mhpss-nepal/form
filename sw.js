@@ -47,7 +47,8 @@
 /* v96 (4 Dec 2026): lib/refine-form.css and lib/refine-form.js, plain labels and text of three lines or fewer set flush left on the form pages. */
 /* v97 (6 Dec 2026): lib/palet-bingkai.css, cream page background behind the cards on the form pages (screen only). */
 /* v98 (4 Dec 2026): Nepali drafts for interface text in ../hub/assets/i18n-strings.js (hub home, frame pages, registration forms, closed-form notices). */
-const CACHE = "mhpss-np-field-v98";
+/* v99 (4 Dec 2026): msp-tot language lock in ../hub/assets/i18n.js; Nepali drafts for pwa.js messages, ../hub/assets/brand.js credits, registration forms, workshop page and form cards. */
+const CACHE = "mhpss-np-field-v99";
 
 const PRECACHE = [
   "./",

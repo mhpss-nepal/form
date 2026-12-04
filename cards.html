@@ -198,11 +198,11 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
   <div class="ctop noprint">
     <span data-mark="34"></span>
     <span>
-      <b>Form cards</b>
-      <i>MHPSS Nepal &middot; field forms</i>
+      <b data-i18n="cardsui.title">Form cards</b>
+      <i data-i18n="closed.foot">MHPSS Nepal &middot; field forms</i>
     </span>
     <span class="sp"></span>
-    <a href="index.html">All forms</a>
+    <a href="index.html" data-i18n="cardsui.all">All forms</a>
   </div>
   <div class="pbar noprint">
     <span data-i18n="cards.lead">The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.</span>
@@ -355,7 +355,7 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 <script src="../hub/assets/i18n-strings.js"></script>
 <script src="lib/directory-status-20261119.js"></script>
 <script>
-/* The sheet's own lines (29 Nov 2026), English in both languages like the forms page wording above. */
+/* The sheet's own lines (29 Nov 2026). English is copied to both languages; since 4 Dec 2026 a Nepali machine draft replaces the copy (see below). */
 (function(){var S=window.I18N_STRINGS=window.I18N_STRINGS||{},L={
 "cards.lead":"The field forms as printable cards: print, cut and hand out. Each QR code opens the form on a phone.",
 "cards.print":"Print this sheet",
@@ -371,7 +371,7 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 "cards.sentT":"When a report counts as sent",
 "cards.goodT":"Good to know",
 "cards.foot":"A QR code only opens the form; sending a report still needs sign-in. Registrations and practice forms are on the forms page."};
-["en","ne"].forEach(function(l){S[l]=S[l]||{};Object.assign(S[l],L)})})();
+["en","ne"].forEach(function(l){S[l]=S[l]||{};Object.assign(S[l],L)});/* 4 Dec 2026: Nepali machine draft for the sheet's own lines; English stays authoritative. */var N={"cards.lead": "फिल्ड फारमहरू छाप्न मिल्ने कार्डका रूपमा: छाप्नुहोस्, काट्नुहोस् र बाँड्नुहोस्। हरेक QR कोडले फोनमा फारम खोल्छ।", "cards.print": "यो पाना छाप्नुहोस्", "cards.h1": "MHPSS नेपाल फिल्ड फारम — खोल्न स्क्यान गर्नुहोस्", "cards.allT": "सबै फिल्ड फारम", "cards.allS": "फिल्ड कार्यकर्तालाई चाहिने हरेक फारमका लागि एउटै लिङ्क। यसलाई खोल्नुहोस्, त्यसपछि आफ्नो कामका लागि फारम छान्नुहोस्।", "cards.kick": "छाप्न मिल्ने फारम कार्ड", "cards.cut": "टुक्रे धर्साहरूमा काट्नुहोस्", "cards.scan": "खोल्न स्क्यान गर्नुहोस्", "cards.s1": "फोनको क्यामेराले कोड स्क्यान गर्नुहोस्", "cards.s2": "आफ्नो कामका लागि फारम छान्नुहोस्", "cards.s3": "प्रतिवेदन पठाउन साइन इन गर्नुहोस्", "cards.sentT": "प्रतिवेदन कहिले पठाइएको मानिन्छ", "cards.goodT": "थाहा पाउनुपर्ने कुरा", "cards.foot": "QR कोडले फारम मात्र खोल्छ; प्रतिवेदन पठाउन अझै साइन इन आवश्यक छ। दर्ता र अभ्यासका फारम फारमहरूको पृष्ठमा छन्।"};Object.assign(S.ne,N);var src=S._meta&&S._meta.source;if(src&&src.machine){Object.keys(N).forEach(function(k){if(src.machine.indexOf(k)<0)src.machine.push(k);});}})();
 </script>
 <script src="../hub/assets/i18n.js"></script>
 <script src="lib/refine-form.js"></script>

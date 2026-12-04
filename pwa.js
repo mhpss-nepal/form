@@ -11,6 +11,13 @@
 (function () {
   "use strict";
 
+  /* 4 Dec 2026: the strip's messages come from the shared dictionary when the page has loaded it
+     (Nepali machine draft on the Nepali page); the English here is the fallback. */
+  function L(key, en) {
+    try { var I = window.I18N; if (I && I.lang && I.lang() !== "en") { var v = I.t(key); if (v) return v; } } catch (e) { /* ignore */ }
+    return en;
+  }
+
   var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var standalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -41,7 +48,7 @@
   function dismissable() {
     var x = document.createElement("button");
     x.className = "x"; x.type = "button";
-    x.setAttribute("aria-label", "Dismiss");
+    x.setAttribute("aria-label", L("pwa.dismiss", "Dismiss"));
     x.textContent = "×";
     x.onclick = function () { bar.hidden = true; };
     bar.appendChild(x);
@@ -57,8 +64,8 @@
 
   /* ---------- online / offline ---------- */
   function offline() {
-    show("<b>No signal.</b> The form still works. What you save stays on this phone until you " +
-         "have signal and export it.", "off");
+    show(L("pwa.offline", "<b>No signal.</b> The form still works. What you save stays on this phone until you " +
+         "have signal and export it."), "off");
   }
   function backOnline() {
     if (!bar.hidden && bar.classList.contains("off")) bar.hidden = true;
@@ -66,6 +73,10 @@
   window.addEventListener("offline", offline);
   window.addEventListener("online", backOnline);
   if (!navigator.onLine) offline();
+  /* the dictionary loads after this file: once the page language is known, say it again in that language */
+  document.addEventListener("i18n:changed", function () {
+    if (!navigator.onLine && !bar.hidden && bar.classList.contains("off")) offline();
+  });
 
   /* ---------- service worker ---------- */
   /* isSecureContext, not a protocol string: https AND localhost both qualify,
@@ -97,12 +108,12 @@
         try { reg.update(); } catch (e) { /* ignore */ }
         if (!reg.active && navigator.onLine && !sessionStorage.getItem("mhpss-np-savedmsg")) {
           try { sessionStorage.setItem("mhpss-np-savedmsg", "1"); } catch (e) { /* ignore */ }
-          var b = show("<b>Saving these forms to this phone…</b> once this finishes they open " +
-                       "with no signal.");
+          var b = show(L("pwa.saving", "<b>Saving these forms to this phone…</b> once this finishes they open " +
+                       "with no signal."));
           dismissable();
           navigator.serviceWorker.ready.then(function () {
             b.querySelector(".msg").innerHTML =
-              "<b>Saved to this phone.</b> The forms now open even with no signal.";
+              L("pwa.saved", "<b>Saved to this phone.</b> The forms now open even with no signal.");
           });
         }
       }).catch(function () { /* no service worker: the forms still work, just not offline */ });
@@ -115,10 +126,10 @@
     ev.preventDefault();
     prompt = ev;
     if (standalone) return;
-    var b = show("<b>Add this to your home screen</b> so it opens like an app and works offline.");
+    var b = show(L("pwa.install", "<b>Add this to your home screen</b> so it opens like an app and works offline."));
     var go = document.createElement("button");
     go.type = "button";
-    go.textContent = "Add to home screen";
+    go.textContent = L("pwa.installBtn", "Add to home screen");
     go.onclick = function () {
       if (!prompt) return;
       prompt.prompt();
@@ -136,8 +147,8 @@
     if (!seen) {
       window.addEventListener("load", function () {
         if (!bar.hidden) return;
-        show("<b>To keep this on your phone:</b> tap Share at the bottom of Safari, then " +
-             "“Add to Home Screen”. It then opens like an app and works with no signal.");
+        show(L("pwa.ios", "<b>To keep this on your phone:</b> tap Share at the bottom of Safari, then " +
+             "“Add to Home Screen”. It then opens like an app and works with no signal."));
         dismissable();
         try { localStorage.setItem("mhpss-np-ios-hint", "1"); } catch (e) { /* ignore */ }
       });

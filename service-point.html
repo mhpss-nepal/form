@@ -44,7 +44,7 @@
 
   <div class="banner stop" data-i18n="sp.stop" data-i18n-html><b>This form lists a service, not a person.</b> No service user's name, phone number or details belong here. The contact you give in step 1 is for the coordination team to reach you and is never published; only the institutional number you give in step 4 is shown to the public.</div>
 
-  <div class="banner"><b>What happens next.</b> Your entry is saved on this phone and goes to the coordination register when there is signal. Nothing is published until a coordinator has checked it. Once listed, you will be asked to confirm the details are still correct every 30 days — the directory shows the date it was last confirmed. <span id="storeWarn"></span></div>
+  <div class="banner"><span data-i18n="spui.next" data-i18n-html><b>What happens next.</b> Your entry is saved on this phone and goes to the coordination register when there is signal. Nothing is published until a coordinator has checked it. Once listed, you will be asked to confirm the details are still correct every 30 days — the directory shows the date it was last confirmed.</span> <span id="storeWarn"></span></div>
 
   <form id="f" autocomplete="off" novalidate>
 
@@ -233,7 +233,7 @@
   </div>
 
   <section class="saved">
-    <h2>Saved on this device <span class="xs" id="cnt"></span></h2>
+    <h2><span data-i18n="dirui.savedH">Saved on this device</span> <span class="xs" id="cnt"></span></h2>
     <p class="help" style="margin:0 0 10px" data-i18n="sp.savedHelp">This is the historical device copy, not server receipt history. No automatic historical upload.</p>
     <div class="btns" style="margin-bottom:12px">
       <button type="button" class="btn ghost sm" id="expCsv" data-i18n="sp.expCsv">Export CSV</button>
@@ -251,7 +251,7 @@
   <p class="xs" style="margin:18px 6px 0" data-i18n="sp.foot">Draft instrument, schema dir-sp-0.1.0. Services, cadres, settings, districts and palikas are read from the shared code list agreed on 17 September 2026; the organisation-type and access lists on this page are new and move into that list when this form is merged. Nepali labels follow the shared list; the page's own text is English until its strings are translated. Revised draft for field piloting.</p>
 </div>
 
-<section class="card"><h2>Private registration receiving · candidate</h2><p>Pending review only. Qualifications are unverified. No public publication or role grant. An unticked publication consent is stored as unknown, not agreement. Existing device records are never uploaded automatically.</p><p id="directoryStatus" role="status">Sign in from Home to send.</p><div class="btns"><button type="button" id="directoryRetry">Retry pending unchanged</button><button type="button" id="directoryNew">New distinct registration</button><button type="button" id="directoryHistory">My submitted registrations</button><button type="button" id="directoryRestore">Restore my draft</button></div><div id="directoryReceived"></div><a href="../hub/?view=dashboard&house=servicepoints">Private review home</a></section><div id="toast"></div>
+<section class="card"><h2>Private registration receiving · candidate</h2><p>Pending review only. Qualifications are unverified. No public publication or role grant. An unticked publication consent is stored as unknown, not agreement. Existing device records are never uploaded automatically.</p><p id="directoryStatus" role="status">Sign in from Home to send.</p><div class="btns"><button type="button" id="directoryRetry" data-i18n="dirui.btn.retry">Retry pending unchanged</button><button type="button" id="directoryNew" data-i18n="dirui.btn.new">New distinct registration</button><button type="button" id="directoryHistory" data-i18n="dirui.btn.history">My submitted registrations</button><button type="button" id="directoryRestore" data-i18n="dirui.btn.restore">Restore my draft</button></div><div id="directoryReceived"></div><a data-i18n="dirui.reviewHome" href="../hub/?view=dashboard&house=servicepoints">Private review home</a></section><div id="toast"></div>
 
 <script src="../hub/assets/codes.js"></script>
 <script src="../hub/assets/l1.js"></script>
