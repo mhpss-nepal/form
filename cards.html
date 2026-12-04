@@ -78,6 +78,8 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
 .cutgrid{display:grid;grid-template-columns:1fr 1fr;border-top:.35mm dashed #9aa8b0;border-left:.35mm dashed #9aa8b0}
 .cell{border-right:.35mm dashed #9aa8b0;border-bottom:.35mm dashed #9aa8b0;padding:3mm;display:flex}
 .cell.wide{grid-column:1/-1}
+/* 4 Dec 2026: an odd card left alone in the last row spans it (no empty cell) */
+.cutgrid > .cell:not(.wide):last-child:nth-child(even){grid-column:1/-1}
 
 .qcard{--acc:var(--wh-d);--acc-t:var(--wh-t);flex:1;display:flex;flex-direction:column;
        border:.45mm solid var(--acc);border-radius:3mm;overflow:hidden;background:#fff}
@@ -264,18 +266,6 @@ body{background:var(--grey-1);font-family:var(--sans);color:var(--hc-ink);margin
           <div class="qwrap" data-qr="training"></div>
           <div class="scan" data-i18n="cards.scan">Scan to open</div>
           <div class="qurl" data-qu="training"></div>
-        </div>
-      </div></div>
-      <div class="cell"><div class="qcard k-directory">
-        <div class="band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span class="tag" data-i18n="dir.directory.tag"></span></div>
-        <div class="bd">
-          <div class="nm" data-i18n="dir.directory.title"></div>
-          <p class="use" data-i18n="dir.directory.status"></p>
-        </div>
-        <div class="qbox">
-          <div class="qwrap" data-qr="directory"></div>
-          <div class="scan" data-i18n="cards.scan">Scan to open</div>
-          <div class="qurl" data-qu="directory"></div>
         </div>
       </div></div>
       <div class="cell"><div class="qcard k-grief">
