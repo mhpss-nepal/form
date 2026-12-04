@@ -22,9 +22,13 @@ class SchoolLockedOnce(unittest.TestCase):
         self.assertIn("else if(await confirmed(r.school))lockForm();else showStatus('failed','err')", PAGE)
 
     def test_locked_message_uses_only_contacts_already_on_the_page(self):
+        # 5 Dec 2026 (coordinator): the locked notice is a bold line ("already") and a plain line
+        # ("alreadyFix"); the channel is named in the second, so the check reads both.
         m = re.search(r'already:\{en:"([^"]+)"', PAGE)
+        f = re.search(r'alreadyFix:\{en:"([^"]+)"', PAGE)
         self.assertIsNotNone(m)
-        text = m.group(1)
+        self.assertIsNotNone(f)
+        text = m.group(1) + " " + f.group(1)
         self.assertIn('coordination team', text)
         self.assertIn('Unity in Health Nepal', text)
         self.assertIn('with Unity in Health Nepal', PAGE)     # the page header already names it
