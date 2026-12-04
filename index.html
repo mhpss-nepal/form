@@ -29,6 +29,8 @@
   .d2-note{background:#eef6f3;border-left:4px solid #0f7a6b;color:#183039}
   .d2-preview .tag{background:#fff4dc;color:#7a4b00}
   @media (min-width:900px){.d2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* 4 Dec 2026: the Service Directory forms left the door; an odd last card takes the whole row */
+  .d2-grid > .ml-card:last-child:nth-child(odd){grid-column:1/-1}
   .d2-more{margin:28px 0 8px;border:1px solid #d7e0e3;border-radius:14px;padding:4px 18px 14px;background:#fbfcfc}
   .d2-more summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px;color:#183039}
   .d2-more[open] summary{border-bottom:1px solid #e3e9eb;margin-bottom:10px}
@@ -87,17 +89,6 @@
       </div>
       <div class="qrbox" hidden></div>
     </div>
-    <div class="ml-card svc d2-preview" data-directory-kind="directory">
-      <div class="tag" data-i18n="dir.directory.tag"></div>
-      <h3 data-i18n="dir.directory.title"></h3>
-      <p data-i18n="dir.directory.status"></p>
-      <div class="ml-actions">
-        <a href="preview/referral-directory.html" data-i18n="dir.open"></a>
-        <button class="sec" data-url="preview/referral-directory.html" onclick="COPY(this)" data-i18n="dir.copy"></button>
-        <button class="sec" data-qr="directory" onclick="QRT(this)" data-i18n="dir.qr"></button>
-      </div>
-      <div class="qrbox" hidden></div>
-    </div>
     <div class="ml-card svc d2-preview" data-directory-kind="grief">
       <div class="tag" data-i18n="dir.grief.tag"></div>
       <h3 data-i18n="dir.grief.title"></h3>
@@ -115,28 +106,6 @@
     <summary><span data-i18n="d2.more"></span></summary>
     <p class="lede" data-i18n="d2.more.sub"></p>
     <div class="ml-grid">
-    <div class="ml-card svc" data-directory-kind="providers">
-      <div class="tag" data-i18n="dir.providers.tag"></div>
-      <h3 data-i18n="dir.providers.title"></h3>
-      <p data-i18n="dir.providers.status"></p>
-      <div class="ml-actions">
-        <a href="provider-register.html" data-i18n="dir.open"></a>
-        <button class="sec" data-url="provider-register.html" onclick="COPY(this)" data-i18n="dir.copy"></button>
-        <button class="sec" data-qr="provider" onclick="QRT(this)" data-i18n="dir.qr"></button>
-      </div>
-      <div class="qrbox" hidden></div>
-    </div>
-    <div class="ml-card svc" data-directory-kind="servicepoints">
-      <div class="tag" data-i18n="dir.servicepoints.tag"></div>
-      <h3 data-i18n="dir.servicepoints.title"></h3>
-      <p data-i18n="dir.servicepoints.status"></p>
-      <div class="ml-actions">
-        <a href="service-point.html" data-i18n="dir.open"></a>
-        <button class="sec" data-url="service-point.html" onclick="COPY(this)" data-i18n="dir.copy"></button>
-        <button class="sec" data-qr="servicepoint" onclick="QRT(this)" data-i18n="dir.qr"></button>
-      </div>
-      <div class="qrbox" hidden></div>
-    </div>
     <div class="ml-card svc" data-directory-kind="contacts">
       <div class="tag" data-i18n="dir.contacts.tag"></div>
       <h3 data-i18n="dir.contacts.title"></h3>

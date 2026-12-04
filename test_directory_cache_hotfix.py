@@ -55,7 +55,8 @@ class DirectoryCacheHotfix(unittest.TestCase):
         cache_version = re.search(r'const CACHE = "mhpss-np-field-v(\d+)"', sw)
         self.assertIsNotNone(cache_version)
         self.assertGreaterEqual(int(cache_version.group(1)), 47)
-        self.assertEqual(len(re.findall(r'data-i18n="dir.open"', html)), 7)
+        # 4 Dec 2026: 7 -> 4; the three Service Directory cards left the door (owner decision).
+        self.assertEqual(len(re.findall(r'data-i18n="dir.open"', html)), 4)
 
 
 if __name__ == '__main__':

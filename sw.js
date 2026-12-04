@@ -48,7 +48,8 @@
 /* v97 (6 Dec 2026): lib/palet-bingkai.css, cream page background behind the cards on the form pages (screen only). */
 /* v98 (4 Dec 2026): Nepali drafts for interface text in ../hub/assets/i18n-strings.js (hub home, frame pages, registration forms, closed-form notices). */
 /* v99 (4 Dec 2026): msp-tot language lock in ../hub/assets/i18n.js; Nepali drafts for pwa.js messages, ../hub/assets/brand.js credits, registration forms, workshop page and form cards. */
-const CACHE = "mhpss-np-field-v99";
+/* v100 (4 Dec 2026): the Service Directory forms leave the form door and the QR sheet; coordinators open them from the dashboard. */
+const CACHE = "mhpss-np-field-v100";
 
 const PRECACHE = [
   "./",
