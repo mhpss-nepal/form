@@ -39,6 +39,8 @@ body.institutional-utility table.data td::before{text-transform:none !important;
    The tag words are stored in capitals, so they are lowered here and the
    first letter raised again ("Every activity", "Sign in to send"). */
 body.fx .ml-hero .eyebrow{text-transform:none !important; letter-spacing:0 !important}
+/* the line above the form-door title only repeats the site name: hidden */
+body.fx.landing .ml-hero > .eyebrow[data-i18n="d2.eyebrow"]{display:none !important}
 body.fx .ml-card .tag{text-transform:lowercase !important; letter-spacing:0 !important}
 body.fx .ml-card .tag::first-letter{text-transform:uppercase}
 /* "Sign in to send" describes the card; it is not an action, so it reads
