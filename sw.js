@@ -46,7 +46,8 @@
 /* v88 (2 Dec 2026): confirmation page: method, days and hours by click; services grouped in MSP colours. */
 /* v96 (4 Dec 2026): lib/refine-form.css and lib/refine-form.js, plain labels and text of three lines or fewer set flush left on the form pages. */
 /* v97 (6 Dec 2026): lib/palet-bingkai.css, cream page background behind the cards on the form pages (screen only). */
-const CACHE = "mhpss-np-field-v97";
+/* v98 (4 Dec 2026): Nepali drafts for interface text in ../hub/assets/i18n-strings.js (hub home, frame pages, registration forms, closed-form notices). */
+const CACHE = "mhpss-np-field-v98";
 
 const PRECACHE = [
   "./",
