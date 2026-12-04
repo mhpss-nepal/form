@@ -22,16 +22,16 @@ button.ghost{background:#e6eef5;color:#1f5f8b} .muted{color:#52647a;font-size:14
 <body><script src="../hub/assets/system-bar.js"></script>
 <main>
   <div class="card">
-    <h1>Self-report is closed for now</h1>
-    <p>This form is being moved to a safer way of sending. Until then it does not collect answers.</p>
+    <h1 data-i18n="closed.sr.h">Self-report is closed for now</h1>
+    <p data-i18n="closed.moving">This form is being moved to a safer way of sending. Until then it does not collect answers.</p>
     <p>If someone needs support now, contact your organisation's counsellor or supervisor.</p>
-    <a class="btn" href="index.html">Go to the field forms</a>
+    <a class="btn" href="index.html" data-i18n="closed.toForms">Go to the field forms</a>
   </div>
   <div class="card" id="saved" hidden>
-    <p><b>Answers saved on this phone:</b> <span id="n">0</span>. They have not been deleted. Download a copy and give it to your supervisor.</p>
-    <button type="button" id="dl">Download saved answers</button>
+    <p><b data-i18n="closed.savedLab">Answers saved on this phone:</b> <span id="n">0</span><span data-i18n="closed.savedRest">. They have not been deleted. Download a copy and give it to your supervisor.</span></p>
+    <button type="button" id="dl" data-i18n="closed.download">Download saved answers</button>
   </div>
-  <p class="muted">MHPSS Nepal · field forms</p>
+  <p class="muted" data-i18n="closed.foot">MHPSS Nepal · field forms</p>
 </main>
 <script>
 (function () {

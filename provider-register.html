@@ -44,7 +44,7 @@
 
   <div class="banner stop" data-i18n="pr.stop" data-i18n-html><b>Fill this in for yourself, not for a colleague.</b> An entry written by someone else is held back until that person confirms it themselves, because agreeing to be listed is theirs to give. To list a whole team, send each person this link.</div>
 
-  <div class="banner"><b>What happens next.</b> Your entry goes to the coordination team. It appears on the public directory only after a coordinator has checked it, and it is marked as registered until it is matched against the Ministry's provider list. You can ask to be taken off at any time and the page stops showing you as soon as it is republished. <span id="storeWarn"></span></div>
+  <div class="banner"><span data-i18n="prui.next" data-i18n-html><b>What happens next.</b> Your entry goes to the coordination team. It appears on the public directory only after a coordinator has checked it, and it is marked as registered until it is matched against the Ministry's provider list. You can ask to be taken off at any time and the page stops showing you as soon as it is republished.</span> <span id="storeWarn"></span></div>
 
   <form id="f" autocomplete="off" novalidate>
 
@@ -55,11 +55,11 @@
       <div class="row">
         <div class="f">
           <label for="providerName" data-i18n="pr.nameLab">Your name, as it should appear</label>
-          <input type="text" id="providerName" name="providerName" placeholder="The name people will see on the directory">
+          <input type="text" id="providerName" name="providerName" placeholder="The name people will see on the directory" data-i18n-ph="prui.ph.name">
         </div>
         <div class="f">
           <label for="qualification" data-i18n="pr.qualLab">Your qualification</label>
-          <input type="text" id="qualification" name="qualification" placeholder="Degree, licence or certificate, as written">
+          <input type="text" id="qualification" name="qualification" placeholder="Degree, licence or certificate, as written" data-i18n-ph="prui.ph.qual">
         </div>
       </div>
 
@@ -70,7 +70,7 @@
         </div>
         <div class="f" id="cadreOtherWrap" hidden>
           <label for="cadreOther" data-i18n="pr.cadreOtherLab">Which role?</label>
-          <input type="text" id="cadreOther" name="cadreOther" placeholder="As your organisation names it">
+          <input type="text" id="cadreOther" name="cadreOther" placeholder="As your organisation names it" data-i18n-ph="prui.ph.cadreOther">
         </div>
         <div class="f">
           <label for="org" data-i18n="pr.orgLab">Organisation you work for</label>
@@ -78,7 +78,7 @@
         </div>
         <div class="f" id="orgOtherWrap" hidden>
           <label for="orgOther" data-i18n="pr.orgOtherLab">Name of organisation</label>
-          <input type="text" id="orgOther" name="orgOther" placeholder="Full name, as it should appear">
+          <input type="text" id="orgOther" name="orgOther" placeholder="Full name, as it should appear" data-i18n-ph="prui.ph.orgOther">
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@
         </div>
         <div class="f">
           <label for="place" data-i18n="pr.placeLab">Place of work, as printed</label>
-          <input type="text" id="place" name="place" placeholder="Hospital, health post, office, holding centre…">
+          <input type="text" id="place" name="place" placeholder="Hospital, health post, office, holding centre…" data-i18n-ph="prui.ph.place">
         </div>
       </div>
       <div class="help" data-i18n="pr.placeHelp">If you work outside the flood-affected districts, choose your district anyway — the directory lists you under "outside the affected districts".</div>
@@ -120,11 +120,11 @@
         </div>
         <div class="f">
           <label for="languages" data-i18n="pr.langLab">Languages you work in</label>
-          <input type="text" id="languages" name="languages" placeholder="Nepali, Tamang, English…">
+          <input type="text" id="languages" name="languages" placeholder="Nepali, Tamang, English…" data-i18n-ph="dirui.ph.languages">
         </div>
         <div class="f">
           <label for="hours" data-i18n="pr.hoursLab" data-i18n-html>When you are reachable <span class="opt">— optional</span></label>
-          <input type="text" id="hours" name="hours" placeholder="Sun–Fri, 10:00–17:00">
+          <input type="text" id="hours" name="hours" placeholder="Sun–Fri, 10:00–17:00" data-i18n-ph="dirui.ph.hours">
         </div>
       </div>
     </div>
@@ -136,7 +136,7 @@
       <div class="row">
         <div class="f">
           <label for="providerPhone" data-i18n="pr.phoneLab">One number people can call</label>
-          <input type="tel" id="providerPhone" name="providerPhone" placeholder="A work number, unless you choose to give your own">
+          <input type="tel" id="providerPhone" name="providerPhone" placeholder="A work number, unless you choose to give your own" data-i18n-ph="prui.ph.phone">
           <div class="help" data-i18n="pr.phoneHelp">This number is published. Give a work number unless you are content for your own to be seen.</div>
         </div>
       </div>
@@ -159,7 +159,7 @@
   </div>
 
   <section class="saved">
-    <h2>Saved on this device <span class="xs" id="cnt"></span></h2>
+    <h2><span data-i18n="dirui.savedH">Saved on this device</span> <span class="xs" id="cnt"></span></h2>
     <p class="help" style="margin:0 0 10px" data-i18n="pr.savedHelp">This is the historical device copy, not server receipt history. No automatic historical upload.</p>
     <div class="btns" style="margin-bottom:12px">
       <button type="button" class="btn ghost sm" id="expCsv" data-i18n="pr.expCsv">Export CSV</button>
@@ -177,7 +177,7 @@
   <p class="xs" style="margin:18px 6px 0" data-i18n="pr.foot">Draft instrument, schema dir-pv-0.1.0. Roles, services, settings, districts and palikas are read from the shared code list agreed on 17 September 2026. Every entry is written as registered (source: registration) until a coordinator matches it to the Ministry's provider list. Nepali labels follow the shared list; the page's own text is English until its strings are translated. Revised draft for field piloting.</p>
 </div>
 
-<section class="card"><h2>Private registration receiving · candidate</h2><p>Pending review only. Qualifications are unverified. No public publication or role grant. An unticked publication consent is stored as unknown, not agreement. Existing device records are never uploaded automatically.</p><p id="directoryStatus" role="status">Sign in from Home to send.</p><div class="btns"><button type="button" id="directoryRetry">Retry pending unchanged</button><button type="button" id="directoryNew">New distinct registration</button><button type="button" id="directoryHistory">My submitted registrations</button><button type="button" id="directoryRestore">Restore my draft</button></div><div id="directoryReceived"></div><a href="../hub/?view=dashboard&house=providers">Private review home</a></section><div id="toast"></div>
+<section class="card"><h2>Private registration receiving · candidate</h2><p>Pending review only. Qualifications are unverified. No public publication or role grant. An unticked publication consent is stored as unknown, not agreement. Existing device records are never uploaded automatically.</p><p id="directoryStatus" role="status">Sign in from Home to send.</p><div class="btns"><button type="button" id="directoryRetry" data-i18n="dirui.btn.retry">Retry pending unchanged</button><button type="button" id="directoryNew" data-i18n="dirui.btn.new">New distinct registration</button><button type="button" id="directoryHistory" data-i18n="dirui.btn.history">My submitted registrations</button><button type="button" id="directoryRestore" data-i18n="dirui.btn.restore">Restore my draft</button></div><div id="directoryReceived"></div><a data-i18n="dirui.reviewHome" href="../hub/?view=dashboard&house=providers">Private review home</a></section><div id="toast"></div>
 
 <script src="../hub/assets/codes.js"></script>
 <script src="../hub/assets/l1.js"></script>
