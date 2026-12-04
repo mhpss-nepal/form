@@ -13,7 +13,9 @@ class SchoolStatusEntry(unittest.TestCase):
     def test_every_row_links_to_its_school_form(self):
         self.assertIn('href="school.html?s=\'+encodeURIComponent(i)+\'"', PAGE)
         self.assertIn("'Confirm this school'", PAGE)
-        self.assertIn("'Check again'", PAGE)
+        # 5 Dec 2026 (option B): a confirmed school is locked; its row no longer invites a second confirmation
+        self.assertIn("'Already confirmed'", PAGE)
+        self.assertNotIn("'Check again'", PAGE)
 
     def test_page_tells_nurses_what_to_do(self):
         self.assertIn('find your school and tap “Confirm this school”', PAGE)

@@ -735,6 +735,7 @@ Object.assign(DICT,{
  sent:{en:"Thank you. Your confirmation has been received.",ne:null},
  queued:{en:"No signal. Your answer is kept on this phone and will be sent when the signal returns. Please keep this page open or open it again later.",ne:null},
  failed:{en:"It could not be sent. Please check the details and try again.",ne:null},
+ already:{en:"This school has already confirmed its details. To correct them, please contact the coordination team through Unity in Health Nepal.",ne:null},
  after:{en:"What happens next: the coordination team checks each answer before the map changes. Only the school’s location, its name and, if you allow it, the official number are published. Your name is not asked.",ne:null}
 });
 const PROJ="projects/mhpss-nepal-hub/databases/(default)/documents", FS="https://firestore.googleapis.com/v1/"+PROJ, KEY="AIzaSyBa0Z1SPwkP-vwA6-icqmC1gIfI0aLOaI8", EVENT="shn-phase1-2026-12", OUT="shn-phase1-outbox-v1";
@@ -746,9 +747,14 @@ function translate(){document.documentElement.lang=lang;document.title=msg('titl
 function showStatus(k,cls){currentStatus=k;put(by('status'),k);by('status').className=cls||'';by('status').focus()}
 for(const [id,s] of Object.entries(SCHOOLS).sort((a,b)=>a[1].n.localeCompare(b[1].n))){const o=document.createElement('option');o.value=id;o.textContent=`${s.n} — ${s.p}, ${s.d}`;pick.append(o)}
 function address(){const p=new URLSearchParams();if(active)p.set('s',active);if(lang==='ne')p.set('lang','ne');try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch(e){}}
-function showSchool(id){if(!Object.hasOwn(SCHOOLS,id)){form.hidden=true;by('school').hidden=true;return}active=id;const s=SCHOOLS[id];form.reset();by('confirmedName').value=s.n;currentStatus='';moved=false;gps=false;by('status').textContent='';by('position').textContent='';by('schoolname').textContent=s.n;by('locality').textContent=`${s.p} · ${s.d}`;by('school').hidden=false;form.hidden=false;by('picker').open=false;by('pickLabel').firstElementChild.dataset.i18n='choice';pick.value=id;translate();
+function showSchool(id){if(!Object.hasOwn(SCHOOLS,id)){form.hidden=true;by('school').hidden=true;return}active=id;const s=SCHOOLS[id];form.reset();form.querySelectorAll('input,select,button').forEach(x=>x.disabled=false);by('confirmedName').value=s.n;currentStatus='';moved=false;gps=false;by('status').textContent='';by('position').textContent='';by('schoolname').textContent=s.n;by('locality').textContent=`${s.p} · ${s.d}`;by('school').hidden=false;form.hidden=false;by('picker').open=false;by('pickLabel').firstElementChild.dataset.i18n='choice';pick.value=id;translate();
  if(!map&&window.L){map=L.map('map').setView([s.lat,s.lon],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);const icon=L.divIcon({className:'pin',html:'●',iconSize:[24,24],iconAnchor:[12,12]});marker=L.marker([s.lat,s.lon],{icon,draggable:true}).addTo(map);const mv=()=>{moved=true;put(by('position'),'moved')};marker.on('dragend',mv);map.on('click',e=>{marker.setLatLng(e.latlng);mv()})}
- if(map){map.invalidateSize();map.setView([s.lat,s.lon],15);marker.setLatLng([s.lat,s.lon])}}
+ if(map){map.invalidateSize();map.setView([s.lat,s.lon],15);marker.setLatLng([s.lat,s.lon])}
+ confirmed(id).then(c=>{if(c&&active===id)lockForm()})}
+/* 5 Dec 2026 (owner decision, option B): one confirmation per school. Once a school has a status, the rules refuse a
+   second one; the page says so instead of showing a generic error. Corrections go through the coordination team. */
+async function confirmed(id){try{const res=await fetch(FS+"/shn_status/"+encodeURIComponent(id)+"?key="+KEY);return res.status===200}catch(e){return false}}
+function lockForm(){showStatus('already','err');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}
 for(const l of ['en','ne'])by(l).onclick=()=>{lang=l;translate();address()};
 pick.addEventListener('change',()=>{if(!pick.value){active=null;form.hidden=true;by('school').hidden=true;by('picker').open=true;by('pickLabel').firstElementChild.dataset.i18n='picker';translate();address();return}by('invalid').hidden=true;showSchool(pick.value);address()});
 form.addEventListener('submit',e=>e.preventDefault());
@@ -757,7 +763,7 @@ const S=v=>({stringValue:v}), D=v=>({doubleValue:v}), B=v=>({booleanValue:v});
 function rid(){const a=new Uint8Array(9);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}
 function writes(r){return [
  {update:{name:PROJ+"/shn_confirmations/"+r.id,fields:{event:S(EVENT),school:S(r.school),name:S(r.name),lat:D(r.lat),lon:D(r.lon),moved:B(r.moved),gps:B(r.gps),phone:S(r.phone),publish:B(r.publish),lang:S(r.lang),clientId:S(r.cid),ua:S(r.ua)}.valueOf()},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}},
- {update:{name:PROJ+"/shn_status/"+r.school,fields:{event:S(EVENT),school:S(r.school)}},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}]}]}
+ {update:{name:PROJ+"/shn_status/"+r.school,fields:{event:S(EVENT),school:S(r.school),via:S(r.id)}},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}]}]}
 function role(w,r){if(r.role)w[0].update.fields.role=S(r.role);if(r.role==='staff'&&r.position)w[0].update.fields.position=S(r.position);return w}
 by('role').addEventListener('change',()=>{by('posWrap').hidden=by('role').value!=='staff'});
 function load(){try{return JSON.parse(localStorage.getItem(OUT)||'[]')}catch(e){return[]}}
@@ -769,7 +775,7 @@ by('submit').onclick=async()=>{if(busy)return;const phone=by('telephone').value.
  const pos=by('jobtitle').value.trim(); if(by('role').value==='staff'&&pos.length<2)return showStatus('needpos','err');
  const ll=marker.getLatLng();const r={id:Date.now().toString(36)+'-'+rid(),school:active,name:name.slice(0,180),lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),moved,gps,phone,publish:by('publish').checked,role:by('role').value,position:by('role').value==='staff'?pos.slice(0,60):'',lang,cid:rid(),ua:navigator.userAgent.slice(0,200)};
  busy=true;showStatus('sending','');
- try{const st=await post(r);if(st===200){showStatus('sent','ok');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}else if(st>=500||st===429){save(load().concat([r]));showStatus('queued','')}else showStatus('failed','err')}
+ try{const st=await post(r);if(st===200){showStatus('sent','ok');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}else if(st>=500||st===429){save(load().concat([r]));showStatus('queued','')}else if(await confirmed(r.school))lockForm();else showStatus('failed','err')}
  catch(e){save(load().concat([r]));showStatus('queued','')}
  busy=false};
 window.addEventListener('online',flush);setInterval(flush,60000);flush();
