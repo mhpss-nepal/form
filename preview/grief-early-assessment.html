@@ -97,7 +97,7 @@ header{background:linear-gradient(135deg,#3b2f5c,#5b4a8b)}
 @media(min-width:900px){.kpis{grid-template-columns:repeat(5,1fr)}}
 .kpi{background:#f6f3fb;border-radius:12px;padding:12px}.kpi b{display:block;font-size:24px;color:#3b2f5c}.kpi span{font-size:12.5px;color:var(--muted)}
 </style>
-</head>
+<link rel="stylesheet" href="../lib/refine-form.css"></head>
 <body><script src="../../hub/assets/system-bar.js" data-guard="#f"></script>
 <header>
 <div class="kicker" data-i18n="grief.002">Layer 1 · Field form · MHPSS Nepal · for CMC-Nepal field staff</div>
@@ -321,5 +321,6 @@ sync();
 <script>/* 25 Nov 2026: a ward loses leading zeros, and for palikas whose ward count the server knows, the ward box stops at that number (server rule "ward beyond palika"). Ward counts from the server code list (codes.json, 25 Nov 2026). */(function(){var W={"NP0329403":5,"NP0329402":6,"NP0329404":5,"NP0329401":5,"NP0436408":9,"NP0436409":8,"NP0335401":7,"NP0328301":13,"NP0328302":13,"NP0328402":5,"NP0328406":6,"NP0328403":6,"NP0330410":8,"NP0330409":8,"NP0330408":10,"NP0330407":7,"NP0327101":32,"NP0335101":29,"NP0447301":15,"NP0323302":14};var w=document.getElementById("ward"),p=document.getElementById("palika");if(!w||!p)return;w.addEventListener("change",function(){var v=w.value.replace(/^0+/,"");if(v!==w.value)w.value=v});function lim(){w.max=String(W[p.value]||35)}p.addEventListener("change",lim);lim();})();</script>
 <script src="../lib/form-send.js?v=20261125a"></script>
 <script src="../lib/visit-meter.js" defer></script>
+<script src="../lib/refine-form.js"></script>
 </body>
 </html>
