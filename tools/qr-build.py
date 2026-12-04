@@ -30,8 +30,7 @@ TARGETS = [
     ("training", "/form/training-report.html"),
     ("directory", "/form/preview/referral-directory.html"),
     ("grief",    "/form/preview/grief-early-assessment.html"),
-    ("provider", "/form/provider-register.html"),
-    ("servicepoint", "/form/service-point.html"),
+    # 4 Dec 2026: provider and service point registration archived (owner decision); no QR any more
     ("contact",  "/form/review/contact.html"),
 ]
 

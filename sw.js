@@ -49,7 +49,8 @@
 /* v98 (4 Dec 2026): Nepali drafts for interface text in ../hub/assets/i18n-strings.js (hub home, frame pages, registration forms, closed-form notices). */
 /* v99 (4 Dec 2026): msp-tot language lock in ../hub/assets/i18n.js; Nepali drafts for pwa.js messages, ../hub/assets/brand.js credits, registration forms, workshop page and form cards. */
 /* v100 (4 Dec 2026): the Service Directory forms leave the form door and the QR sheet; coordinators open them from the dashboard. */
-const CACHE = "mhpss-np-field-v100";
+/* v101 (4 Dec 2026): the September provider and service point registration forms are archived; their old addresses show a notice; their QR entries leave qr-trial.js. */
+const CACHE = "mhpss-np-field-v101";
 
 const PRECACHE = [
   "./",

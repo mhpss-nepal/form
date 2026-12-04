@@ -41,8 +41,7 @@ ALLOWED_QR_URLS = {
     "directory": "/form/preview/referral-directory.html",
     "grief": "/form/preview/grief-early-assessment.html",
     "contact": "/form/review/contact.html",
-    "provider": "/form/provider-register.html",
-    "servicepoint": "/form/service-point.html",
+    # 4 Dec 2026: provider and service point registration archived (owner decision); their QR entries left qr-trial.js
 }
 
 ENTRY = re.compile(
