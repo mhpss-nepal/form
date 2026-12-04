@@ -1,0 +1,69 @@
+/* =====================================================================
+   MHPSS Nepal -- field forms: plain labels (4 Dec 2026)
+   ---------------------------------------------------------------------
+   Loaded last on each form page, after the shared hub stylesheets, so it
+   overrides them here without changing them at their source.
+   Labels, tags, column heads and ribbons are set in ordinary case with
+   ordinary spacing. Nothing here changes colour, wording, layout order,
+   buttons, the consent wording, the PHQ-9 items, the privacy warning, the
+   "Saved on this phone first" notice or the sending status.
+   ===================================================================== */
+
+/* header line under the page name, and the ribbon at the top */
+body.fx .top .sub,
+body.institutional-utility .top .sub{text-transform:none !important; letter-spacing:0 !important}
+body.fx .ribbon{text-transform:none !important; letter-spacing:0 !important}
+
+/* field labels (the optional-field note inside them was already plain) */
+body.fx .f > label,
+body.fx .card > label,
+body.fx .card > .row > label,
+body.fx form > label,
+body.institutional-utility .f > label,
+body.institutional-utility .card > label{
+  text-transform:none !important; letter-spacing:0 !important; font-size:13px !important;
+}
+
+/* the short note beside each step heading */
+body.fx .step .hint,
+body.institutional-utility .step .hint{text-transform:none !important; letter-spacing:0 !important}
+
+/* 5Ws stepper (Who, Where, What, For whom, Save): ordinary case only */
+body.institutional-utility .steps a{text-transform:none !important; letter-spacing:0 !important}
+
+/* 5Ws: the one-line note under a validation message in the Nepali view */
+body.institutional-utility .iu-language-note{text-align:left !important}
+
+/* column heads, and the column names shown above each cell on a phone */
+body.fx .dis th,
+body.fx table.data th,
+body.fx table.mx thead th,
+body.fx .actgrid th.grp,
+body.institutional-utility table.data td::before{text-transform:none !important; letter-spacing:0 !important}
+
+/* form door: the line above the title and the tag above each card.
+   The tag words are stored in capitals, so they are lowered here and the
+   first letter raised again ("Every activity", "Sign in to send"). */
+body.fx .ml-hero .eyebrow{text-transform:none !important; letter-spacing:0 !important}
+/* the line above the form-door title only repeats the site name: hidden */
+body.fx.landing .ml-hero > .eyebrow[data-i18n="d2.eyebrow"]{display:none !important}
+body.fx .ml-card .tag{text-transform:lowercase !important; letter-spacing:0 !important}
+body.fx .ml-card .tag::first-letter{text-transform:uppercase}
+/* "Sign in to send" describes the card; it is not an action, so it reads
+   as plain text with no coloured background */
+body.fx .ml-card.d2-preview .tag{background:none !important; padding:0 !important; border-radius:0 !important; color:var(--slate,#4b5d67) !important}
+
+/* grief and referral directory forms (their own stylesheet) */
+header .kicker{text-transform:none !important; letter-spacing:0 !important}
+header .kicker[data-i18n="dirf.002"]{display:none !important}
+.codebox > span{text-transform:none !important; letter-spacing:0 !important}
+label.f .tag, p.lead .tag{text-transform:none !important; letter-spacing:0 !important}
+
+/* printable QR sheet: labels only; QR codes and addresses untouched */
+.ctop i, .shead .kick, .cutnote, .qcard .tag, .qcard .scan, .hero .chip, .sbox h2{
+  text-transform:none !important; letter-spacing:0 !important;
+}
+
+/* text of three lines or fewer is set flush left (marked by refine-form.js);
+   longer text keeps the justified setting of the shared stylesheet */
+.rf-left{text-align:left !important}

@@ -74,7 +74,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 40px;color:var(--muted);f
 .card.msp{border:1.5px dashed #6b4fa0;background:#faf8fd}.badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#ece6f7;color:#4a3478;font-size:12px;font-weight:700;vertical-align:middle}
 table.staff td input{width:72px}
 details.about>summary{cursor:pointer;list-style:revert}details.about[open]>summary{margin-bottom:10px}</style>
-</head>
+<link rel="stylesheet" href="../lib/refine-form.css"><link rel="stylesheet" href="../lib/palet-bingkai.css"></head>
 <body><script src="../../hub/assets/system-bar.js" data-guard="#f"></script>
 <header>
 <div class="kicker" data-i18n="dirf.002">Layer 1 · Field form · MHPSS Nepal</div>
@@ -517,5 +517,6 @@ progress();
 <script>/* 25 Nov 2026: typed values that the server would refuse are corrected while typing: the referral number keeps Latin digits and + ( ) / . - space (Nepali digits become Latin, a comma becomes /), up to 80 characters; a ward loses leading zeros. */(function(){function on(id,ev,fix){var e=document.getElementById(id);if(e)e.addEventListener(ev,function(){var v=fix(e.value);if(v!==e.value)e.value=v})}on("refPhone","input",function(v){return v.replace(/[\u0966-\u096F]/g,function(d){return String(d.charCodeAt(0)-0x966)}).replace(/[,;|]/g,"/").replace(/[^0-9+()\/. -]/g,"").slice(0,80)});on("ward","change",function(v){return v.replace(/^0+/,"")});})();</script>
 <script src="../lib/workshop-send.js?v=20261125a"></script>
 <script src="../lib/visit-meter.js" defer></script>
+<script src="../lib/refine-form.js"></script>
 </body>
 </html>

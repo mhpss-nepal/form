@@ -44,12 +44,17 @@
 /* v86 (2 Dec 2026): confirmation page: compact steps and status buttons; mark all places running; copy hours to all places. */
 /* v87 (2 Dec 2026): confirmation page asks a description when the type is 10 Other. */
 /* v88 (2 Dec 2026): confirmation page: method, days and hours by click; services grouped in MSP colours. */
-const CACHE = "mhpss-np-field-v95";
+/* v96 (4 Dec 2026): lib/refine-form.css and lib/refine-form.js, plain labels and text of three lines or fewer set flush left on the form pages. */
+/* v97 (6 Dec 2026): lib/palet-bingkai.css, cream page background behind the cards on the form pages (screen only). */
+const CACHE = "mhpss-np-field-v97";
 
 const PRECACHE = [
   "./",
   "index.html",
   "lib/visit-meter.js",
+  "lib/refine-form.css",
+  "lib/refine-form.js",
+  "lib/palet-bingkai.css",
   "lib/directory-status-20261119.js",
   "review/contact.html",
   "review/contact-instrument.html",
