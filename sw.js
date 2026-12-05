@@ -51,7 +51,7 @@
 /* v100 (4 Dec 2026): the Service Directory forms leave the form door and the QR sheet; coordinators open them from the dashboard. */
 /* v101 (4 Dec 2026): the September provider and service point registration forms are archived; their old addresses show a notice; their QR entries leave qr-trial.js. */
 /* v102 (5 Dec 2026): 5Ws parked (system owner only): the 5Ws card leaves the form door and the QR sheet; the form shows a notice to everyone but the signed-in system owner. */
-const CACHE = "mhpss-np-field-v103";
+const CACHE = "mhpss-np-field-v104";
 
 const PRECACHE = [
   "./",

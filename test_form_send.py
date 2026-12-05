@@ -30,7 +30,7 @@ class FormSend(unittest.TestCase):
         # 20 Nov 2026: Grief Conversation 0.3 (state now, optional Nepal PHQ-9); 0.2 records already queued still send
         self.assertIn('schema:"np-grief-early-0.3"', GRIEF)
         self.assertIn('r.schema==="np-grief-early-0.2"||r.schema==="np-grief-early-0.3"', GRIEF)
-        self.assertIn('r.schema="np-directory-0.2"', DIRF)
+        self.assertIn('r.schema="np-directory-0.3"', DIRF)
         self.assertNotIn("-preview\"", GRIEF + DIRF)
 
     def test_options_carry_codes(self):

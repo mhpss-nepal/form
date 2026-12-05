@@ -35,7 +35,7 @@ class FiveWsParked(unittest.TestCase):
             self.assertNotIn('data-qr="5ws"', s, page)
 
     def test_cache_name_moved(self):
-        self.assertIn('const CACHE = "mhpss-np-field-v103";', read("sw.js"))
+        self.assertIn('const CACHE = "mhpss-np-field-v104";', read("sw.js"))
 
 
 if __name__ == "__main__":
