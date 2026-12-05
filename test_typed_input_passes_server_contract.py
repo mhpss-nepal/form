@@ -104,10 +104,7 @@ class TypedInputPassesServerContract(unittest.TestCase):
         self.assertEqual(rec["ward"], "5")
         self.assertLessEqual(len(rec["confName"]), 120)
 
-    def test_directory_workshop_page(self):
-        D, rec = self.directory_record("referral-directory-workshop.html", "#wsSubmit")
-        self.assert_accepted(D, rec, "referral-directory-workshop.html")
-        self.assertEqual(rec["ward"], "5")
+    # 5 Dec 2026: the workshop entry page is archived (test_workshop_page.py); nothing is sent from it.
 
     def test_grief_form(self):
         import grief_contract as G

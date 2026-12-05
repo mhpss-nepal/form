@@ -11,7 +11,7 @@ def maxlen(s, attr, val):
 
 class Limits(unittest.TestCase):
     def test_directory_text_fields_capped_at_server_limit(self):
-        for page in ["preview/referral-directory.html", "preview/referral-directory-workshop.html"]:
+        for page in ["preview/referral-directory.html"]:  # workshop page archived 5 Dec 2026
             s = (HERE / page).read_text(encoding="utf-8")
             for k, n in DIR.items():
                 got = maxlen(s, "name", k)

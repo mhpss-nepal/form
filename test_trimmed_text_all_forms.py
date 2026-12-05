@@ -5,7 +5,7 @@ or if a page sends through a sender that does not."""
 import pathlib, re, shutil, subprocess, unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
-SENDERS = {"lib/form-send.js": "form-send.js", "lib/workshop-send.js": "workshop-send.js"}
+SENDERS = {"lib/form-send.js": "form-send.js"}  # 5 Dec 2026: workshop-send.js archived with the workshop page
 
 
 class EverySenderCleansText(unittest.TestCase):

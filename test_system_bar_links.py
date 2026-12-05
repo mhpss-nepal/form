@@ -26,7 +26,7 @@ PAGES = ["index.html", "5ws-report.html", "training-report.html", "service-point
          "preview/referral-directory.html", "preview/grief-early-assessment.html",
          "preview/referral-directory-workshop.html"]
 GUARDED = {"training-report.html", "preview/referral-directory.html",
-           "preview/grief-early-assessment.html", "preview/referral-directory-workshop.html"}
+           "preview/grief-early-assessment.html"}  # 5 Dec 2026: the workshop page is a notice now, with no form to guard
 
 
 def first_body_script(html):
