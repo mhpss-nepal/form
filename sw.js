@@ -52,7 +52,7 @@
 /* v101 (4 Dec 2026): the September provider and service point registration forms are archived; their old addresses show a notice; their QR entries leave qr-trial.js. */
 /* v102 (5 Dec 2026): 5Ws parked (system owner only): the 5Ws card leaves the form door and the QR sheet; the form shows a notice to everyone but the signed-in system owner. */
 /* v105 (5 Dec 2026): the workshop entry page of 24 Nov is archived; its address shows a notice; its sender leaves the offline copy. */
-const CACHE = "mhpss-np-field-v105";
+const CACHE = "mhpss-np-field-v106";
 
 const PRECACHE = [
   "./",
