@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MHPSS Activity Report (5Ws) — Nepal Flood Response</title>
+<script>/* 5 Dec 2026 (owner decision): the 5Ws are parked. Until the signed-in system owner is recognised,
+   the page shows a neutral notice instead of the form. The server refuses 5Ws to everyone else. */
+document.documentElement.classList.add("fw-parked");</script>
+<style>#parkedNotice{display:none}html.fw-parked #parkedNotice{display:block}
+html.fw-parked .ribbon,html.fw-parked .top,html.fw-parked .wrap,html.fw-parked .a11y-skip{display:none!important}
+#parkedNotice{max-width:640px;margin:0 auto;padding:28px 20px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#20313b}
+#parkedNotice .card{background:#fff;border:1px solid #d6e0ea;border-radius:12px;padding:20px 22px;margin:0 0 16px}
+#parkedNotice h1{font-size:21px;margin:0 0 10px}#parkedNotice p{margin:0 0 12px;text-align:left;hyphens:none}
+#parkedNotice a.btn{display:inline-block;font-weight:700;padding:10px 16px;border-radius:8px;border:1px solid #c5d9ec;background:#e3eef8;color:#1f4a6b;text-decoration:none;margin:4px 0}
+#parkedNotice .muted{color:#52647a;font-size:14px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Lora + Manrope. design.css declares Georgia / system fallbacks, so a
@@ -497,6 +507,7 @@ table.mx td.t { font-weight: 700; }
 <link rel="stylesheet" href="../hub/assets/home-nav.css"><link rel="stylesheet" href="lib/refine-form.css"><link rel="stylesheet" href="lib/palet-bingkai.css"></head>
 <body class="fx institutional-utility">
 <a class="a11y-skip" href="#main" data-i18n="a11y.skip">Skip to the form</a><script src="../hub/assets/system-bar.js"></script>
+<section id="parkedNotice" aria-labelledby="parkedH"><div class="card"><h1 id="parkedH" data-i18n="parked5ws.h">This form is not open at the moment</h1><p data-i18n="parked5ws.p">Activity reporting for the flood response is done through the national 5W. If you have questions, contact the MHPSS coordination team.</p><a class="btn" href="index.html" data-i18n="parked5ws.toForms">Go to field forms</a></div><p class="muted" data-i18n="closed.foot">MHPSS Nepal · field forms</p></section>
 <div class="ribbon"><span data-i18n="banner.trial">Revised draft for field piloting</span><span lang="en"> · device saved first; delivery requires an exact verified server receipt</span></div>
 
 <div class="top">
@@ -894,6 +905,11 @@ table.mx td.t { font-weight: 700; }
 <script src="../hub/assets/fb-config.js"></script>
 <script src="../hub/review-current-v51/fb-config.js"></script>
 <script src="../hub/review-current-v51/current-auth.js"></script>
+<script>/* 5 Dec 2026: the system owner (the two sign-ins in the Firestore rules) sees the form; everyone else the notice */
+(function(){var OWN=["asroriadib@gmail.com","adib.asrori@who.int"],T=document.title;
+function own(u){return !!(u&&OWN.indexOf(String(u.email||"").trim().toLowerCase())>=0);}
+function set(u){var p=!own(u);document.documentElement.classList.toggle("fw-parked",p);document.title=p?"Field forms · MHPSS Nepal":T;}
+if(window.BaselineAuth&&BaselineAuth.onChange)BaselineAuth.onChange(set);else set(null);})();</script>
 <script src="../hub/assets/activity-api.js"></script>
 <script>
 (function () {
@@ -1822,6 +1838,13 @@ table.mx td.t { font-weight: 700; }
 <!-- The strings hub does not carry yet, and the few whose wording changed
      with the grid. See the header of lib/strings.js. -->
 <script src="lib/strings.js"></script>
+<script>/* 5 Dec 2026: the notice's own lines. English is authoritative; the Nepali is a machine draft
+   awaiting review and is marked as such for the shared engine. */
+(function(){var S=window.I18N_STRINGS=window.I18N_STRINGS||{};
+var en={"parked5ws.h":"This form is not open at the moment","parked5ws.p":"Activity reporting for the flood response is done through the national 5W. If you have questions, contact the MHPSS coordination team.","parked5ws.toForms":"Go to field forms"};
+var ne={"parked5ws.h":"यो फारम अहिले खुला छैन","parked5ws.p":"बाढी प्रतिकार्यको गतिविधि प्रतिवेदन राष्ट्रिय 5W मार्फत गरिन्छ। प्रश्न भएमा MHPSS समन्वय टोलीलाई सम्पर्क गर्नुहोस्।","parked5ws.toForms":"फिल्ड फारममा जानुहोस्"};
+S.en=S.en||{};S.ne=S.ne||{};Object.assign(S.en,en);Object.assign(S.ne,ne);
+var src=S._meta&&S._meta.source;if(src&&src.machine){Object.keys(ne).forEach(function(k){if(src.machine.indexOf(k)<0)src.machine.push(k);});}})();</script>
 <script src="../hub/assets/i18n.js"></script>
 <script src="lib/visit-meter.js" defer></script>
 <script src="lib/refine-form.js"></script>
