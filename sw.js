@@ -51,7 +51,7 @@
 /* v100 (4 Dec 2026): the Service Directory forms leave the form door and the QR sheet; coordinators open them from the dashboard. */
 /* v101 (4 Dec 2026): the September provider and service point registration forms are archived; their old addresses show a notice; their QR entries leave qr-trial.js. */
 /* v102 (5 Dec 2026): 5Ws parked (system owner only): the 5Ws card leaves the form door and the QR sheet; the form shows a notice to everyone but the signed-in system owner. */
-const CACHE = "mhpss-np-field-v102";
+const CACHE = "mhpss-np-field-v103";
 
 const PRECACHE = [
   "./",
@@ -133,7 +133,7 @@ const PRECACHE = [
      the OpenStreetMap tile policy forbids bulk prefetching; the GPS position does not need them. */
   "preview/grief-early-assessment.html",
   "preview/referral-directory.html",
-  "lib/directory-confirm.js?v=20261203g",
+  "lib/directory-confirm.js?v=20261205m",
   "lib/form-send.js",
   "lib/form-send.js?v=20261125a",
   "lib/proof-mode.js",

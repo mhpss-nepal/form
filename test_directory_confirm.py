@@ -52,7 +52,7 @@ class Confirm(unittest.TestCase):
 
 
     def test_other_needs_a_description(self):
-        self.assertIn('(c !== "10" || (st.other || "").trim())', JS)
+        self.assertIn('(c !== OTHER || (st.other || "").trim())', JS)
 
 
     def test_clicks_not_typing_2dec2026(self):
@@ -106,7 +106,7 @@ class Confirm(unittest.TestCase):
         self.assertIn('x === "Other" ? "#5f6b76"', JS)
         # Adib 3 Dec 2026 (correction): before choosing, a chip is outlined in its colour; chosen = filled.
         self.assertIn('border:1.5px solid var(--cc,#d6dde5)', JS)
-        self.assertIn('var YN = { ok: "y-green", other: "y-orange", receives: "y-green", first: "y-red" };', JS)
+        self.assertIn('var YN = { ok: "y-green", other: "y-orange", receives: "y-green", first: "y-red", yes: "y-green", no: "y-orange", unsure: "y-orange" };', JS)
 
 
     def test_coordinator_preview_3dec2026(self):
@@ -118,6 +118,31 @@ class Confirm(unittest.TestCase):
         self.assertIn('if (LOOK) send.disabled = true; else send.addEventListener("click", submit);', JS)
         self.assertIn('function saveDraft() { if (LOOK) return;', JS)
 
+
+
+class MspCard5Dec2026(unittest.TestCase):
+    """Adib 5 Dec 2026: one code base (Toolkit Tool 4 keys), MSP numbers shown, PFA as a first contact point,
+    who provides each service, one organisation card. Codes come from the link document; no rules change."""
+    def test_codes_from_link(self):
+        self.assertIn('if (L.methodCodes) METHOD = L.methodCodes; if (L.otherCode) OTHER = L.otherCode;', JS)
+        self.assertIn('DRAFT = "dv-draft-v3:" + TOKEN', JS)
+    def test_msp_shown_not_key(self):
+        self.assertIn('s.badge || (s.show !== undefined ? (s.show || "–") : s.code)', JS)
+        self.assertIn('var head = c.show !== undefined ? (c.show ? c.show + " · " : "") : c.code + ". ";', JS)
+        self.assertIn('if (L.pickerHeadings && g.id !== lastG)', JS)
+    def test_first_contact_row(self):
+        self.assertIn('var fc = c === "FC", out;', JS)
+        self.assertIn('if (fc) { st.role = "first";', JS)
+        self.assertIn('whoFields(st, chosen(row, st) || row.main)', JS)
+    def test_who_provides_it(self):
+        self.assertIn('["CPSY", "Clinical psychologist"], ["PSY", "Psychologist"]', JS)
+        self.assertIn('(st.cadres || []).length > 0', JS)
+        self.assertIn('o.cadres = (st.cadres || []).slice(0, 12);', JS)
+    def test_organisation_card(self):
+        self.assertIn('function orgCard()', JS)
+        self.assertIn('answers._org = { type: ORG.type || "", pfa: ORG.pfa || ""', JS)
+        self.assertIn('These two answers are for the coordination team and are not shown on the website.', JS)
+        self.assertIn('m.push("org")', JS)
 
 if __name__ == '__main__':
     unittest.main()
