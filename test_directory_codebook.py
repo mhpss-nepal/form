@@ -60,30 +60,28 @@ def directory_services():
 
 
 @unittest.skipUnless(CODES.exists(), 'hub repository not checked out beside form')
-class DirectoryUsesTheTwelveCodes(unittest.TestCase):
-    """2 Dec 2026: the form offers the 12 codes of the hub codebook, in the same order;
-    11 and 12 carry the codebook wording; a method is asked for 7, 11 and 12."""
+class DirectoryUsesTheCodebook(unittest.TestCase):
+    """5 Dec 2026: the full form offers the services of the hub codebook (Toolkit Tool 4 keys), same order and
+    names, MSP number shown, grouped by MSP block; methods for 24, 25, 28, 31; schema 0.3; 0.2 re-coded on edit."""
     def setUp(self):
         self.html = FORM.read_text(encoding='utf-8')
         self.cb = directory_services()
 
     def test_codes_match_the_codebook(self):
-        if not self.cb:
-            self.skipTest('hub codebook without DIRECTORY_SERVICES yet')
-        form = re.findall(r'\{c:"(\d+)",n:"([^"]+)"', re.search(r'const SERVICES =(.*?)\];', self.html, re.S).group(1))
-        self.assertEqual([c for c, _ in form], [x['code'] for x in self.cb])
-        names = dict(form)
-        for x in self.cb:
-            if x.get('addition'):
-                self.assertEqual(names[x['code']], x['name'])
+        form = re.findall(r'\{c:"(\d+)",g:"(\w+)",show:"([\d.]*)",n:"([^"]+)"', re.search(r'const SERVICES =(.*?)\];', self.html, re.S).group(1))
+        self.assertEqual([(c, sh, n) for c, g, sh, n in form], [(x['code'], x['show'], x['name']) for x in self.cb])
+        self.assertEqual([g for c, g, sh, n in form], [x['group'] for x in self.cb])
 
-    def test_method_asked_for_7_11_12(self):
-        self.assertIn('const METHOD_CODES=["7","11","12"]', self.html)
+    def test_method_codes(self):
+        self.assertIn('const METHOD_CODES=["24","25","28","31"]', self.html)
         self.assertIn('id="counsellingMethod" name="counsellingMethod" maxlength="300"', self.html)
 
-    def test_msp_codes_of_3_split_for_the_server(self):
-        self.assertIn('msp:"3.4, 3.7"', self.html)
-        self.assertIn('.msp.split(", ")', self.html)
+    def test_role_and_schema(self):
+        self.assertIn('name="role" value="first"', self.html)
+        self.assertIn('val("role")', self.html)
+        self.assertIn('r.schema="np-directory-0.3"', self.html)
+        self.assertIn('const OLD_SVC={', self.html)
+        self.assertNotIn('{c:"CMR"', self.html)
 
 
 if __name__ == '__main__':
