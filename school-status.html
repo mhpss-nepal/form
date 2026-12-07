@@ -16,8 +16,11 @@ h1{font-size:clamp(1.3rem,3vw,1.9rem);margin:.1em 0;color:#0A242D}header small{f
 .pc details summary{cursor:pointer;font-weight:650;list-style:none;margin-top:2px}.pc details summary::before{content:"▸ "}.pc details[open] summary::before{content:"▾ "}.pc ul{margin:4px 0 2px;padding-left:18px}
 .recent{list-style:none;margin:0;padding:0}.recent li{display:flex;gap:10px;padding:4px 0;font-size:13.5px;border-bottom:1px solid #eef3f6}.recent time{color:#4b6878;white-space:nowrap;min-width:92px}
 @media(max-width:700px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.pcols{grid-template-columns:1fr}.tab{padding:7px 12px;font-size:14px}}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.kpis .rc:first-child{grid-column:1/-1}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis .rc:first-child{grid-column:auto}}
+.kpis .rc{cursor:pointer}.kpis .rc[aria-pressed=true]{outline:2px solid var(--c);outline-offset:-2px}.kpis .ring{width:96px;height:96px}.kpis .ring>div{width:70px;height:70px}.kpis .ring b{font-size:1.2rem}
+.cp{font:inherit;font-weight:700;font-size:13.5px;margin-left:6px;padding:5px 10px;border-radius:8px;border:1px solid #41B7B2;background:#fff;color:#1d6b67;cursor:pointer;white-space:nowrap}.cp.ok{background:#e3f5f4}
+@media(max-width:640px){.cp{margin:6px 0 0 6px}}
 .kpi{background:#fff;border:1px solid #cfdde4;border-radius:10px;padding:10px 14px}.kpi b{display:block;font-size:28px;line-height:1.1;color:#004969}.kpi span{font-size:14px}
 .card{background:#fff;border:1px solid #cfdde4;border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chip{font:inherit;font-size:14px;font-weight:650;border:1px solid #9fb6c1;background:#fff;color:#004969;border-radius:99px;padding:5px 12px;cursor:pointer}
@@ -48,11 +51,14 @@ const by=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>
 const npt=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 async function load(){let tok="",out={};do{const r=await fetch(FS+"?pageSize=300&key="+KEY+(tok?"&pageToken="+tok:""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f.school&&f.at)out[f.school.stringValue]=f.at.timestampValue});tok=j.nextPageToken||""}while(tok);got=out;render();by("meta").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit"})+" Nepal time · refreshes every minute."}
 function render(){const ids=Object.keys(SCHOOLS);const n=ids.filter(i=>got[i]).length;const dist={};ids.forEach(i=>{const d=SCHOOLS[i].d;dist[d]=dist[d]||[0,0];dist[d][1]++;if(got[i])dist[d][0]++});
- by("kpis").innerHTML='<div class="kpi"><b>'+n+' / '+ids.length+'</b><span>schools received</span></div>'+Object.keys(dist).sort().map(d=>'<div class="kpi"><b>'+dist[d][0]+' / '+dist[d][1]+'</b><span>'+esc(d)+'</span></div>').join("");
+ const ring=(c,x,t,lab,sub,key)=>{const p=t?Math.round(100*x/t):0;return '<div class="rc" role="button" tabindex="0" data-d="'+esc(key)+'" aria-pressed="'+(key&&by("fd").value===key)+'" style="--c:'+c+'"><div class="ring" style="background:conic-gradient('+c+' '+p+'%,#e6eef4 0)"><div><span><b>'+p+'%</b><br><small>'+x+' of '+t+'</small></span></div></div><h3>'+esc(lab)+'</h3><p>'+sub+'</p></div>'};
+ const dk=Object.keys(dist).sort((a,b)=>dist[b][1]-dist[a][1]||a.localeCompare(b));
+ by("kpis").innerHTML=ring("#66AA6E",n,ids.length,"All schools",(ids.length-n)+" still to confirm","")+dk.map(d=>ring(DC[d]||"#41B7B2",dist[d][0],dist[d][1],d,(dist[d][1]-dist[d][0])+" still to confirm",d)).join("");
+ by("kpis").querySelectorAll(".rc").forEach(e=>e.onclick=e.onkeydown=ev=>{if(ev.type==="keydown"&&ev.key!=="Enter")return;by("fd").value=e.dataset.d;fillPal();render()});
  const q=by("q").value.trim().toLowerCase(), fd=by("fd").value, fp=by("fp").value;
  const rows=ids.filter(i=>(view==="all"||(view==="yes")===!!got[i])&&(!fd||SCHOOLS[i].d===fd)&&(!fp||SCHOOLS[i].p===fp)&&(!q||(SCHOOLS[i].n+" "+SCHOOLS[i].p+" "+SCHOOLS[i].d).toLowerCase().includes(q))).sort((a,b)=>(SCHOOLS[a].d+SCHOOLS[a].p+SCHOOLS[a].n).localeCompare(SCHOOLS[b].d+SCHOOLS[b].p+SCHOOLS[b].n));
  prog();
- by("rows").innerHTML=rows.map(i=>'<tr><td><b>'+esc(SCHOOLS[i].n)+'</b></td><td class="loc">'+esc(SCHOOLS[i].p)+' · '+esc(SCHOOLS[i].d)+'</td><td>'+(got[i]?'<span class="ok">✓ Received '+npt(got[i])+'</span>':'<span class="no">Not yet</span>')+'</td><td>'+(got[i]?'<span class="ok">'+'Already confirmed'+'</span>':'<a class="go" href="school.html?s='+encodeURIComponent(i)+'">'+'Confirm this school'+'</a>')+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">No school in this view.</td></tr>'}
+ by("rows").innerHTML=rows.map(i=>'<tr><td><b>'+esc(SCHOOLS[i].n)+'</b></td><td class="loc">'+esc(SCHOOLS[i].p)+' · '+esc(SCHOOLS[i].d)+'</td><td>'+(got[i]?'<span class="ok">✓ Received '+npt(got[i])+'</span>':'<span class="no">Not yet</span>')+'</td><td>'+(got[i]?'<span class="ok">'+'Already confirmed'+'</span>':'<a class="go" href="school.html?s='+encodeURIComponent(i)+'">'+'Confirm this school'+'</a><button type="button" class="cp" data-i="'+esc(i)+'">Copy link</button>')+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">No school in this view.</td></tr>'}
 const DC={Nuwakot:"#41B7B2",Dhading:"#7C3781",Chitawan:"#CF5C4E",Rasuwa:"#0A242D"};
 function prog(){const keep=[...document.querySelectorAll("#prog details[open]")].map(e=>e.dataset.k);const ids=Object.keys(SCHOOLS),now=Date.now(),n=ids.filter(i=>got[i]).length,day=ids.filter(i=>got[i]&&now-Date.parse(got[i])<864e5).length,last=Object.values(got).sort().pop();
  by("pk").innerHTML='<div style="--c:#66AA6E"><b>'+n+' / '+ids.length+'</b><span>schools confirmed ('+Math.round(100*n/ids.length)+'%)</span></div><div style="--c:#41B7B2"><b>+'+day+'</b><span>in the last 24 hours</span></div><div style="--c:#CF5C4E"><b>'+(ids.length-n)+'</b><span>still to follow up</span></div><div style="--c:#0A242D"><b>'+(last?npt(last):"–")+'</b><span>last confirmation</span></div>';
@@ -69,6 +75,9 @@ by("tFind").onclick=()=>show("find");by("tProg").onclick=()=>show("progress");
 if(new URLSearchParams(location.search).get("view")==="progress")show("progress");
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
 by("q").oninput=render;
+const copyText=t=>navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t):new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():no(new Error("copy"))});
+by("rows").addEventListener("click",ev=>{const b=ev.target.closest(".cp");if(!b)return;const i=b.dataset.i,u=new URL("school.html?s="+encodeURIComponent(i),location.href).href;
+ copyText(SCHOOLS[i].n+" ("+SCHOOLS[i].p+", "+SCHOOLS[i].d+")\n"+u).then(()=>{b.textContent="Copied ✓";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy link";b.classList.remove("ok")},2000)}).catch(()=>{b.textContent="Copy failed"})});
 const opt=(sel,vals)=>{const keep=sel.value;sel.length=1;vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});sel.value=vals.includes(keep)?keep:""};
 const uniq=a=>[...new Set(a)].sort();
 const fillPal=()=>opt(by("fp"),uniq(Object.values(SCHOOLS).filter(s=>!by("fd").value||s.d===by("fd").value).map(s=>s.p)));

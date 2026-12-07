@@ -45,6 +45,18 @@ class Progress(unittest.TestCase):
         self.assertEqual(a['shn-118']['n'], 'Kamaladevi Secondary School')
         self.assertEqual(a['shn-118']['p'], 'Belkotgadhi')
 
+    def test_copy_link_per_school(self):
+        # 8 Dec 2026 (Adib): Unity in Health can copy a school's link to send to a staff member on WhatsApp
+        self.assertIn('class="cp" data-i=', PAGE)
+        self.assertIn('Copy link', PAGE)
+        self.assertIn('new URL("school.html?s="+encodeURIComponent(i),location.href)', PAGE)
+        self.assertIn('document.execCommand("copy")', PAGE)  # fallback without the clipboard API
+
+    def test_find_tab_hero_is_rings(self):
+        # 8 Dec 2026 (Adib): the boxes at the top of "Find your school" became rings (all schools + one per district)
+        self.assertIn('ring("#66AA6E",n,ids.length,"All schools"', PAGE)
+        self.assertNotIn('schools received</span>', PAGE)
+
 
 if __name__ == '__main__':
     unittest.main()
