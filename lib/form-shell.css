@@ -24,20 +24,22 @@ html body, html body.fx{
 body.fx h1, body.fx h2, body.fx h3, body.fx .brand, body.fx .btn, body.fx input,
 body.fx select, body.fx textarea, body.fx button{font-family:inherit !important}
 
-/* ---- header band ---------------------------------------------------- */
+/* ---- header band: one solid dark colour (owner decision 8 Dec 2026) ---- */
+/* grief: its own dark purple */
+html.fs-grief body > header:not(.review-bar){background:#3b2f5c !important}
 /* grief and directory forms: <header> ; training and contact: .top */
 body > header:not(.review-bar), body.fx > .top{
-  background:#e8f1fa !important; background-image:none !important; color:#1b3a5f !important;
-  border-bottom:1px solid #c6dcf1 !important; box-shadow:none !important;
+  background:#1b3a5f !important; background-image:none !important; color:#fff !important;
+  border-bottom:0 !important; box-shadow:none !important;
   padding:22px max(16px, calc((100% - 1148px) / 2)) 20px !important;
   display:flex !important; align-items:center !important; gap:4px 16px !important; flex-wrap:wrap;
   position:static !important; min-height:0 !important;
 }
 body > header:not(.review-bar) h1, body.fx > .top .brand{
   margin:0 0 4px !important; font-size:26px !important; line-height:1.2 !important; font-weight:700 !important;
-  color:#1b3a5f !important; letter-spacing:0 !important; text-transform:none !important;
+  color:#fff !important; letter-spacing:0 !important; text-transform:none !important;
 }
-body > header:not(.review-bar) p{margin:0 !important; opacity:1 !important; color:#3d5a72 !important; font-size:15px !important}
+body > header:not(.review-bar) p{margin:0 !important; opacity:1 !important; color:rgba(255,255,255,.88) !important; font-size:15px !important}
 body > header:not(.review-bar) > *{flex:1 1 100%}
 body.fx > .top > div:first-of-type{flex:1 1 auto}
 
@@ -49,8 +51,8 @@ body.fx > .ribbon{display:none !important}
 body.fx > .top > a{display:none !important}
 /* training: "My training history" sits on the right of the band */
 body.fx > .top > a[href*="training.html"]{
-  display:inline-flex !important; background:#fff !important; color:#1f6fb2 !important;
-  border:1px solid #1f6fb2 !important; border-radius:10px !important; padding:8px 14px !important;
+  display:inline-flex !important; background:transparent !important; color:#fff !important;
+  border:1px solid rgba(255,255,255,.6) !important; border-radius:10px !important; padding:8px 14px !important;
   font-size:14px !important; font-weight:600 !important; text-decoration:none !important;
 }
 
@@ -62,7 +64,7 @@ body.fx .lede{color:#5a6a78 !important; font-size:14.5px !important}
 
 /* ---- cards, steps, fields, buttons --------------------------------- */
 body.fx .card{border:1px solid #d6e0ea !important; box-shadow:none !important}
-body.fx .step .n, .card h2 .n{
+body.fx .step .n, html:not(.fs-grief) .card h2 .n{
   background:#e8f1fa !important; color:#1f6fb2 !important; width:26px !important; height:26px !important;
   border-radius:50% !important; font-size:14px !important; font-weight:700 !important; box-shadow:none !important;
 }
@@ -71,21 +73,13 @@ body.fx input[type=text], body.fx input[type=email], body.fx input[type=tel], bo
 body.fx input[type=date], body.fx input[type=time], body.fx select, body.fx textarea{
   border:1px solid #b9c8d6 !important; border-radius:10px !important; font-size:16px !important;
 }
-.btn{background:#1f6fb2 !important; border:1px solid #1f6fb2 !important; color:#fff !important;
+html:not(.fs-grief) .btn{background:#1f6fb2 !important; border:1px solid #1f6fb2 !important; color:#fff !important;
   border-radius:10px !important; font-weight:600 !important; box-shadow:none !important}
-.btn.ghost, .btn.warn{background:#fff !important; color:#1f6fb2 !important}
-.btn.warn{color:#a3221c !important; border-color:#a3221c !important}
+html:not(.fs-grief) .btn.ghost, html:not(.fs-grief) .btn.warn{background:#fff !important; color:#1f6fb2 !important}
+html:not(.fs-grief) .btn.warn{color:#a3221c !important; border-color:#a3221c !important}
 .btn:disabled{opacity:.45 !important}
 
-/* grief form carried its own purple: same blue as the other forms */
-.tabs button.on{background:#1b3a5f !important; border-color:#1b3a5f !important}
-.seg label:has(input:checked){background:#1f6fb2 !important}
-.script{background:#f3f7fc !important; border-left-color:#1f6fb2 !important}
-.bar{background:#1f6fb2 !important}
-.bartrack{background:#e3ecf6 !important}
-.kpi{background:#f3f7fc !important} .kpi b{color:#1b3a5f !important}
-.rx .row{background:#fbfdff !important}
-
+/* grief form keeps its own purple palette (owner decision 8 Dec 2026) */
 /* ---- working notes hidden from the page ----------------------------- */
 /* review tags beside wording (wording itself unchanged) */
 span.draft, span.draft + br{display:none !important}
