@@ -1,0 +1,142 @@
+/* =====================================================================
+   MHPSS Nepal -- field forms: one frame for every form (8 Dec 2026)
+   ---------------------------------------------------------------------
+   Loaded last on the Training, Grief Conversation, Service Directory and
+   Contacts & referrals forms, so the four open with the same frame:
+   one light header band aligned with the cards, the same type, the same
+   step numbers, buttons, fields and card edges, and the same column
+   width. Working notes meant for the team that built the forms (status
+   ribbons, layer labels, review tags, sync explanations) are hidden from
+   the page. Questions, answer options, consent wording, safety wording,
+   the PHQ-9 and every field name are unchanged; nothing here changes
+   what is saved or sent.
+   ===================================================================== */
+
+/* ---- palette and type: one set for all forms ---------------------- */
+html:root{
+  --ink:#1b2a38 !important; --muted:#5a6a78 !important; --line:#d6e0ea !important;
+  --brand:#1b3a5f !important; --accent:#1f6fb2 !important; --soft:#e8f1fa !important;
+}
+html body, html body.fx{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif !important;
+  color:#1b2a38 !important;
+}
+body.fx h1, body.fx h2, body.fx h3, body.fx .brand, body.fx .btn, body.fx input,
+body.fx select, body.fx textarea, body.fx button{font-family:inherit !important}
+
+/* ---- header band ---------------------------------------------------- */
+/* grief and directory forms: <header> ; training and contact: .top */
+body > header:not(.review-bar), body.fx > .top{
+  background:#e8f1fa !important; background-image:none !important; color:#1b3a5f !important;
+  border-bottom:1px solid #c6dcf1 !important; box-shadow:none !important;
+  padding:22px max(16px, calc((100% - 1148px) / 2)) 20px !important;
+  display:flex !important; align-items:center !important; gap:4px 16px !important; flex-wrap:wrap;
+  position:static !important; min-height:0 !important;
+}
+body > header:not(.review-bar) h1, body.fx > .top .brand{
+  margin:0 0 4px !important; font-size:26px !important; line-height:1.2 !important; font-weight:700 !important;
+  color:#1b3a5f !important; letter-spacing:0 !important; text-transform:none !important;
+}
+body > header:not(.review-bar) p{margin:0 !important; opacity:1 !important; color:#3d5a72 !important; font-size:15px !important}
+body > header:not(.review-bar) > *{flex:1 1 100%}
+body.fx > .top > div:first-of-type{flex:1 1 auto}
+
+/* internal labels in the band: layer, audience, area */
+header .kicker, body.fx > .top .sub, body.fx > .top .mkslot{display:none !important}
+/* training: delivery-status ribbon above the band */
+body.fx > .ribbon{display:none !important}
+/* contact: the band's own "Forms / Hub" links repeat the frame */
+body.fx > .top > a{display:none !important}
+/* training: "My training history" sits on the right of the band */
+body.fx > .top > a[href*="training.html"]{
+  display:inline-flex !important; background:#fff !important; color:#1f6fb2 !important;
+  border:1px solid #1f6fb2 !important; border-radius:10px !important; padding:8px 14px !important;
+  font-size:14px !important; font-weight:600 !important; text-decoration:none !important;
+}
+
+/* ---- column: cards start at the same left edge on every form -------- */
+body.fx > .wrap{max-width:1180px !important; margin:0 auto !important; padding:16px !important}
+body.fx > .wrap > main{max-width:812px !important; margin:0 !important; padding:0 !important}
+body.fx main > h1{font-size:21px !important; margin:6px 0 6px !important; color:#1b3a5f !important}
+body.fx .lede{color:#5a6a78 !important; font-size:14.5px !important}
+
+/* ---- cards, steps, fields, buttons --------------------------------- */
+body.fx .card{border:1px solid #d6e0ea !important; box-shadow:none !important}
+body.fx .step .n, .card h2 .n{
+  background:#e8f1fa !important; color:#1f6fb2 !important; width:26px !important; height:26px !important;
+  border-radius:50% !important; font-size:14px !important; font-weight:700 !important; box-shadow:none !important;
+}
+body.fx .step h2, .card h2{color:#1b3a5f !important; font-size:19px !important; font-weight:700 !important}
+body.fx input[type=text], body.fx input[type=email], body.fx input[type=tel], body.fx input[type=number],
+body.fx input[type=date], body.fx input[type=time], body.fx select, body.fx textarea{
+  border:1px solid #b9c8d6 !important; border-radius:10px !important; font-size:16px !important;
+}
+.btn{background:#1f6fb2 !important; border:1px solid #1f6fb2 !important; color:#fff !important;
+  border-radius:10px !important; font-weight:600 !important; box-shadow:none !important}
+.btn.ghost, .btn.warn{background:#fff !important; color:#1f6fb2 !important}
+.btn.warn{color:#a3221c !important; border-color:#a3221c !important}
+.btn:disabled{opacity:.45 !important}
+
+/* grief form carried its own purple: same blue as the other forms */
+.tabs button.on{background:#1b3a5f !important; border-color:#1b3a5f !important}
+.seg label:has(input:checked){background:#1f6fb2 !important}
+.script{background:#f3f7fc !important; border-left-color:#1f6fb2 !important}
+.bar{background:#1f6fb2 !important}
+.bartrack{background:#e3ecf6 !important}
+.kpi{background:#f3f7fc !important} .kpi b{color:#1b3a5f !important}
+.rx .row{background:#fbfdff !important}
+
+/* ---- working notes hidden from the page ----------------------------- */
+/* review tags beside wording (wording itself unchanged) */
+span.draft, span.draft + br{display:none !important}
+/* directory: internal note on where the categories came from */
+.help[data-i18n="dirf.024"]{display:none !important}
+/* contact: "Template question" tag beside each step heading */
+body.fx .step .hint{display:none !important}
+/* training: long explanation of the sync buttons, and the retry button
+   while nothing is waiting to be sent */
+body.fx .banner > #trainingStatus ~ p{display:none !important}
+#trainingRetry:disabled{display:none !important}
+body.fx .banner:has(#trainingStatus){display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  background:#f3f7fc !important; border:1px solid #c6dcf1 !important; border-left:1px solid #c6dcf1 !important}
+body.fx .banner > #trainingStatus{flex:1 1 100%; margin:0 0 4px !important}
+
+/* contact and referral outcome (practice version) */
+.review-bar{display:none !important}
+[data-fs-dup]{display:none !important}
+
+@media (max-width:640px){
+  body > header:not(.review-bar) h1, body.fx > .top .brand{font-size:22px !important}
+  body > header:not(.review-bar), body.fx > .top{padding:16px !important}
+}
+
+/* contact form: the same practice notice was repeated in three boxes */
+[data-i18n="svc.p009"], [data-i18n="svc.p040"], [data-i18n="svc.p055"]{display:none !important}
+/* a form shown inside the Contacts & referrals page: the page carries the band */
+html.fs-embedded body.fx > .top{display:none !important}
+html.fs-embedded body.fx > .wrap{padding-top:4px !important}
+@media screen{ html.fs-embedded, html.fs-embedded body{background:#fbf7f0 !important} }
+
+/* contact and outcome forms: field labels in ordinary case, as on the other forms */
+body.fx .f > label, body.fx .card > label, body.fx .card > .row > label, body.fx form > label,
+body.fx .card label.lbl, body.fx .grid > div > label, body.fx .row > div > label{
+  text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:600 !important; color:#1b2a38 !important;
+}
+
+/* header line: always flush left (short text in a band) */
+body > header:not(.review-bar) p{text-align:left !important}
+
+/* training: buttons for the old phone-only records (never uploaded) */
+#csvBtn[data-i18n="tr.csv"], #clearBtn[data-i18n="tr.clear"]{display:none !important}
+
+/* contact and outcome (practice version): build notes and the export
+   buttons that are switched off in this version */
+.help[data-i18n="svc.p019"], .help[data-i18n="svc.p024"], .help[data-i18n="svc.p029"],
+.help[data-i18n="svc.p039"], .help[data-i18n="svc.p068"], .help[data-i18n="svc.p086"]{display:none !important}
+html.fs-embedded #csvBtn, html.fs-embedded #jsonBtn, html.fs-embedded #clearBtn,
+html.fs-embedded .f:has(> #payload){display:none !important}
+
+/* partner confirmation page (?confirm=): its column is 820 px wide */
+html.confirm-mode body > header:not(.review-bar){padding-left:max(16px, calc((100% - 788px) / 2)) !important; padding-right:max(16px, calc((100% - 788px) / 2)) !important}
+/* training: the "saved to this phone" line lines up with the band */
+#pwabar{padding-left:max(16px, calc((100% - 1148px) / 2)) !important; padding-right:max(16px, calc((100% - 1148px) / 2)) !important}

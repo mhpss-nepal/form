@@ -26,7 +26,7 @@
   @media(max-width:640px){.prow{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .tot{background:#eef2f3;border:1px solid #cbd6da;padding:10px 12px;margin:10px 0;font-size:14px}
 </style>
-<link rel="stylesheet" href="lib/refine-form.css"><link rel="stylesheet" href="lib/palet-bingkai.css"></head>
+<link rel="stylesheet" href="lib/refine-form.css"><link rel="stylesheet" href="lib/palet-bingkai.css"><link rel="stylesheet" href="lib/form-shell.css"><script src="lib/form-shell.js"></script></head>
 <body class="fx"><script src="../hub/assets/system-bar.js" data-guard="#f"></script>
 <!-- Training-only authenticated transport. No legacy Firebase writer or clinical activation. -->
 <a class="a11y-skip" href="#main" data-i18n="a11y.skip">Skip to the form</a>
@@ -209,7 +209,7 @@
             <option value="PLAN" data-i18n="tr.supPlan">Planned, not started</option>
             <option value="NONE" data-i18n="tr.supNone">None</option>
           </select>
-          <div class="help" data-i18n="tr.supHelp">The MSP indicator counts staff trained <i>and</i> supervised. One-off training without follow-up is not recommended.</div>
+          <div class="help" data-i18n="tr.supHelp" data-i18n-html>The MSP indicator counts staff trained <i>and</i> supervised. One-off training without follow-up is not recommended.</div>
         </div>
         <div class="f" id="supFreqWrap" hidden>
           <label for="supFreq" data-i18n="tr.supFreqLab">How often</label>
