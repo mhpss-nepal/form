@@ -52,7 +52,12 @@ const FS="https://firestore.googleapis.com/v1/projects/mhpss-nepal-hub/databases
 let got={}, view="all";
 const by=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const npt=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-async function load(){let tok="",out={};do{const r=await fetch(FS+"?pageSize=300&key="+KEY+(tok?"&pageToken="+tok:""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f.school&&f.at)out[f.school.stringValue]=f.at.timestampValue});tok=j.nextPageToken||""}while(tok);got=out;render();by("meta").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit"})+" Nepal time · refreshes every minute."}
+/* 8 Dec 2026 (owner decision): a school Unity in Health has taken off the list (shn_withdrawn, public: only whether
+   it is withdrawn) is left out of the counts and lists; it comes back when it is restored. */
+const ALL=Object.assign({},SCHOOLS);
+let LASTW={};
+async function withdrawnNow(){const out={};let tok="";try{do{const r=await fetch(FS.replace(/shn_status$/,"shn_withdrawn")+"?pageSize=300&key="+KEY+(tok?"&pageToken="+tok:""));if(!r.ok)return LASTW;const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f.school&&f.withdrawn&&f.withdrawn.booleanValue===true)out[f.school.stringValue]=1});tok=j.nextPageToken||""}while(tok)}catch(e){return LASTW}LASTW=out;return out}
+async function load(){const W=await withdrawnNow();Object.keys(SCHOOLS).forEach(k=>delete SCHOOLS[k]);Object.keys(ALL).forEach(k=>{if(!W[k])SCHOOLS[k]=ALL[k]});opt(by("fd"),uniq(Object.values(SCHOOLS).map(s=>s.d)));fillPal();let tok="",out={};do{const r=await fetch(FS+"?pageSize=300&key="+KEY+(tok?"&pageToken="+tok:""));if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f.school&&f.at)out[f.school.stringValue]=f.at.timestampValue});tok=j.nextPageToken||""}while(tok);got=out;render();by("meta").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit"})+" Nepal time · refreshes every minute."}
 function render(){const ids=Object.keys(SCHOOLS);const n=ids.filter(i=>got[i]).length;const dist={};ids.forEach(i=>{const d=SCHOOLS[i].d;dist[d]=dist[d]||[0,0];dist[d][1]++;if(got[i])dist[d][0]++});
  const ring=(c,x,t,lab,sub,key)=>{const p=t?Math.round(100*x/t):0;return '<div class="rc" role="button" tabindex="0" data-d="'+esc(key)+'" aria-pressed="'+(key&&by("fd").value===key)+'" style="--c:'+c+'"><div class="ring" style="background:conic-gradient('+c+' '+p+'%,#e6eef4 0)"><div><span><b>'+p+'%</b><br><small>'+x+' of '+t+'</small></span></div></div><div class="rt"><h3>'+esc(lab)+'</h3><p>'+sub+'</p></div></div>'};
  const dk=Object.keys(dist).sort((a,b)=>dist[b][1]-dist[a][1]||a.localeCompare(b));
@@ -64,7 +69,7 @@ function render(){const ids=Object.keys(SCHOOLS);const n=ids.filter(i=>got[i]).l
  by("rows").innerHTML=rows.map(i=>'<tr><td><b>'+esc(SCHOOLS[i].n)+'</b></td><td class="loc">'+esc(SCHOOLS[i].p)+' · '+esc(SCHOOLS[i].d)+'</td><td>'+(got[i]?'<span class="ok">✓ Received '+npt(got[i])+'</span>':'<span class="no">Not yet</span>')+'</td><td class="act">'+(got[i]?'<span class="ok">'+'Already confirmed'+'</span>':'<div class="acts"><a class="go" href="school.html?s='+encodeURIComponent(i)+'">'+'Confirm this school'+'</a><button type="button" class="cp" data-i="'+esc(i)+'">'+CPI+'<span>Copy link</span></button></div>')+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">No school in this view.</td></tr>'}
 const CPI='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6.5A1.5 1.5 0 0 0 3 11h.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const DC={Nuwakot:"#41B7B2",Dhading:"#7C3781",Chitawan:"#CF5C4E",Rasuwa:"#0A242D"};
-function prog(){const keep=[...document.querySelectorAll("#prog details[open]")].map(e=>e.dataset.k);const ids=Object.keys(SCHOOLS),now=Date.now(),n=ids.filter(i=>got[i]).length,day=ids.filter(i=>got[i]&&now-Date.parse(got[i])<864e5).length,last=Object.values(got).sort().pop();
+function prog(){const keep=[...document.querySelectorAll("#prog details[open]")].map(e=>e.dataset.k);const ids=Object.keys(SCHOOLS),now=Date.now(),n=ids.filter(i=>got[i]).length,day=ids.filter(i=>got[i]&&now-Date.parse(got[i])<864e5).length,last=ids.filter(i=>got[i]).map(i=>got[i]).sort().pop();
  by("pk").innerHTML='<div style="--c:#66AA6E"><b>'+n+' / '+ids.length+'</b><span>schools confirmed ('+Math.round(100*n/ids.length)+'%)</span></div><div style="--c:#41B7B2"><b>+'+day+'</b><span>in the last 24 hours</span></div><div style="--c:#CF5C4E"><b>'+(ids.length-n)+'</b><span>still to follow up</span></div><div style="--c:#0A242D"><b>'+(last?npt(last):"–")+'</b><span>last confirmation</span></div>';
  const D={};ids.forEach(i=>{const s=SCHOOLS[i];D[s.d]=D[s.d]||{t:0,c:0,P:{}};D[s.d].t++;if(got[i])D[s.d].c++;(D[s.d].P[s.p]=D[s.d].P[s.p]||[]).push(i)});
  const ord=Object.keys(D).sort((a,b)=>D[b].t-D[a].t||a.localeCompare(b)), col=d=>DC[d]||"#41B7B2";
@@ -87,6 +92,6 @@ const uniq=a=>[...new Set(a)].sort();
 const fillPal=()=>opt(by("fp"),uniq(Object.values(SCHOOLS).filter(s=>!by("fd").value||s.d===by("fd").value).map(s=>s.p)));
 opt(by("fd"),uniq(Object.values(SCHOOLS).map(s=>s.d)));fillPal();
 by("fd").onchange=()=>{fillPal();render()};by("fp").onchange=render;
-render();load().catch(e=>{by("meta").textContent="The status could not be loaded. Check the connection and reload. ("+e.message+")"});setInterval(()=>load().catch(()=>{}),60000);
+load().catch(e=>{render();by("meta").textContent="The status could not be loaded. Check the connection and reload. ("+e.message+")"});setInterval(()=>load().catch(()=>{}),60000);
 })();
 </script></body></html>

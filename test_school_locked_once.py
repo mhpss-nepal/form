@@ -18,7 +18,7 @@ class SchoolLockedOnce(unittest.TestCase):
 
     def test_page_checks_status_before_and_after_sending(self):
         self.assertIn('async function confirmed(id)', PAGE)
-        self.assertIn('confirmed(id).then(c=>{if(c&&active===id)lockForm()})', PAGE)
+        self.assertIn('Promise.all([withdrawn(id),confirmed(id)]).then(([w,c])=>{if(active!==id)return;if(w)outForm();else if(c)lockForm()})', PAGE)   # 8 Dec 2026: withdrawn check beside it
         self.assertIn("else if(await confirmed(r.school))lockForm();else showStatus('failed','err')", PAGE)
 
     def test_locked_message_uses_only_contacts_already_on_the_page(self):
