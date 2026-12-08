@@ -117,8 +117,6 @@ body.fx .card label.lbl, body.fx .grid > div > label, body.fx .row > div > label
   text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:600 !important; color:#1b2a38 !important;
 }
 
-/* header line: always flush left (short text in a band) */
-body > header:not(.review-bar) p{text-align:left !important}
 
 /* training: buttons for the old phone-only records (never uploaded) */
 #csvBtn[data-i18n="tr.csv"], #clearBtn[data-i18n="tr.clear"]{display:none !important}
@@ -134,3 +132,7 @@ html.fs-embedded .f:has(> #payload){display:none !important}
 html.confirm-mode body > header:not(.review-bar){padding-left:max(16px, calc((100% - 788px) / 2)) !important; padding-right:max(16px, calc((100% - 788px) / 2)) !important}
 /* training: the "saved to this phone" line lines up with the band */
 #pwabar{padding-left:max(16px, calc((100% - 1148px) / 2)) !important; padding-right:max(16px, calc((100% - 1148px) / 2)) !important}
+
+/* text past three lines: justified (form-shell.js marks it); three lines or fewer: flush left */
+html body .fs-long.fs-long.fs-long{text-align:justify !important; hyphens:none !important; -webkit-hyphens:none !important}
+html body .rf-left.rf-left{text-align:left !important}
