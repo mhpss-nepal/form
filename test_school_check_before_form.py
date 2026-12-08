@@ -20,7 +20,8 @@ class SchoolCheckBeforeForm(unittest.TestCase):
 
     def test_status_present_locks(self):
         self.assertIn('if(res.status!==200)return false;', PAGE)
-        self.assertIn('confirmed(id).then(c=>{if(c&&active===id)lockForm()})', PAGE)
+        # 8 Dec 2026: the withdrawn check runs beside the status check; a withdrawn school shows its notice
+        self.assertIn('Promise.all([withdrawn(id),confirmed(id)]).then(([w,c])=>{if(active!==id)return;if(w)outForm();else if(c)lockForm()})', PAGE)
         self.assertIn("function lockForm(){lockedId=active;by('checking').hidden=true;", PAGE)
         self.assertIn('lockedId===id', PAGE)          # a locked school never reopens the form
 

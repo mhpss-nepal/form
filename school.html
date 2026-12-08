@@ -691,7 +691,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style></head><body>
 <p class="notice" id="nenote" hidden><span data-i18n="nenote">Nepali wording is being reviewed by Unity in Health.</span></p><header><div class="wrap"><div class="lang" aria-label="English / नेपाली"><button type="button" id="en" aria-pressed="true">English</button><button type="button" id="ne" aria-pressed="false">नेपाली</button></div><small>MHPSS Nepal · Service Directory · with Unity in Health Nepal</small><h1><span data-i18n="title">Confirm your school’s location and services</span></h1></div></header>
 <main><div class="school" id="school" hidden><b id="schoolname"></b><span id="locality"></span> · <span data-i18n="approx">Approximate location</span></div>
-<div class="school locked" id="locked" role="status" hidden><b data-i18n="already">This school has already confirmed its details.</b><p data-i18n="alreadyFix">To correct them, please contact the coordination team through Unity in Health Nepal.</p><p class="muted" id="lockedAt" hidden><span data-i18n="receivedAt">Received</span> <span id="lockedWhen"></span></p></div>
+<div class="school locked" id="withdrawn" role="status" hidden><b data-i18n="outT">This school is not on the list at the moment.</b><p data-i18n="outP">No confirmation is needed. If this seems wrong, please contact the coordination team through Unity in Health Nepal.</p></div><div class="school locked" id="locked" role="status" hidden><b data-i18n="already">This school has already confirmed its details.</b><p data-i18n="alreadyFix">To correct them, please contact the coordination team through Unity in Health Nepal.</p><p class="muted" id="lockedAt" hidden><span data-i18n="receivedAt">Received</span> <span id="lockedWhen"></span></p></div>
 <p class="muted" id="checking" role="status" hidden><span data-i18n="checking">Checking this school…</span></p>
 <details class="pick" id="picker"><summary id="pickLabel"><span data-i18n="picker">Choose a school to preview its form</span></summary><select id="schools" aria-labelledby="pickLabel"><option value="">Choose a school</option></select></details>
 <p id="invalid" role="status" hidden><span data-i18n="badlink">This preview link does not identify a school. Choose one below.</span></p>
@@ -740,6 +740,8 @@ Object.assign(DICT,{
  already:{en:"This school has already confirmed its details.",ne:"यस विद्यालयको विवरण पहिले नै पुष्टि भइसकेको छ।"},
  alreadyFix:{en:"To correct them, please contact the coordination team through Unity in Health Nepal.",ne:"विवरण सच्याउनुपर्ने भएमा कृपया युनिटी इन हेल्थ नेपाल (Unity in Health Nepal) मार्फत समन्वय टोलीलाई सम्पर्क गर्नुहोला।"},
  receivedAt:{en:"Received",ne:"प्राप्त भएको समय:"},
+ outT:{en:"This school is not on the list at the moment.",ne:null},
+ outP:{en:"No confirmation is needed. If this seems wrong, please contact the coordination team through Unity in Health Nepal.",ne:null},
  checking:{en:"Checking this school…",ne:"यो विद्यालयको स्थिति जाँच गर्दै…"},
  after:{en:"What happens next: the coordination team checks each answer before the map changes. Only the school’s location, its name and, if you allow it, the official number are published. Your name is not asked.",ne:null}
 });
@@ -752,10 +754,10 @@ function translate(){document.documentElement.lang=lang;document.title=msg('titl
 function showStatus(k,cls){currentStatus=k;put(by('status'),k);by('status').className=cls||'';by('status').focus()}
 for(const [id,s] of Object.entries(SCHOOLS).sort((a,b)=>a[1].n.localeCompare(b[1].n))){const o=document.createElement('option');o.value=id;o.textContent=`${s.n} — ${s.p}, ${s.d}`;pick.append(o)}
 function address(){const p=new URLSearchParams();if(active)p.set('s',active);if(lang==='ne')p.set('lang','ne');try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch(e){}}
-function showSchool(id){by('locked').hidden=true;by('checking').hidden=true;lockedId=null;openedId=null;if(!Object.hasOwn(SCHOOLS,id)){form.hidden=true;by('school').hidden=true;return}active=id;const s=SCHOOLS[id];form.reset();form.querySelectorAll('input,select,button').forEach(x=>x.disabled=false);by('confirmedName').value=s.n;currentStatus='';moved=false;gps=false;by('status').textContent='';by('position').textContent='';by('schoolname').textContent=s.n;by('locality').textContent=`${s.p} · ${s.d}`;by('school').hidden=false;form.hidden=true;by('checking').hidden=false;by('picker').open=false;by('pickLabel').firstElementChild.dataset.i18n='choice';pick.value=id;translate();
+function showSchool(id){by('locked').hidden=true;by('withdrawn').hidden=true;by('checking').hidden=true;lockedId=null;openedId=null;if(!Object.hasOwn(SCHOOLS,id)){form.hidden=true;by('school').hidden=true;return}active=id;const s=SCHOOLS[id];form.reset();form.querySelectorAll('input,select,button').forEach(x=>x.disabled=false);by('confirmedName').value=s.n;currentStatus='';moved=false;gps=false;by('status').textContent='';by('position').textContent='';by('schoolname').textContent=s.n;by('locality').textContent=`${s.p} · ${s.d}`;by('school').hidden=false;form.hidden=true;by('checking').hidden=false;by('picker').open=false;by('pickLabel').firstElementChild.dataset.i18n='choice';pick.value=id;translate();
  if(!map&&window.L){map=L.map('map').setView([s.lat,s.lon],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);const icon=L.divIcon({className:'pin',html:'●',iconSize:[24,24],iconAnchor:[12,12]});marker=L.marker([s.lat,s.lon],{icon,draggable:true}).addTo(map);const mv=()=>{moved=true;put(by('position'),'moved')};marker.on('dragend',mv);map.on('click',e=>{marker.setLatLng(e.latlng);mv()})}
  if(map){map.invalidateSize();map.setView([s.lat,s.lon],15);marker.setLatLng([s.lat,s.lon])}
- const wait=setTimeout(()=>openForm(id),CHECK_MS); confirmed(id).then(c=>{if(c&&active===id)lockForm()}).finally(()=>{clearTimeout(wait);openForm(id)})}
+ const wait=setTimeout(()=>openForm(id),CHECK_MS); Promise.all([withdrawn(id),confirmed(id)]).then(([w,c])=>{if(active!==id)return;if(w)outForm();else if(c)lockForm()}).finally(()=>{clearTimeout(wait);openForm(id)})}
 /* 5 Dec 2026: the form is shown only once the status check has answered "not confirmed" (404), has failed
    (offline: the outbox still keeps the answer and the server rules decide), or has not answered in 6 s. */
 const CHECK_MS=6000; let lockedId=null, openedId=null;
@@ -764,9 +766,13 @@ function openForm(id){if(active!==id||lockedId===id||openedId===id)return;opened
    second one; the page says so instead of showing a generic error. Corrections go through the coordination team. */
 const lockedAt={}, npt=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Kathmandu",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 async function confirmed(id){try{const res=await fetch(FS+"/shn_status/"+encodeURIComponent(id)+"?key="+KEY);if(res.status!==200)return false;try{const f=(await res.json()).fields||{};lockedAt[id]=f.at&&f.at.timestampValue||""}catch(e){lockedAt[id]=""}return true}catch(e){return false}}
+/* 8 Dec 2026 (owner decision): Unity in Health may take a school off the list (e.g. its nurse did not attend the
+   training). Its link then shows a short notice instead of the form; the server rules refuse a confirmation too. */
+async function withdrawn(id){try{const res=await fetch(FS+"/shn_withdrawn/"+encodeURIComponent(id)+"?key="+KEY);if(res.status!==200)return false;const f=(await res.json()).fields||{};return !!(f.withdrawn&&f.withdrawn.booleanValue===true)}catch(e){return false}}
+function outForm(){lockedId=active;by('checking').hidden=true;form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);currentStatus='';by('status').textContent='';form.hidden=true;by('withdrawn').hidden=false}
 function lockForm(){lockedId=active;by('checking').hidden=true;form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);currentStatus='';by('status').textContent='';form.hidden=true;const at=lockedAt[active]||'';by('lockedWhen').textContent=at?npt(at):'';by('lockedAt').hidden=!at;by('locked').hidden=false}
 for(const l of ['en','ne'])by(l).onclick=()=>{lang=l;translate();address()};
-pick.addEventListener('change',()=>{if(!pick.value){active=null;form.hidden=true;by('locked').hidden=true;by('checking').hidden=true;by('school').hidden=true;by('picker').open=true;by('pickLabel').firstElementChild.dataset.i18n='picker';translate();address();return}by('invalid').hidden=true;showSchool(pick.value);address()});
+pick.addEventListener('change',()=>{if(!pick.value){active=null;form.hidden=true;by('locked').hidden=true;by('withdrawn').hidden=true;by('checking').hidden=true;by('school').hidden=true;by('picker').open=true;by('pickLabel').firstElementChild.dataset.i18n='picker';translate();address();return}by('invalid').hidden=true;showSchool(pick.value);address()});
 form.addEventListener('submit',e=>e.preventDefault());
 by('gps').onclick=()=>{if(!navigator.geolocation)return showStatus('gpsno','err');navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];marker.setLatLng(ll);map.setView(ll,17);moved=true;gps=true;put(by('position'),'gpsok')},()=>showStatus('gpsno','err'),{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
 const S=v=>({stringValue:v}), D=v=>({doubleValue:v}), B=v=>({booleanValue:v});
@@ -779,13 +785,13 @@ by('role').addEventListener('change',()=>{by('posWrap').hidden=by('role').value!
 function load(){try{return JSON.parse(localStorage.getItem(OUT)||'[]')}catch(e){return[]}}
 function save(q){try{localStorage.setItem(OUT,JSON.stringify(q))}catch(e){}}
 async function post(r){const res=await fetch(FS+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({writes:role(writes(r),r)})});return res.status}
-async function flush(){const q=load();if(!q.length)return;const left=[];for(const r of q){try{const st=await post(r);if(st===200)continue;if(st===409||st===403){continue}left.push(r)}catch(e){left.push(r)}}save(left);if(!left.length&&currentStatus==='queued')showStatus('sent','ok')}
+async function flush(){const q=load();if(!q.length)return;const left=[];let out=false;for(const r of q){try{const st=await post(r);if(st===200)continue;if(st===409||st===403){if(st===403&&await withdrawn(r.school)){out=true;if(active===r.school)outForm()}continue}left.push(r)}catch(e){left.push(r)}}save(left);if(!left.length&&currentStatus==='queued'&&!out)showStatus('sent','ok')}
 by('submit').onclick=async()=>{if(busy)return;const phone=by('telephone').value.trim(), name=by('confirmedName').value.trim();
  if(!active||name.length<2||!/^\+?[0-9०-९][0-9०-९ ()-]{5,22}$/.test(phone))return showStatus('missing','err');
  const pos=by('jobtitle').value.trim(); if(by('role').value==='staff'&&pos.length<2)return showStatus('needpos','err');
  const ll=marker.getLatLng();const r={id:Date.now().toString(36)+'-'+rid(),school:active,name:name.slice(0,180),lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),moved,gps,phone,publish:by('publish').checked,role:by('role').value,position:by('role').value==='staff'?pos.slice(0,60):'',lang,cid:rid(),ua:navigator.userAgent.slice(0,200)};
  busy=true;showStatus('sending','');
- try{const st=await post(r);if(st===200){showStatus('sent','ok');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}else if(st>=500||st===429){save(load().concat([r]));showStatus('queued','')}else if(await confirmed(r.school))lockForm();else showStatus('failed','err')}
+ try{const st=await post(r);if(st===200){showStatus('sent','ok');form.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}else if(st>=500||st===429){save(load().concat([r]));showStatus('queued','')}else if(await withdrawn(r.school))outForm();else if(await confirmed(r.school))lockForm();else showStatus('failed','err')}
  catch(e){save(load().concat([r]));showStatus('queued','')}
  busy=false};
 window.addEventListener('online',flush);setInterval(flush,60000);flush();
