@@ -1,16 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service contacts & referrals — interactive preview</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<style>body{margin:0;font:16px/1.5 system-ui;color:#183039}header{padding:12px 16px;background:#eef3f1}h1{font-size:20px;margin:4px 0}nav{display:flex;gap:16px;flex-wrap:wrap}button{font:inherit;min-height:44px;margin:4px;padding:6px 12px}button[aria-selected=true]{background:#183039;color:white}iframe{display:block;border:0;width:100%;height:76vh}iframe[hidden]{display:none}p{margin:6px 0}a{color:inherit}:focus-visible{outline:3px solid #d19e14}</style></head><body>
-<header><nav class="workflow-nav"><a href="../index.html">← All Forms</a><a href="../../hub/">Hub / Back to Home</a><a href="../5ws-report.html">5Ws</a></nav>
-<h1 id="workflow-title">Service contacts & referrals</h1><p id="workflow-notice">Interactive preview — not saved or sent. Do not enter real personal information.</p>
-<p id="workflow-help">Record a contact and any referral together. Later, use referral outcome. These are separate events; this preview does not join records or copy identity.</p>
-<div role="tablist" aria-label="Service contact workflow"><button type="button" id="contact-tab" role="tab" aria-controls="contact-frame" aria-selected="true">Contact + referral</button><button type="button" id="followup-tab" role="tab" aria-controls="followup-frame" aria-selected="false">Later referral outcome</button></div></header>
-<iframe id="contact-frame" title="Contact and referral preview" sandbox="allow-scripts allow-same-origin allow-top-navigation"></iframe>
-<iframe id="followup-frame" title="Later referral outcome preview" hidden sandbox="allow-scripts allow-same-origin allow-top-navigation"></iframe>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacts &amp; referrals — practice version · MHPSS Nepal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<!-- 8 Dec 2026: same frame as the other field forms (header band, column, type).
+     Still a practice version: both forms below are memory-only previews; nothing is saved or sent. -->
+<style>
+html,body{margin:0;background:#fbf7f0;color:#1b2a38;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+.band{background:#1b3a5f;padding:22px max(16px,calc((100% - 1148px)/2)) 20px}
+.band h1{margin:0 0 4px;font-size:26px;line-height:1.2;color:#fff}
+.band p{margin:0;color:rgba(255,255,255,.88);font-size:15px}
+.band .practice{display:inline-block;margin-top:10px;font-size:13.5px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px max(16px,calc((100% - 1148px)/2)) 0}
+.tabs button{font:inherit;font-size:14px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid #d6e0ea;background:#fff;color:#1b3a5f;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1b3a5f;border-color:#1b3a5f;color:#fff}
+iframe{display:block;border:0;width:100%;height:80vh;background:transparent}
+iframe[hidden]{display:none}
+:focus-visible{outline:3px solid #bcd8f2;outline-offset:2px}
+.fs-long{text-align:justify!important;hyphens:none}.rf-left{text-align:left!important}
+@media (max-width:640px){.band{padding:16px}.band h1{font-size:22px}.tabs{padding:12px 16px 0}}
+</style></head><body>
+<script src="../../hub/assets/system-bar.js"></script><script src="../lib/form-shell.js"></script>
+<header class="band">
+  <h1 id="workflow-title">Contacts &amp; referrals</h1>
+  <p id="workflow-help">Record one contact with one person and any referral made. When you later learn what happened to the referral, record the outcome.</p>
+  <span class="practice" id="workflow-notice">Practice version — nothing is saved or sent. Do not enter real names or phone numbers.</span>
+</header>
+<div class="tabs" role="tablist" aria-label="Contacts and referrals"><button type="button" id="contact-tab" role="tab" aria-controls="contact-frame" aria-selected="true">Contact and referral</button><button type="button" id="followup-tab" role="tab" aria-controls="followup-frame" aria-selected="false">Referral outcome</button></div>
+<iframe id="contact-frame" title="Contact and referral" sandbox="allow-scripts allow-same-origin allow-top-navigation"></iframe>
+<iframe id="followup-frame" title="Referral outcome" hidden sandbox="allow-scripts allow-same-origin allow-top-navigation"></iframe>
 <script>
 (function(){var lang=new URLSearchParams(location.search).get('lang')==='ne'?'ne':'en';document.documentElement.lang=lang;
-if(lang==='ne'){document.getElementById('workflow-title').textContent='सेवा सम्पर्क तथा रेफरल';document.getElementById('workflow-notice').textContent='अन्तरक्रियात्मक पूर्वावलोकन — सुरक्षित वा पठाइँदैन। वास्तविक व्यक्तिगत जानकारी नलेख्नुहोस्।';document.getElementById('workflow-help').textContent='सम्पर्क र रेफरल सँगै भर्नुहोस्। पछि रेफरल नतिजा हेर्नुहोस्। यी अलग घटना हुन्; यो पूर्वावलोकनले अभिलेख वा पहिचान जोड्दैन।';document.getElementById('contact-tab').textContent='सम्पर्क + रेफरल';document.getElementById('followup-tab').textContent='पछिको रेफरल नतिजा';}
-document.getElementById('contact-frame').src='contact-instrument.html?lang='+lang;document.getElementById('followup-frame').src='referral-outcome.html?lang='+lang;
-['contact','followup'].forEach(function(key){document.getElementById(key+'-tab').addEventListener('click',function(){['contact','followup'].forEach(function(k){document.getElementById(k+'-frame').hidden=k!==key;document.getElementById(k+'-tab').setAttribute('aria-selected',String(k===key));});});});})();
+if(lang==='ne'){document.getElementById('workflow-title').textContent='सेवा सम्पर्क तथा रेफरल';document.getElementById('workflow-notice').textContent='अन्तरक्रियात्मक पूर्वावलोकन — सुरक्षित वा पठाइँदैन। वास्तविक व्यक्तिगत जानकारी नलेख्नुहोस्।';document.getElementById('workflow-help').textContent='सम्पर्क र रेफरल सँगै भर्नुहोस्। पछि रेफरल नतिजा हेर्नुहोस्।';document.getElementById('contact-tab').textContent='सम्पर्क + रेफरल';document.getElementById('followup-tab').textContent='पछिको रेफरल नतिजा';}
+var frames={contact:document.getElementById('contact-frame'),followup:document.getElementById('followup-frame')};
+frames.contact.src='contact-instrument.html?lang='+lang;frames.followup.src='referral-outcome.html?lang='+lang;
+/* each form grows to its own height, so the page scrolls once, not inside a box */
+function fit(f){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>200)f.style.height=(h+8)+'px';}catch(e){}}
+Object.keys(frames).forEach(function(k){var f=frames[k];f.addEventListener('load',function(){fit(f);try{var d=f.contentDocument;if(window.ResizeObserver)new ResizeObserver(function(){fit(f);}).observe(d.body);d.addEventListener('click',function(){setTimeout(function(){fit(f);},60);});}catch(e){}});});
+['contact','followup'].forEach(function(key){document.getElementById(key+'-tab').addEventListener('click',function(){['contact','followup'].forEach(function(k){frames[k].hidden=k!==key;document.getElementById(k+'-tab').setAttribute('aria-selected',String(k===key));});fit(frames[key]);});});})();
 </script></body></html>
