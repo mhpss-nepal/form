@@ -114,7 +114,9 @@ input[type=text]:focus,textarea:focus,select:focus{border-color:var(--act);backg
 .sg .it{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
 .sg .it.on{border-color:var(--teal);background:var(--tint)}
 .sg .it .top{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.sg .it .top input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.sg .it .top input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.sg .it .lb{flex:1;min-width:0}
+.sg .it .top input.nm{display:block;width:100%;margin:0}
 .sg .it .lb{font-weight:600}.sg .it .cat{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .sg .it .more{display:none;margin:10px 0 2px 30px}.sg .it.on .more{display:block}
 .sg .it .more input[type=text]{margin:4px 0}
