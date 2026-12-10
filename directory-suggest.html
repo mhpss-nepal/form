@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who should we contact in your district? · MHPSS Service Directory</title>
+<style>
+:root{--navy:#0A242D;--teal:#41B7B2;--yellow:#E5C158;--red:#CF5C4E;--green:#66AA6E;--purple:#7C3781;--ink:#22303C;--mute:#5B6B75;--line:#D9E3E6;--bg:#F3F7F8;--tint:#E8F5F4}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Aptos","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45}
+header{background:var(--navy);color:#fff}
+.band{display:flex;height:6px}.band i{flex:1}
+.hd{max-width:960px;margin:0 auto;padding:18px 20px 20px;display:flex;gap:16px;align-items:center}
+.hd img{width:56px;height:56px;flex:none}
+.hd h1{margin:0;font-size:20px;line-height:1.25;font-weight:700}.hd p{margin:4px 0 0;color:#BFD8DB;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--navy)}.card h2 .sq{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--teal);margin-right:8px}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.q .t{font-weight:600;margin:0 0 10px}.q .t b{color:var(--teal);margin-right:6px}
+.scale{display:flex;flex-wrap:wrap;gap:6px}
+.scale label{flex:1 1 0;min-width:38px;max-width:64px}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale span{display:block;text-align:center;padding:10px 0;border:1.5px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;background:#fff;user-select:none}
+.scale input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale input:focus-visible+span{outline:3px solid var(--yellow)}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;margin-top:6px}
+.lik{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lik label input{position:absolute;opacity:0}.lik span{display:block;text-align:center;padding:9px 4px;border:1.5px solid var(--line);border-radius:8px;font-size:13.5px;cursor:pointer;height:100%}
+.lik input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+.opt input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--teal);background:var(--tint)}
+.opt .l{font-weight:700;color:var(--navy);min-width:16px}
+.hint{font-size:13px;color:var(--purple);font-weight:600;margin:-4px 0 6px}
+.certnote{background:#F3EAF6;border:1px solid #D9BFE2;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px;color:var(--ink)}.certnote b{color:var(--purple)}
+
+select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}select:focus{outline:none;border-color:var(--teal)}
+.idblk{display:grid;gap:12px;margin:0 0 14px}.idblk label>b{display:block;margin-bottom:6px}
+.confirm{background:#F7F2F9;border:1px solid #D9BFE2;border-radius:10px;padding:12px 14px}.confirm .shown{font-size:18px;font-weight:700;color:var(--navy);margin:2px 0 8px}
+.confirm .opt{margin-top:6px}.confirm input[type=text]{margin-top:8px}.idblk .miss{border-color:var(--red)!important}.confirm.missq{border-color:var(--red)}
+input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:90px;resize:vertical}input[type=text]:focus,textarea:focus{outline:none;border-color:var(--teal)}
+.idrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.idrow .d{font-size:14px;color:var(--mute)}.idrow .d strong{display:block;color:var(--ink);font-size:16px;margin-top:6px}
+.miss{border-color:var(--red)!important;box-shadow:0 0 0 3px #F6DCD8}
+.q.missq .t{color:var(--red)}
+.btn{display:block;width:100%;padding:15px;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.status{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:15px;display:none}
+.status.ok{display:block;background:#E5F2E6;color:#245B2B}.status.bad{display:block;background:#FBE9E6;color:#8A2E22}.status.info{display:block;background:var(--tint);color:var(--navy)}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.choose a{display:block;text-decoration:none;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--teal);border-radius:12px;padding:18px}
+.choose a:nth-child(2){border-top-color:var(--green)}.choose a:nth-child(3){border-top-color:var(--purple)}
+.choose b{display:block;font-size:18px;margin-bottom:4px}.choose small{color:var(--mute)}
+.done{text-align:center;padding:30px 20px}.done .big{font-size:44px}.done h2{color:var(--navy)}
+.me{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border:1.5px solid var(--teal);border-radius:10px;padding:12px 14px}
+.me .who{font-size:17px;font-weight:700;color:var(--navy)}.me .id{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.08em}
+.linkbtn{background:none;border:0;color:var(--purple);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+.bigid{font-family:ui-monospace,Menlo,monospace;font-size:46px;font-weight:800;letter-spacing:.18em;color:var(--navy);background:var(--tint);border:2px dashed var(--teal);border-radius:12px;padding:10px 18px;display:inline-block;margin:6px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.grid2 label b{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.row input{flex:1;min-width:140px}
+.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.inline{width:auto;padding:11px 18px;font-size:15px}
+.stack>*+*{margin-top:10px}.req{color:var(--red)}
+.daypill{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.clq{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.clq .t{font-weight:700;margin:0 0 4px}
+.clopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 10px}.clopts .opt{margin:4px 0}
+.clq.missq .t{color:var(--red)}#clOther{margin-top:8px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.bigid{font-size:38px}}
+footer{max-width:960px;margin:0 auto;padding:0 20px 30px;color:var(--mute);font-size:12.5px}
+@media (max-width:640px){.hd{padding:14px 16px}.hd img{width:44px;height:44px}.hd h1{font-size:17px}main{padding:12px 10px 50px}.card{padding:14px 14px}.idrow{grid-template-columns:1fr}.choose{grid-template-columns:1fr}.lik span{font-size:12px;padding:8px 2px}.scale{gap:4px}.scale label{min-width:30px}.scale span{padding:9px 0}}
+/* 9 Dec 2026: visual refresh only (layout, colour, spacing); markup and script unchanged */
+:root{--bg:#EEF4F8;--tint:#E6F4F3;--act:#1E857F}
+main{padding-top:22px}
+.card{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(10,36,45,.05),0 6px 18px rgba(10,36,45,.06);padding:22px 24px}
+.card h2{font-size:19px;display:flex;align-items:center}.card h2 .sq{width:6px;height:22px;border-radius:3px;margin-right:10px;flex:none}
+.note{line-height:1.5}
+.q{padding:18px 0}
+.q .t{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.q .t b{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 7px;border-radius:13px;background:var(--tint);color:var(--act);font-size:13.5px;margin:0}
+.scale{gap:8px}
+.scale span{border-radius:10px;padding:12px 0;background:#F7FAFB;border-color:#D3DFE3;transition:background .12s,border-color .12s,transform .12s,box-shadow .12s}
+.scale label:hover span{border-color:var(--teal);background:#fff}
+.scale input:checked+span{background:var(--act);border-color:var(--act);color:#fff;box-shadow:0 3px 8px rgba(30,133,127,.3);transform:translateY(-1px)}
+.ends{font-size:12px;margin-top:8px}
+.lik span{border-radius:10px;background:#F7FAFB;border-color:#D3DFE3}
+.lik input:checked+span{background:var(--act);border-color:var(--act);box-shadow:0 3px 8px rgba(30,133,127,.3)}
+.opt{border-radius:10px;padding:11px 14px;border-color:#D3DFE3;transition:background .12s,border-color .12s}
+.opt:hover{border-color:var(--teal);background:#FAFDFD}
+.opt input{accent-color:var(--act)}
+.opt:has(input:checked){border-color:var(--act);background:var(--tint);box-shadow:inset 3px 0 0 var(--act)}
+input[type=text],textarea,select{border-radius:10px;padding:12px 14px;background:#FAFCFD;border-color:#D3DFE3}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--act);background:#fff;box-shadow:0 0 0 3px #D3EFED}
+.certnote,.confirm{border-radius:12px}
+.btn{background:var(--act);border-radius:12px;box-shadow:0 4px 12px rgba(30,133,127,.28);transition:transform .1s,box-shadow .1s}
+.btn:hover:not(:disabled){box-shadow:0 6px 16px rgba(30,133,127,.34);transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--act);border-color:var(--act);box-shadow:none}
+.daypill{background:var(--act)}
+.me{border-radius:12px;border-color:var(--act)}
+.bigid{border-color:var(--act)}
+.choose a{border-radius:14px;box-shadow:0 1px 2px rgba(10,36,45,.05),0 6px 18px rgba(10,36,45,.06);border-color:transparent}
+.status{border-radius:10px}
+@media (max-width:640px){.card{padding:16px 15px;border-radius:14px}.scale{gap:5px}.scale span{padding:11px 0}.q .t b{min-width:24px;height:24px}}
+.q:has(input:checked) .t b{background:var(--act);color:#fff}
+</style>
+<style>
+.sg label.f{display:block;font-weight:600;margin:14px 0 6px}
+.sg .oo{font-weight:400;color:var(--mute);font-size:14px}
+.sg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sg select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.sg h3{margin:18px 0 4px;font-size:16px;color:var(--navy)}
+.sg .sub{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.sg .it{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.sg .it.on{border-color:var(--teal);background:var(--tint)}
+.sg .it .top{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.sg .it .top input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.sg .it .lb{font-weight:600}.sg .it .cat{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.sg .it .more{display:none;margin:10px 0 2px 30px}.sg .it.on .more{display:block}
+.sg .it .more input[type=text]{margin:4px 0}
+.sg .intro{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.sg .intro input{width:18px;height:18px;accent-color:var(--teal)}
+.sg .ok{background:#E8F5F4;border:1px solid var(--teal);border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.sg .err{color:var(--red);font-weight:600;margin-top:10px}
+.sg .cnt{font-size:14px;color:var(--mute);margin:12px 0}
+.sg .blk{border-radius:12px;padding:6px 14px 12px;margin:16px 0}
+.sg .blk.g{background:#EEF6FB;border:1.5px solid #379FD4}
+.sg .blk.n{background:#EEF7F1;border:1.5px solid #66AA6E}
+.sg .bh{font-size:17px;margin:10px 0 0;color:var(--navy)}
+.sg .ct{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg input[type=tel],.sg input[type=email]{width:100%;font:inherit;margin:4px 0;padding:12px 14px;border:1.5px solid #D3DFE3;border-radius:10px;background:#FAFCFD}
+.sg input[type=tel]:focus,.sg input[type=email]:focus{outline:none;border-color:var(--act);background:#fff;box-shadow:0 0 0 3px #D3EFED}
+.sg .seg3{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.sg .seg3 label{flex:1 1 180px;cursor:pointer}
+.sg .seg3 input{position:absolute;opacity:0}
+.sg .seg3 span{display:block;text-align:center;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
+.sg .seg3 input:checked+span{border-color:#379FD4;background:#EEF6FB;color:var(--navy)}
+.sg .seg3 input:focus-visible+span{outline:2px solid #379FD4}
+#list[data-sec=g] .blk.n,#list[data-sec=n] .blk.g,#list:not([data-sec]) .blk{display:none}
+@media (max-width:640px){.sg .ct{grid-template-columns:1fr}}
+@media (max-width:640px){.sg .blk{padding:4px 8px 10px}}
+@media (max-width:640px){.sg .row2{grid-template-columns:1fr}.sg .it .more{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="band"><i style="background:#0A242D"></i><i style="background:#41B7B2"></i><i style="background:#E5C158"></i><i style="background:#CF5C4E"></i><i style="background:#66AA6E"></i><i style="background:#7C3781"></i></div>
+  <div class="hd"><img src="icons/msp-logo.png" alt="MHPSS MSP logo">
+    <div><h1>Who should we contact in your district?</h1><p>MHPSS Service Directory · MSP Workshop (ToT 1) · Nagarkot, 9–11 December 2026</p></div></div>
+</header>
+<main class="sg">
+<div class="ok" id="done" hidden><b>Thank you. Your list has been received.</b><br>Choose another district below if you know offices there too.</div>
+<form class="card" id="f" novalidate>
+  <h2><span class="sq"></span>Your district</h2>
+  <p class="note">We have started a list of the districts and offices where MHPSS services are already recorded. Choose your district and whether you are suggesting government facilities, non-government organisations or both. <b>Tick the ones where you know whom to ask</b>, add the contact you suggest, and add any office that is missing. One send per district.</p>
+  <div class="row2">
+    <div><label class="f" for="org">Your organisation</label><input type="text" id="org" maxlength="120"></div>
+    <div><label class="f" for="name">Your name <span class="oo">(optional)</span></label><input type="text" id="name" maxlength="80"></div>
+  </div>
+  <label class="f" for="dist">District</label>
+  <select id="dist"><option value="">Choose a district</option></select>
+  <div id="othw" hidden><label class="f" for="oth">District name</label><input type="text" id="oth" maxlength="60"></div>
+  <div id="secw" hidden><span class="f">What would you like to suggest?</span><div class="seg3" role="radiogroup"><label><input type="radio" name="sec" value="g"><span>Government facilities and offices</span></label><label><input type="radio" name="sec" value="n"><span>Non-government organisations</span></label><label><input type="radio" name="sec" value="b"><span>Both</span></label></div></div>
+  <div id="list"></div>
+  <div class="cnt" id="cnt" hidden></div>
+  <p class="note" style="margin-top:14px">Office numbers and emails are preferred. Share a personal number only if that person has agreed to it. The coordination team uses these contacts only to reach out for the Service Directory; they are not published.</p>
+  <button class="btn" type="submit" id="send">Send the list for this district</button>
+  <div class="err" id="err" hidden></div>
+</form>
+</main>
+<footer>MHPSS Service Directory: who does what, where, for referral. MSP Activity 1.1, Coordinate MHPSS within and across sectors. Early list from the NDRRMA 5W (December 2026), the school health nurse schools and the Nepal Protection Cluster referral pathway (September 2026). Organised by CMC-Nepal with WHO Country Office Nepal and the IASC MHPSS MSP team.</footer>
+<script>
+(function(){
+"use strict";
+var DATA={"groups":[["Flood response: MHPSS services recorded",[["DHA","Dhading","Bagmati"],["NUW","Nuwakot","Bagmati"],["RAS","Rasuwa","Bagmati"],["CHT","Chitwan","Bagmati"],["KTM","Kathmandu","Bagmati"],["LAL","Lalitpur","Bagmati"]]],["Flood-affected: no MHPSS service recorded yet",[["GOR","Gorkha","Gandaki"],["TAN","Tanahun","Gandaki"]]],["Other districts: MHPSS services in the Protection Referral Pathway",[["ACH","Achham","Sudur Paschim"],["BAI","Baitadi","Sudur Paschim"],["BAJ","Bajhang","Sudur Paschim"],["BAJU","Bajura","Sudur Paschim"],["BAN","Banke","Lumbini"],["DAI","Dailekh","Karnali"],["DAN","Dang","Lumbini"],["DHANU","Dhanusha","Madhesh"],["DOT","Doti","Sudur Paschim"],["JUM","Jumla","Karnali"],["KAI","Kailali","Sudur Paschim"],["KAL","Kalikot","Karnali"],["KAN","Kanchanpur","Sudur Paschim"],["KAS","Kaski","Gandaki"],["MAK","Makwanpur","Bagmati"],["MOR","Morang","Koshi"],["OKH","Okhaldhunga","Koshi"],["PAR","Parsa","Madhesh"],["RAU","Rautahat","Madhesh"],["RUKU","Rukum West","Karnali"],["RUP","Rupandehi","Lumbini"],["SAP","Saptari","Madhesh"],["SAR","Sarlahi","Madhesh"],["SUN","Sunsari","Koshi"],["SUR","Surkhet","Karnali"],["UDA","Udayapur","Koshi"]]]],"pal":{"NUW":[["Belkotgadhi Municipality","MHPSS activities reported (5W), school health nurses"],["Bidur Municipality","MHPSS activities reported (5W), school health nurses"],["Dupcheshwor Rural Municipality","school health nurses"],["Kakani Rural Municipality","school health nurses"],["Kispang Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Likhu Rural Municipality","school health nurses"],["Panchakanya Rural Municipality","school health nurses"],["Shivapuri Rural Municipality","school health nurses"],["Suryagadhi Rural Municipality","school health nurses"],["Tadi Rural Municipality","school health nurses"],["Tarakeshwor Rural Municipality","MHPSS activities reported (5W), school health nurses"]],"RAS":[["Aamachhodingmo Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Gosaikunda Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Kalika Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Naukunda Rural Municipality","school health nurses"],["Uttargaya Rural Municipality","MHPSS activities reported (5W), school health nurses"]],"DHA":[["Benighat Rorang Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Dhunibenshi Municipality","school health nurses"],["Gajuri Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Galchhi Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Ganga Jamuna Rural Municipality","school health nurses"],["Jwalamukhi Rural Municipality","school health nurses"],["Khaniyabas Rural Municipality","school health nurses"],["Netrawati Rural Municipality","school health nurses"],["Nilkhantha Municipality","MHPSS activities reported (5W), school health nurses"],["Siddhalek Rural Municipality","MHPSS activities reported (5W), school health nurses"],["Thakre Rural Municipality","school health nurses"],["Tripurasundari Rural Municipality","school health nurses"]],"KTM":[["Chandragiri Municipality","MHPSS activities reported (5W)"],["Kathmandu Metropolitan City","MHPSS activities reported (5W)"],["Nagarjun Municipality","MHPSS activities reported (5W)"]],"LAL":[["Godawari Municipality","MHPSS activities reported (5W)"]],"CHT":[["Bharatpur Metropolitan City","MHPSS activities reported (5W), school health nurses"],["Ichchhakamana Rural Municipality","school health nurses"],["Madi Municipality","school health nurses"]]},"pc":{"DHA":[["UNICEF/TPO","Psycho Social Support (PSS)","n"],["CMC-Nepal/UNICEF","Psycho Social Support (PSS)","n"]],"NUW":[["CMC-NEPAL/UNICEF","Psycho Social Support (PSS)","n"],["RUDEC Nepal · School","Psycho Social Support (PSS)","n"],["Nepal Red Cross","Psycho Social Support (PSS)","n"],["Nepal Red Cross · Holding Center","Psycho Social Support (PSS)","n"],["Shanti Foundation · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Tarangini Foundation and WOREC Nepal · Holding Center","Psycho Social Support (PSS)","n"],["Tarangini Foundation · School","Psycho Social Support (PSS)","n"],["CIN · School","Psycho Social Support (PSS)","n"],["DEPROSC/Plan International · School","Psycho Social Support (PSS)","n"],["UNICEF/TPO","Psycho Social Support (PSS)","n"],["Nepal Red Cross","Psychological First Aid (PFA)","n"],["Nepal Red Cross · Holding Center","Psychological First Aid (PFA)","n"],["CMC-Nepal/UNFPA · Women Friendly Space (WFS)","Psychological First Aid (PFA)","n"],["CMC Nepal/UNFPA · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"],["CIN-Nepal · Safe Space","Case Management GBV","n"]],"RAS":[["CMC Nepal/UNFPA · Holding Center","Psycho Social Support (PSS)","n"],["The Relief Trust · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Nepal Red Cross","Psycho Social Support (PSS)","n"],["CMC-NEPAL/UNICEF","Psycho Social Support (PSS)","n"],["CMC Nepal/UNFPA · Women Friendly Space (WFS)","Psycho Social Support (PSS)","n"],["UNICEF/TPO","Psycho Social Support (PSS)","n"],["DEPROSC/Plan International · School","Psycho Social Support (PSS)","n"],["Shanti Foundation · CSO/NGO Space","Psycho Social Support (PSS)","n"],["People in Need","Psycho Social Support (PSS)","n"],["CIN-Nepal · Holding Center","Psycho Social Support (PSS)","n"],["CMC-Nepal/UNFPA · Women Friendly Space (WFS)","Case Management GBV","n"]],"MOR":[["UNFPA/CMC Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"],["CWIN Nepal · Safe Space","Hotline (specify which in service detail","n"],["ABC Nepal · Safe Space","Safe House/Shelter","n"],["KIN Nepal ( Afanta Nepal) · Safe Space","Safe House/Shelter","n"],["Long term shelter home ( run by MoSD-Koshi) · Safe Space","Safe House/Shelter","g"],["Maiti Nepal · Safe Space","Safe House/Shelter","n"]],"OKH":[["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["UNFPA/CMC Nepal · Government Facility","Psycho Social Support (PSS)","g"],["UNFPA/CMC Nepal · Safe Space","Psycho Social Support (PSS)","n"],["Siddhicharan Municipality · Government Facility","Psycho Social Support (PSS)","g"],["Chisankhugadhi RM/UNFPA/CMC Nepal · Government Facility","Psycho Social Support (PSS)","g"],["UNFPA/CMC Nepal · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"]],"SUN":[["FORWARD, Sunsari · CSO/NGO Space","Psycho Social Support (PSS)","n"]],"UDA":[["UNFPA/CMC Nepal · Government Facility","Psycho Social Support (PSS)","g"],["UNFPA/CMC Nepal · Safe Space","Psycho Social Support (PSS)","n"],["UNFPA/CMC Nepal/ ABC Nepal · Safe Space","Psycho Social Support (PSS)","n"],["UNFPA/CMC Nepal and WOREC Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"],["WOREC · Safe Space","Safe House/Shelter","n"]],"DHANU":[["Centre for Mental Health and Counseling Nepal (CMC Nepal) · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Centre for Mental Health and Counseling Nepal (CMC Nepal) · Government Facility","Psycho Social Support (PSS)","g"],["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Centre for Mental Health and Counseling Nepal (CMC Nepal) · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"],["Safe House/Shelter · Safe Space","Safe House/Shelter","n"]],"PAR":[["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Centre for Mental Health and Counseling Nepal (CMC Nepal) · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"]],"RAU":[["RDC Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Centre for Mental Health and Counseling Nepal (CMC Nepal) · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"],["Safe House/Shelter · Safe Space","Safe House/Shelter","n"]],"SAP":[["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Centre for Mental Health and Counseling Nepal (CMC Nepal) · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"],["Safe House/Shelter · Safe Space","Safe House/Shelter","n"]],"SAR":[["RRPK · CSO/NGO Space","Psycho Social Support (PSS)","n"],["BWSN Sarlahi · CSO/NGO Space","Psycho Social Support (PSS)","n"],["RWUA · CSO/NGO Space","Psycho Social Support (PSS)","n"],["RWUA · CSO/NGO Space","Case Management GBV","n"]],"KTM":[["Kumudini · CSO/NGO Space","Psycho Social Support (PSS)","n"],["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["CMC-NEPAL/UNICEF","Psycho Social Support (PSS)","n"],["Nepal Red Cross","Psycho Social Support (PSS)","n"],["UNICEF/TPO","Psycho Social Support (PSS)","n"],["Shanti Foundation · CSO/NGO Space","Case Management GBV","n"],["Women Forum for Women in Nepal · Safe Space","Case Management GBV","n"]],"LAL":[["Antardristi Nepal · Child Friendly Space","Safe House/Shelter","n"],["Saathi · CSO/NGO Space","Safe House/Shelter","n"]],"MAK":[["Shanti Foundation,Makwanpur Mahila Uttham samuha, · Women Friendly Space (WFS)","Psycho Social Support (PSS)","n"],["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"]],"KAS":[["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Shakti samuha · CSO/NGO Space","Rehabilitation Center","n"]],"BAN":[["District Court,Banke · Government Facility","Psycho Social Support (PSS)","g"],["Nepalgunj Sub Metropolitan · Government Facility","Case Management CP","g"],["Narainapur Rural Municipality · Government Facility","Case Management CP","g"],["OCMC- Bheri Hospital · One-stop Crisis Management Center (OCMC)","Case Management GBV","g"],["Child helpline Alpakalin Awas griha · Child Friendly Space","Hotline (specify which in service detail","n"],["Rehabilitation Center,Nepalgunj · Government Facility","Rehabilitation Center","g"],["Nilsagar Manav Sewa Aashram · Government Facility","Safe House/Shelter","g"],["Saathi · CSO/NGO Space","Safe House/Shelter","n"],["District Police Office,Banke · Government Facility","Safety and Secuirty","g"],["Narainapur Police Station · Government Facility","Safety and Secuirty","g"]],"DAN":[["Nepal Women Community Service Center (NWCSC) · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Gadawa Rural Municipality · Government Facility","Case Management CP","g"],["Migrant Resource Centre/ Ghorahi Sub Metropolitian · Government Facility","Case Management GBV","g"],["OCMC- Rapti Academy health Sciences · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["OCMC- Rapti Provincial Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["Gadawa Police Station · Government Facility","Safety and Secuirty","g"]],"RUP":[["Creative Institute Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Srijansheel Sanshtha Nepal · Women Friendly Space (WFS)","Psycho Social Support (PSS)","n"],["Marchawari Rural Municipality · Government Facility","Case Management CP","g"],["Creative Institute Nepal · CSO/NGO Space","Child Shelter","n"],["OCMC- Lumbini provincial Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["OCMC- Bhim Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["Child helpline 1098 Bhiarahawa · Child Friendly Space","Hotline (specify which in service detail","n"],["Creative Institute Nepal · CSO/NGO Space","Safe House/Shelter","n"],["Opportunity Village Nepal · CSO/NGO Space","Safe House/Shelter","n"],["Marchawar Police Station · Government Facility","Safety and Secuirty","g"]],"DAI":[["CSO/NGO Space","Psycho Social Support (PSS)","n"],["AAWAAJ · CSO/NGO Space","Psycho Social Support (PSS)","n"],["SOSEC Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["CMC Nepal · CSO/NGO Space","Psychological First Aid (PFA)","n"],["SOSEC Nepal · CSO/NGO Space","Case Management GBV","n"],["Dailekh, District Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["Child Helpline (1098) Dailekh · Safe Space","Safe House/Shelter","n"]],"JUM":[["SOSEC Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Karnali Academy of Health science · Government Facility","Psycho Social Support (PSS)","g"],["Women and Children Service Center · Government Facility","Safe House/Shelter","g"],["SOSEC Nepal · CSO/NGO Space","Safe House/Shelter","n"]],"KAL":[["SOSEC Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["AAWAAJ · CSO/NGO Space","Psychological First Aid (PFA)","n"],["CMC Nepal · CSO/NGO Space","Psychological First Aid (PFA)","n"],["Kalikot Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["SOSEC Nepal · CSO/NGO Space","Safe House/Shelter","n"]],"RUKU":[["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["AAWAAJ · CSO/NGO Space","Psychological First Aid (PFA)","n"],["Women and Children Service Center · Government Facility","Safe House/Shelter","g"]],"SUR":[["AAWAAJ · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Salkot PHC · Government Facility","Psycho Social Support (PSS)","g"],["SOSEC Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Mehalkuna Hospital · Government Facility","Psycho Social Support (PSS)","g"],["CMC Nepal · CSO/NGO Space","Psychological First Aid (PFA)","n"],["AAWAAJ · CSO/NGO Space","Psychological First Aid (PFA)","n"],["AAWAAJ · CSO/NGO Space","Case Management GBV","n"],["SOSEC Nepal · CSO/NGO Space","Child Shelter","n"],["SOS · CSO/NGO Space","Child Shelter","n"],["Kopila Velly · CSO/NGO Space","Child Shelter","n"],["Province Hospital · One-stop Crisis Management Center (OCMC)","Health Care CMR (72 hrs)","g"],["AAWAAJ · CSO/NGO Space","Rehabilitation Center","n"],["AAWAAJ · CSO/NGO Space","Safe House/Shelter","n"]],"ACH":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"]],"BAI":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"]],"BAJ":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"]],"BAJU":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"]],"DOT":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"],["TPO Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"]],"KAI":[["WACT-Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["CMC-Nepal · CSO/NGO Space","Psycho Social Support (PSS)","n"],["Child helpline nepal(CWIN Nepal) · CSO/NGO Space","Case Management CP","n"],["Sudur Paschim Samaj · CSO/NGO Space","Case Management GBV","n"],["PRC Nepal · CSO/NGO Space","Safe House/Shelter","n"]],"KAN":[["CMC-Nepal · One-stop Crisis Management Center (OCMC)","Psycho Social Support (PSS)","g"],["TPO Nepal","Psycho Social Support (PSS)","n"],["TPO Nepal · CSO/NGO Space","Case Management GBV","n"]]},"w5":{"NUW":[["ACN","Belkotgadhi"],["BWSN","Bidur"],["Caritas","Bidur"],["CDC","Bidur"],["Chhori","Bidur"],["CIN","Bidur"],["CMC","Bidur, Kispang, Tarakeshwor"],["CMCS","Bidur"],["CWIN","Belkotgadhi, Bidur"],["DEPROSC","Belkotgadhi, Bidur"],["DHRF","Bidur"],["GNN","Bidur, Kispang"],["KMC","Bidur"],["KOSHISH","Belkotgadhi, Kispang, Tarakeshwor"],["MANK","Bidur"],["NCV","Bidur"],["NRCS","Belkotgadhi, Bidur, Tarakeshwor"],["PHRD","Belkotgadhi, Bidur, Kispang, Tarakeshwor"],["PIN","Bidur"],["REED","Bidur"],["RUDEC","Belkotgadhi, Bidur, Kispang"],["SAATHI","Bidur"],["SCI","Bidur, Tarakeshwor"],["SFN","Bidur"],["SPN","Bidur, Kispang, Tarakeshwor"],["TPO","Belkotgadhi, Bidur, Kispang"],["VCN","Kispang"],["WOREC","Belkotgadhi, Bidur, Kispang"]],"RAS":[["BN","Uttargaya"],["Caritas","Uttargaya"],["CIN","Uttargaya"],["CMC","Gosaikunda, Kalika, Uttargaya"],["CMCS","Gosaikunda"],["CSRC","Gosaikunda"],["CWIN","Kalika, Uttargaya"],["CYN","Gosaikunda, Kalika, Uttargaya"],["DEPROSC","Gosaikunda, Kalika, Uttargaya"],["HuRENDEC","Aamachhodingmo, Uttargaya"],["KIRDARC","Uttargaya"],["KOSHISH","Kalika, Uttargaya"],["LACCOS","Gosaikunda"],["NRCS","Gosaikunda, Kalika, Uttargaya"],["PIN","Gosaikunda, Uttargaya"],["RDRC","Uttargaya"],["SCI","Gosaikunda"],["SCoN","Uttargaya"],["SFN","Uttargaya"],["SPN","Aamachhodingmo, Gosaikunda, Uttargaya"],["TPO","Aamachhodingmo, Kalika, Uttargaya"],["WOREC","Gosaikunda, Uttargaya"]],"DHA":[["ACN","Gajuri, Galchhi"],["ASN","Benighat, Galchhi, Siddhalek"],["CAN","Gajuri"],["Chhori","Gajuri"],["CMC","Benighat, Gajuri, Galchhi, Nilkhantha"],["CMCS","Gajuri"],["Cosoc","Benighat"],["CWIN","Galchhi, Siddhalek"],["FN","Gajuri"],["KOSHISH","Benighat, Gajuri, Galchhi, Siddhalek"],["NRCS","Gajuri"],["SCI","Benighat, Gajuri"],["SPN","Galchhi"],["TPO","Benighat, Gajuri, Galchhi, Siddhalek"],["WOREC","Galchhi"],["Worec","Galchhi"]],"KTM":[["CMC","Chandragiri, Kathmandu"],["CWIN","Kathmandu, Nagarjun"],["KMC","Kathmandu"],["NRCS","Nagarjun"],["SCoN","Kathmandu"],["TPO","Kathmandu"]],"LAL":[["CMC","Godawari"]],"CHT":[["NRCS","Bharatpur"]]}};
+var EVENT="tot1-nagarkot-2026-12";
+var PROJ="projects/mhpss-nepal-hub/databases/(default)/documents";
+var FS="https://firestore.googleapis.com/v1/"+PROJ;
+var KEY="AIzaSyBa0Z1SPwkP-vwA6-icqmC1gIfI0aLOaI8";
+var ORGK="msptot1-suggest-org-v1";
+var DOFF=[["d1","Health Office (district)"],["d2","District hospital"],["d3","One-stop Crisis Management Centre (OCMC)"],["d4","Women and Children Service Centre, Nepal Police"],["d5","Education Development and Coordination Unit"],["d6","District Coordination Committee"]];
+function $(i){return document.getElementById(i)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rid(){var a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,function(b){return("0"+b.toString(16)).slice(-2)}).join("")}
+function val(el){return(el.value||"").replace(/\s+/g," ").trim()}
+var sel=$("dist"),fl=0;
+DATA.groups.forEach(function(g){if(!g[1].length)return;var og=document.createElement("optgroup");og.label=g[0];
+  g[1].forEach(function(d){var o=document.createElement("option");o.value=d[0];o.textContent=d[1]+" · "+d[2];og.appendChild(o)});sel.appendChild(og)});
+(function(){var og=document.createElement("optgroup");og.label="Not in the list";var o=document.createElement("option");o.value="OTH";o.textContent="Another district (type its name)";og.appendChild(o);sel.appendChild(og)})();
+try{var o=localStorage.getItem(ORGK);if(o)$("org").value=o}catch(e){}
+function item(id,label,cat,free){
+  return '<div class="it" data-id="'+esc(id)+'" data-label="'+esc(label)+'"><label class="top"><input type="checkbox"><span class="lb">'+(free?'<input type="text" class="nm" maxlength="110" placeholder="Office or organisation (add one that is missing)">':esc(label))+(cat?'<span class="cat">'+esc(cat)+'</span>':'')+'</span></label>'+
+  '<div class="more"><input type="text" class="role" maxlength="120" placeholder="Role or office to ask, e.g. health coordinator"><input type="text" class="pn" maxlength="80" placeholder="Contact person (optional)"><div class="ct"><input type="tel" class="ph" maxlength="30" inputmode="tel" placeholder="Phone (optional)"><input type="email" class="em" maxlength="80" inputmode="email" placeholder="Email (optional)"></div><label class="intro"><input type="checkbox" class="in"> I can introduce the coordination team</label></div></div>';
+}
+function render(){
+  var c=sel.value,h="";$("done").hidden=true;$("othw").hidden=c!=="OTH";$("secw").hidden=!c;
+  if(!c){$("list").innerHTML="";$("cnt").hidden=true;return}
+  var pc=DATA.pc[c]||[],pl=DATA.pal[c]||[],w5=DATA.w5[c]||[];
+  h+='<div class="blk g"><h2 class="bh">Government facilities and offices</h2>';
+  h+='<h3>District offices</h3><p class="sub">Offices that cover the whole district.</p>';
+  DOFF.forEach(function(x){h+=item("g-"+x[0],x[1],"",false)});
+  if(pl.length){h+='<h3>Palika health sections</h3><p class="sub">Local levels where MHPSS activities or school health nurses are already recorded.</p>';
+    pl.forEach(function(p,i){h+=item("g-p"+i,p[0]+" · health section",p[1],false)})}
+  var pg=pc.filter(function(x){return x[2]==="g"});
+  if(pg.length){h+='<h3>Government facilities in the Protection Referral Pathway</h3><p class="sub">Listed by the Nepal Protection Cluster (September 2026); services may be run by partners inside the facility.</p>';
+    pg.forEach(function(x,i){h+=item("g-pc"+i,x[0],x[1],false)})}
+  h+='<h3>Missing government office or facility</h3><p class="sub">Another palika, ward office, health post, hospital or school.</p>';
+  for(var k=0;k<2;k++)h+=item("g-x"+k,"","",true);
+  h+='</div><div class="blk n"><h2 class="bh">Non-government organisations and spaces</h2>';
+  if(w5.length){h+='<h3>Organisations reporting MHPSS activities in the 5W</h3><p class="sub">Names as reported in the NDRRMA 5W (December 2026), with the palikas where they reported.</p>';
+    w5.forEach(function(x,i){h+=item("n-w"+i,x[0],x[1],false)})}
+  var pn=pc.filter(function(x){return x[2]!=="g"});
+  if(pn.length){h+='<h3>Organisations and spaces in the Protection Referral Pathway</h3><p class="sub">NGO spaces, safe spaces, child- and women-friendly spaces, schools and holding centres listed by the Nepal Protection Cluster (September 2026).</p>';
+    pn.forEach(function(x,i){h+=item("n-pc"+i,x[0],x[1],false)})}
+  h+='<h3>Missing organisation or group</h3><p class="sub">NGOs, community groups, faith-based groups or any organisation not listed above.</p>';
+  for(var k=0;k<3;k++)h+=item("n-x"+k,"","",true);
+  h+='</div>';
+  $("list").innerHTML=h;count();
+}
+function sec(){var r=document.querySelector("input[name=sec]:checked");return r?r.value:""}
+function applySec(){var v=sec();if(v)$("list").setAttribute("data-sec",v);else $("list").removeAttribute("data-sec");count()}
+function vis(){var v=sec();return Array.prototype.filter.call(document.querySelectorAll(".it.on"),function(it){var b=it.closest(".blk");return v==="b"||(b&&b.classList.contains(v))})}
+function count(){var n=vis().length;$("cnt").hidden=!sel.value||!sec();$("cnt").textContent=n+(n===1?" office ticked":" offices ticked")}
+sel.addEventListener("change",function(){render();applySec()});
+document.querySelectorAll("input[name=sec]").forEach(function(r){r.addEventListener("change",applySec)});
+$("list").addEventListener("change",function(e){var it=e.target.closest(".it");if(!it)return;
+  if(e.target.type==="checkbox"&&!e.target.classList.contains("in"))it.classList.toggle("on",e.target.checked);count()});
+$("list").addEventListener("input",function(e){if(e.target.classList.contains("em"))e.target.classList.remove("miss");if(e.target.classList.contains("nm")){var it=e.target.closest(".it");var on=val(e.target).length>1;it.classList.toggle("on",on);it.querySelector(".top input[type=checkbox]").checked=on;count()}});
+$("f").addEventListener("submit",async function(ev){
+  ev.preventDefault();$("err").hidden=true;
+  var R=[],bad=false;vis().forEach(function(it){
+    var nm=it.querySelector(".nm"),lab=nm?val(nm):it.getAttribute("data-label");if(!lab)return;
+    var r={s:it.getAttribute("data-id"),l:lab.slice(0,110)},ro=val(it.querySelector(".role")),pn=val(it.querySelector(".pn")),ph=val(it.querySelector(".ph")),em=val(it.querySelector(".em"));
+    var eb=em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);it.querySelector(".em").classList.toggle("miss",!!eb);if(eb)bad=true;
+    if(ro)r.r=ro.slice(0,120);if(pn)r.n=pn.slice(0,80);if(ph)r.p=ph.slice(0,30);if(em)r.e=em.slice(0,80);if(it.querySelector(".in").checked)r.i=1;R.push(r)});
+  if(sel.value==="OTH"){var on=val($("oth"));$("oth").classList.toggle("miss",on.length<2);if(on.length<2){$("err").textContent="Please type the name of the district.";$("err").hidden=false;return}R.unshift({s:"district",l:on.slice(0,60)})}
+  if(bad){$("err").textContent="Please check the email address marked in red.";$("err").hidden=false;return}
+  if(sel.value&&!sec()){$("err").textContent="Please choose government, non-government or both.";$("err").hidden=false;return}
+  $("org").classList.toggle("miss",val($("org")).length<2);sel.classList.toggle("miss",!sel.value);
+  if(val($("org")).length<2||!sel.value||!R.filter(function(r){return r.s!=="district"}).length){$("err").textContent=!R.length&&sel.value&&val($("org")).length>=2?"Tick at least one office, or add one that is missing.":"Please give your organisation and choose a district.";$("err").hidden=false;return}
+  var rows=JSON.stringify(R);if(rows.length>20000){$("err").textContent="The list is too long for one send; please send it in two parts.";$("err").hidden=false;return}
+  var f={event:{stringValue:EVENT},org:{stringValue:val($("org"))},district:{stringValue:sel.value},rows:{stringValue:rows},clientId:{stringValue:rid().slice(0,16)}};
+  if(val($("name")))f.name={stringValue:val($("name"))};
+  var w={update:{name:PROJ+"/msptot_suggest/"+rid(),fields:f},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}};
+  $("send").disabled=true;
+  try{var res=await fetch(FS+":commit?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({writes:[w]})});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    try{localStorage.setItem(ORGK,val($("org")))}catch(e){}
+    sel.value="";$("oth").value="";document.querySelectorAll("input[name=sec]").forEach(function(r){r.checked=false});render();applySec();$("done").hidden=false;window.scrollTo(0,0);
+  }catch(e){$("err").textContent="Not sent ("+e.message+"). Please check the connection and press Send again; your ticks are kept.";$("err").hidden=false}
+  finally{$("send").disabled=false}
+});
+})();
+</script>
+</body>
+</html>
